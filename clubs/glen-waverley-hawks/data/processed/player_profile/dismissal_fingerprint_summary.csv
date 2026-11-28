@@ -1,10 +1,10 @@
 canonical_player_id,canonical_player_name,display_player_name,dismissal_bucket,count,scope,total_dismissals,pct,dismissal_order
-__club__,Club average,Club average,Caught,10964,club,19733,55.56174935387422,1
-__club__,Club average,Club average,Bowled,5535,club,19733,28.049460294937415,2
-__club__,Club average,Club average,LBW,1213,club,19733,6.147063294988091,3
-__club__,Club average,Club average,Run out,1485,club,19733,7.525464957178331,4
-__club__,Club average,Club average,Stumped,371,club,19733,1.8800993260021284,5
-__club__,Club average,Club average,Other,165,club,19733,0.8361627730198146,6
+__club__,Club average,Club average,Caught,10964,club,19734,55.558933819803386,1
+__club__,Club average,Club average,Bowled,5535,club,19734,28.048038917604135,2
+__club__,Club average,Club average,LBW,1214,club,19734,6.151819195297456,3
+__club__,Club average,Club average,Run out,1485,club,19734,7.525083612040134,4
+__club__,Club average,Club average,Stumped,371,club,19734,1.8800040539170975,5
+__club__,Club average,Club average,Other,165,club,19734,0.8361204013377926,6
 ,********,********,Caught,3,player,11,27.272727272727273,1
 ,********,********,Caught,2,player,4,50.0,1
 ,********,********,Caught,6,player,8,75.0,1
@@ -3296,7 +3296,8 @@ raw_d6557373_569a_4982_b8f2_56d5e05b6708,Riyanshu Dharmavaram,Riyanshu Dharmavar
 raw_23486be2_556a_456d_b187_7d7437a02798,Rovyn Hettiarachchi,Rovyn Hettiarachchi,Caught,1,player,6,16.666666666666668,1
 raw_efe243e6_bec1_45ed_ab5d_297e6443273c,Samar Patel,Samar Patel,Bowled,1,player,3,33.333333333333336,2
 raw_efe243e6_bec1_45ed_ab5d_297e6443273c,Samar Patel,Samar Patel,Run out,2,player,3,66.66666666666667,4
-raw_3f843f0b_53a8_4f38_b6c9_a1693a8e21e8,Samrat Sharma,Samrat Sharma,Bowled,2,player,2,100.0,2
+raw_3f843f0b_53a8_4f38_b6c9_a1693a8e21e8,Samrat Sharma,Samrat Sharma,Bowled,2,player,3,66.66666666666667,2
+raw_3f843f0b_53a8_4f38_b6c9_a1693a8e21e8,Samrat Sharma,Samrat Sharma,LBW,1,player,3,33.333333333333336,3
 raw_c29fd8b6_4284_4799_a52d_73d58004cf16,Shoaib Virk,Shoaib Virk,Bowled,1,player,5,20.0,2
 raw_6923c81d_de2e_4cfb_b3a3_77509ad7e4cd,Siddhant Verma,Siddhant Verma,Run out,1,player,9,11.11111111111111,4
 raw_b87aa1b8_3610_48e4_8d91_5207f4650c42,Siddharth Gomatam,Siddharth Gomatam,Run out,1,player,13,7.6923076923076925,4
