@@ -255,8 +255,8 @@
       "classification": "[{\"id\": 1, \"name\": \"Participating\"}]"
     }
   ],
-  "fetch_date_time": "2026-11-28T07:37:04.063987+00:00",
-  "last_successful_refresh_time": "2026-11-28T07:37:04.063987+00:00",
+  "fetch_date_time": "2026-11-29T02:06:53.082982+00:00",
+  "last_successful_refresh_time": "2026-11-29T02:06:53.082982+00:00",
   "source_endpoints_used": [
     "/fixturesladders/organisations/{club_id}/seasons",
     "/fixturesladders/organisations/{club_id}/teams",
@@ -267,13 +267,13 @@
     "/scores/matches/{match_id}?responseModifier=includeScorecard",
     "/scores/matches/{match_id}/balls"
   ],
-  "matches_fetched": 3559,
-  "players_fetched": 1369,
+  "matches_fetched": 3563,
+  "players_fetched": 1370,
   "teams_fetched": 348,
   "stat_rows": {
-    "batting": 5995,
-    "bowling": 5995,
-    "fielding": 5995
+    "batting": 5996,
+    "bowling": 5996,
+    "fielding": 5996
   },
   "live_requests": 11,
   "cache_hits": 1016,
@@ -286,14 +286,14 @@
   ],
   "incremental_refresh": {
     "season": "Summer 2026/27",
-    "cutoff": "2026-11-28T07:38:45.724452+00:00",
+    "cutoff": "2026-11-29T02:12:06.068300+00:00",
     "timezone": "Australia/Melbourne",
     "source": "PlayCricket public scorecards and team statistics",
-    "cached_source_payload_count": 206,
+    "cached_source_payload_count": 214,
     "historical_source_rows_preserved": true,
-    "source_cutoff_melbourne": "2026-11-28T18:38:45.724452+11:00",
-    "current_source_match_count": 84,
-    "source_receipt_sha256": "8603c9402bb6d4fb7ca3c0bfb5c97c4b79a01903c2dbac083882f154a4a62545"
+    "source_cutoff_melbourne": "2026-11-29T13:12:06.068300+11:00",
+    "current_source_match_count": 88,
+    "source_receipt_sha256": "cdfde75a56e278aa85a95f079ebcb63fc5984e78556caa1a9a1775e44737b978"
   },
   "public_identity_revision": "hawks-masked-placeholder-event-scope-v2",
   "public_generic_identity_revision": "public-generic-identity-v8"
