@@ -165,7 +165,19 @@ def test_accepted_fvcc_scorecard_rows_have_no_reused_tokens_and_keep_source_figu
     anonymous_bowling = bowling[bowling.public_scorecard_row_key.astype(str).str.startswith("fvcc-anon-")]
     assert len(batting) == snapshot["current_scorecard_rows"]["batting"]
     assert len(bowling) == snapshot["current_scorecard_rows"]["bowling"]
-    assert len(fielding) == snapshot["current_scorecard_rows"]["fielding"]
+    # Both fixtures had zero public fielding rows in the frozen November snapshot.
+    # The December receipts add nine named rows. Keep the original total for every other fixture.
+    revised_fielding = {
+        "871e228c-bb79-4057-973d-1a6bcf1953dc": (5, 3, 0, 2),
+        "9d32071b-8352-486a-8de4-b6445116fb1e": (4, 5, 1, 2),
+    }
+    retained = fielding.loc[~fielding.match_id.isin(revised_fielding)]
+    assert len(retained) == snapshot["current_scorecard_rows"]["fielding"]
+    for fixture, expected in revised_fielding.items():
+        rows = fielding.loc[fielding.match_id.eq(fixture)]
+        assert rows.player_id.ne("").all() and rows.player_id.is_unique
+        totals = rows[["catches", "stumpings", "run_outs"]].apply(pd.to_numeric).sum()
+        assert (len(rows), *totals) == expected
     assert len(anonymous_batting) == snapshot["anonymous_scorecard_rows"]["batting"]
     assert len(anonymous_bowling) == snapshot["anonymous_scorecard_rows"]["bowling"]
     assert anonymous_batting.player_id.eq("").all()

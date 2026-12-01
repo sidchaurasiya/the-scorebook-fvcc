@@ -14,13 +14,13 @@
     },
     {
       "path": "clubs/fvcc/data/processed/all_seasons_bowling.csv",
-      "size": 1006666,
-      "sha256": "606bedb6f8ec12c339ccd4e7e84a01cce0fc42f42b32c49dc573c41a909a08f3"
+      "size": 1006678,
+      "sha256": "3f714eb8349cb01e9cb9b8e8869d11bcc5e46ff88f1b581623b8f0f6cb8998b3"
     },
     {
       "path": "clubs/fvcc/data/processed/all_seasons_fielding.csv",
-      "size": 956695,
-      "sha256": "2a7e5ecd543cfce1a5fddadf7827ebb167c99426cc7aae1d015cf6bd0abbaf2f"
+      "size": 956649,
+      "sha256": "285308741a4d1b0c0473df96fd224659ff536aee7c3f41677f9513f72fa48e14"
     },
     {
       "path": "clubs/fvcc/data/processed/hall_of_fame/player_bbb_batting_rates.csv",
@@ -30,7 +30,7 @@
     {
       "path": "clubs/fvcc/data/processed/hall_of_fame/player_bowling_milestones.csv",
       "size": 32296,
-      "sha256": "64c779c47117f06e7fa22bb73f3ff767eb1d84b08a63269de4276be38a5e4cf9"
+      "sha256": "0c852370d1ee68b5e3a6f68f98498efe7d1e379f3588700840b4d664b3edd89a"
     },
     {
       "path": "clubs/fvcc/data/processed/hall_of_fame/player_scorecard_milestones.csv",
