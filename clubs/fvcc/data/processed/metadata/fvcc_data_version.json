@@ -23,24 +23,19 @@
     "f3e9f065-f39c-4be8-acb2-37b6512d8cae",
     "fa973310-7871-447f-a4ac-8f6aa4dbfc2a"
   ],
-  "cutoff_melbourne": "2026-11-21T21:58:36.580867+11:00",
-  "cutoff_utc": "2026-11-21T10:58:36.580867+00:00",
+  "cutoff_melbourne": "2026-12-01T21:07:11.571766+11:00",
+  "cutoff_utc": "2026-12-01T10:07:11.571766+00:00",
   "excluded_incomplete_match_ids": [],
   "excluded_match_ids": [],
-  "generated_app_facing_data_version": "2026-11-21T10:58:17.864687+00:00",
+  "generated_app_facing_data_version": "2026-12-01T10:07:11.571766+00:00",
   "latest_match_date": "2026-11-21T12:30:00.0000000+11:00",
   "latest_match_id": "9d32071b-8352-486a-8de4-b6445116fb1e",
   "latest_match_opponent": "Camrea Stingrays 3rd XI",
   "latest_match_result": "Fiji Victorian 4th XI won by 5 wickets",
   "latest_match_round": "Round 8",
-  "latest_refresh_timestamp": "2026-11-21T10:58:17.864687+00:00",
+  "latest_refresh_timestamp": "2026-12-01T10:07:11.571766+00:00",
   "latest_statistical_season": "Summer 2026/27",
-  "new_match_ids": [
-    "46105be8-0e2c-4fba-87d1-1a61b2293deb",
-    "871e228c-bb79-4057-973d-1a6bcf1953dc",
-    "9d32071b-8352-486a-8de4-b6445116fb1e",
-    "a95e78f3-f275-4d37-8c9d-3684fd46aa96"
-  ],
+  "new_match_ids": [],
   "source_data_mtime": 1785594572.7395265,
   "source_issue_match_ids": [],
   "source_limitations": [
@@ -85,5 +80,16 @@
     "prepared_fallback_frames": 4,
     "test_xml": "candidate_tests_final2.xml"
   },
-  "public_generic_identity_revision": "public-generic-identity-v8"
+  "public_generic_identity_revision": "public-generic-identity-v8",
+  "verified_fixture_replacement": {
+    "match_ids": [
+      "871e228c-bb79-4057-973d-1a6bcf1953dc",
+      "9d32071b-8352-486a-8de4-b6445116fb1e",
+      "a95e78f3-f275-4d37-8c9d-3684fd46aa96"
+    ],
+    "source_manifest_sha256": "38b252c68c4747b7820f622817b01fb5cbf66c566d59b60d17f98519308a1254",
+    "source_cutoff": "2026-12-01T21:07:11.571766+11:00",
+    "eligible_fixture_count": 21,
+    "new_fixtures": 0
+  }
 }
