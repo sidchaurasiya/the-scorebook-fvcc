@@ -1,10 +1,10 @@
 canonical_player_id,canonical_player_name,display_player_name,dismissal_bucket,count,scope,total_dismissals,pct,dismissal_order
-__club__,Club average,Club average,Caught,10977,club,19753,55.571305624462106,1
-__club__,Club average,Club average,Bowled,5538,club,19753,28.036247658583505,2
-__club__,Club average,Club average,LBW,1214,club,19753,6.145901888320761,3
-__club__,Club average,Club average,Run out,1487,club,19753,7.527970434870652,4
-__club__,Club average,Club average,Stumped,371,club,19753,1.8781957171062624,5
-__club__,Club average,Club average,Other,166,club,19753,0.8403786766567104,6
+__club__,Club average,Club average,Caught,11024,club,19820,55.62058526740666,1
+__club__,Club average,Club average,Bowled,5550,club,19820,28.00201816347124,2
+__club__,Club average,Club average,LBW,1218,club,19820,6.145307769929365,3
+__club__,Club average,Club average,Run out,1490,club,19820,7.5176589303733605,4
+__club__,Club average,Club average,Stumped,372,club,19820,1.8768920282542887,5
+__club__,Club average,Club average,Other,166,club,19820,0.8375378405650857,6
 ,********,********,Caught,3,player,11,27.272727272727273,1
 ,********,********,Caught,2,player,4,50.0,1
 ,********,********,Caught,6,player,8,75.0,1
@@ -74,15 +74,15 @@ raw_1a1770c1_d8e5_4cb9_bd6e_5b76ec18a619,A Yates,A Yates,Run out,1,player,2,50.0
 raw_70ac772e_7fe4_4e49_968e_0f70599f89c1,Aadhi Ponniraivan,Aadhi Ponniraivan,Caught,1,player,4,25.0,1
 raw_70ac772e_7fe4_4e49_968e_0f70599f89c1,Aadhi Ponniraivan,Aadhi Ponniraivan,Bowled,2,player,4,50.0,2
 raw_70ac772e_7fe4_4e49_968e_0f70599f89c1,Aadhi Ponniraivan,Aadhi Ponniraivan,Run out,1,player,4,25.0,4
-raw_c5632560_1b25_499d_bf18_faf1632b1b01,Aaditya Bhaber,Aaditya Bhaber,Caught,3,player,6,50.0,1
-raw_c5632560_1b25_499d_bf18_faf1632b1b01,Aaditya Bhaber,Aaditya Bhaber,Bowled,2,player,6,33.333333333333336,2
-raw_c5632560_1b25_499d_bf18_faf1632b1b01,Aaditya Bhaber,Aaditya Bhaber,Run out,1,player,6,16.666666666666668,4
+raw_c5632560_1b25_499d_bf18_faf1632b1b01,Aaditya Bhaber,Aaditya Bhaber,Caught,4,player,7,57.142857142857146,1
+raw_c5632560_1b25_499d_bf18_faf1632b1b01,Aaditya Bhaber,Aaditya Bhaber,Bowled,2,player,7,28.571428571428573,2
+raw_c5632560_1b25_499d_bf18_faf1632b1b01,Aaditya Bhaber,Aaditya Bhaber,Run out,1,player,7,14.285714285714286,4
 raw_e4c36604_d42a_4f39_b174_42a38c079eb9,Aadiv Tyagi,Aadiv Tyagi,Caught,5,player,14,35.714285714285715,1
 raw_e4c36604_d42a_4f39_b174_42a38c079eb9,Aadiv Tyagi,Aadiv Tyagi,Bowled,6,player,14,42.857142857142854,2
 raw_e4c36604_d42a_4f39_b174_42a38c079eb9,Aadiv Tyagi,Aadiv Tyagi,Run out,2,player,14,14.285714285714286,4
 raw_e4c36604_d42a_4f39_b174_42a38c079eb9,Aadiv Tyagi,Aadiv Tyagi,Stumped,1,player,14,7.142857142857143,5
-raw_44ef0345_e5d1_4896_8494_4564fbbdb792,Aakash Kokulan,Aakash Kokulan,Bowled,5,player,7,71.42857142857143,2
-raw_44ef0345_e5d1_4896_8494_4564fbbdb792,Aakash Kokulan,Aakash Kokulan,Run out,1,player,7,14.285714285714286,4
+raw_44ef0345_e5d1_4896_8494_4564fbbdb792,Aakash Kokulan,Aakash Kokulan,Bowled,6,player,8,75.0,2
+raw_44ef0345_e5d1_4896_8494_4564fbbdb792,Aakash Kokulan,Aakash Kokulan,Run out,1,player,8,12.5,4
 raw_555f60bb_a6b7_4715_b195_0fe670946485,Aakrish Kanav,Aakrish Kanav,Caught,3,player,7,42.857142857142854,1
 raw_555f60bb_a6b7_4715_b195_0fe670946485,Aakrish Kanav,Aakrish Kanav,Bowled,3,player,7,42.857142857142854,2
 raw_555f60bb_a6b7_4715_b195_0fe670946485,Aakrish Kanav,Aakrish Kanav,Run out,1,player,7,14.285714285714286,4
@@ -99,12 +99,12 @@ raw_c817ad90_4f4c_4b8e_b71a_ff4e14e4fdb0,Aarav Nathoo,Aarav Nathoo,Caught,3,play
 raw_c817ad90_4f4c_4b8e_b71a_ff4e14e4fdb0,Aarav Nathoo,Aarav Nathoo,Bowled,7,player,15,46.666666666666664,2
 raw_c817ad90_4f4c_4b8e_b71a_ff4e14e4fdb0,Aarav Nathoo,Aarav Nathoo,Run out,4,player,15,26.666666666666668,4
 raw_c817ad90_4f4c_4b8e_b71a_ff4e14e4fdb0,Aarav Nathoo,Aarav Nathoo,Other,1,player,15,6.666666666666667,6
-raw_5649fb46_0c99_4ddc_9448_df7864883b03,Aarav Tomer,Aarav Tomer,Caught,2,player,5,40.0,1
-raw_5649fb46_0c99_4ddc_9448_df7864883b03,Aarav Tomer,Aarav Tomer,Bowled,2,player,5,40.0,2
-raw_5649fb46_0c99_4ddc_9448_df7864883b03,Aarav Tomer,Aarav Tomer,Run out,1,player,5,20.0,4
-raw_d2f37298_3d20_4281_a3ac_57a4df1140cf,Aarish Hirani,Aarish Hirani,Caught,3,player,11,27.272727272727273,1
-raw_d2f37298_3d20_4281_a3ac_57a4df1140cf,Aarish Hirani,Aarish Hirani,Bowled,4,player,11,36.36363636363637,2
-raw_d2f37298_3d20_4281_a3ac_57a4df1140cf,Aarish Hirani,Aarish Hirani,Run out,4,player,11,36.36363636363637,4
+raw_5649fb46_0c99_4ddc_9448_df7864883b03,Aarav Tomer,Aarav Tomer,Caught,3,player,6,50.0,1
+raw_5649fb46_0c99_4ddc_9448_df7864883b03,Aarav Tomer,Aarav Tomer,Bowled,2,player,6,33.333333333333336,2
+raw_5649fb46_0c99_4ddc_9448_df7864883b03,Aarav Tomer,Aarav Tomer,Run out,1,player,6,16.666666666666668,4
+raw_d2f37298_3d20_4281_a3ac_57a4df1140cf,Aarish Hirani,Aarish Hirani,Caught,3,player,12,25.0,1
+raw_d2f37298_3d20_4281_a3ac_57a4df1140cf,Aarish Hirani,Aarish Hirani,Bowled,4,player,12,33.333333333333336,2
+raw_d2f37298_3d20_4281_a3ac_57a4df1140cf,Aarish Hirani,Aarish Hirani,Run out,4,player,12,33.333333333333336,4
 raw_fb41a9fe_b765_41ae_adca_15b755ac6a61,Aaron Barney,Aaron Barney,Caught,2,player,13,15.384615384615385,1
 raw_fb41a9fe_b765_41ae_adca_15b755ac6a61,Aaron Barney,Aaron Barney,Bowled,8,player,13,61.53846153846154,2
 raw_fb41a9fe_b765_41ae_adca_15b755ac6a61,Aaron Barney,Aaron Barney,Run out,1,player,13,7.6923076923076925,4
@@ -195,10 +195,10 @@ raw_19920f8a_3eb4_4cf1_a1d9_625ce6e2c38a,Adrian Grylls,Adrian Grylls,LBW,1,playe
 raw_1d110905_8dd2_475f_885a_08481a83e9c7,Advik Saxena,Advik Saxena,Caught,1,player,6,16.666666666666668,1
 raw_1d110905_8dd2_475f_885a_08481a83e9c7,Advik Saxena,Advik Saxena,Bowled,2,player,6,33.333333333333336,2
 raw_1d110905_8dd2_475f_885a_08481a83e9c7,Advik Saxena,Advik Saxena,Run out,3,player,6,50.0,4
-raw_cb836970_3401_4d90_92cd_b1c0874032fa,Ahad Cheema,Ahad Cheema,Caught,5,player,8,62.5,1
-raw_cb836970_3401_4d90_92cd_b1c0874032fa,Ahad Cheema,Ahad Cheema,Bowled,1,player,8,12.5,2
-raw_cb836970_3401_4d90_92cd_b1c0874032fa,Ahad Cheema,Ahad Cheema,Run out,1,player,8,12.5,4
-raw_cb836970_3401_4d90_92cd_b1c0874032fa,Ahad Cheema,Ahad Cheema,Stumped,1,player,8,12.5,5
+raw_cb836970_3401_4d90_92cd_b1c0874032fa,Ahad Cheema,Ahad Cheema,Caught,5,player,9,55.55555555555556,1
+raw_cb836970_3401_4d90_92cd_b1c0874032fa,Ahad Cheema,Ahad Cheema,Bowled,2,player,9,22.22222222222222,2
+raw_cb836970_3401_4d90_92cd_b1c0874032fa,Ahad Cheema,Ahad Cheema,Run out,1,player,9,11.11111111111111,4
+raw_cb836970_3401_4d90_92cd_b1c0874032fa,Ahad Cheema,Ahad Cheema,Stumped,1,player,9,11.11111111111111,5
 raw_2655131f_d49f_4cb0_9f1a_eeafd066b27a,Ahilan Kugangsan,Ahilan Kugangsan,Caught,1,player,3,33.333333333333336,1
 raw_2655131f_d49f_4cb0_9f1a_eeafd066b27a,Ahilan Kugangsan,Ahilan Kugangsan,LBW,1,player,3,33.333333333333336,3
 raw_2655131f_d49f_4cb0_9f1a_eeafd066b27a,Ahilan Kugangsan,Ahilan Kugangsan,Run out,1,player,3,33.333333333333336,4
@@ -214,9 +214,9 @@ raw_97f98a3a_b69e_448d_84d4_a4bc4e3e1574,Aiden Barney,Aiden Barney,Caught,5,play
 raw_97f98a3a_b69e_448d_84d4_a4bc4e3e1574,Aiden Barney,Aiden Barney,Bowled,2,player,14,14.285714285714286,2
 raw_97f98a3a_b69e_448d_84d4_a4bc4e3e1574,Aiden Barney,Aiden Barney,Run out,3,player,14,21.428571428571427,4
 raw_97f98a3a_b69e_448d_84d4_a4bc4e3e1574,Aiden Barney,Aiden Barney,Other,4,player,14,28.571428571428573,6
-raw_4bb878c5_568c_44b9_b944_eda906ffb9f9,Aiden Suraweera,Aiden Suraweera,Caught,11,player,17,64.70588235294117,1
-raw_4bb878c5_568c_44b9_b944_eda906ffb9f9,Aiden Suraweera,Aiden Suraweera,Bowled,3,player,17,17.647058823529413,2
-raw_4bb878c5_568c_44b9_b944_eda906ffb9f9,Aiden Suraweera,Aiden Suraweera,Run out,3,player,17,17.647058823529413,4
+raw_4bb878c5_568c_44b9_b944_eda906ffb9f9,Aiden Suraweera,Aiden Suraweera,Caught,12,player,18,66.66666666666667,1
+raw_4bb878c5_568c_44b9_b944_eda906ffb9f9,Aiden Suraweera,Aiden Suraweera,Bowled,3,player,18,16.666666666666668,2
+raw_4bb878c5_568c_44b9_b944_eda906ffb9f9,Aiden Suraweera,Aiden Suraweera,Run out,3,player,18,16.666666666666668,4
 raw_c7a6675f_663d_4015_8330_15770b6f493c,Ajinkya Kher,Ajinkya Kher,Caught,5,player,12,41.666666666666664,1
 raw_c7a6675f_663d_4015_8330_15770b6f493c,Ajinkya Kher,Ajinkya Kher,Bowled,5,player,12,41.666666666666664,2
 raw_c7a6675f_663d_4015_8330_15770b6f493c,Ajinkya Kher,Ajinkya Kher,Run out,1,player,12,8.333333333333334,4
@@ -271,8 +271,8 @@ raw_db94b995_def5_42f4_9b2f_2a73186f9a5b,Anankan Thangaratnam,Anankan Thangaratn
 raw_db94b995_def5_42f4_9b2f_2a73186f9a5b,Anankan Thangaratnam,Anankan Thangaratnam,Bowled,6,player,29,20.689655172413794,2
 raw_db94b995_def5_42f4_9b2f_2a73186f9a5b,Anankan Thangaratnam,Anankan Thangaratnam,Run out,2,player,29,6.896551724137931,4
 raw_db94b995_def5_42f4_9b2f_2a73186f9a5b,Anankan Thangaratnam,Anankan Thangaratnam,Stumped,1,player,29,3.4482758620689653,5
-raw_5323442d_4a5c_4427_b137_ca94c06b9509,Anay Dadhich,Anay Dadhich,Caught,4,player,10,40.0,1
-raw_5323442d_4a5c_4427_b137_ca94c06b9509,Anay Dadhich,Anay Dadhich,Bowled,6,player,10,60.0,2
+raw_5323442d_4a5c_4427_b137_ca94c06b9509,Anay Dadhich,Anay Dadhich,Caught,5,player,11,45.45454545454545,1
+raw_5323442d_4a5c_4427_b137_ca94c06b9509,Anay Dadhich,Anay Dadhich,Bowled,6,player,11,54.54545454545455,2
 raw_a9ac28ad_6597_4db8_8525_778008f664b4,Anay Kamtikar,Anay Kamtikar,Caught,1,player,1,100.0,1
 raw_63becb2d_0860_4a58_bb01_b6beea935b43,Andrew Bromley,Andrew Bromley,Caught,33,player,54,61.111111111111114,1
 raw_63becb2d_0860_4a58_bb01_b6beea935b43,Andrew Bromley,Andrew Bromley,Bowled,10,player,54,18.51851851851852,2
@@ -335,9 +335,9 @@ ansh_bakshi,Ansh Bakshi,Ansh Bakshi,Bowled,5,player,14,35.714285714285715,2
 ansh_bakshi,Ansh Bakshi,Ansh Bakshi,Run out,2,player,14,14.285714285714286,4
 ansh_naidu,Ansh Naidu,Ansh Naidu,Caught,3,player,4,75.0,1
 ansh_naidu,Ansh Naidu,Ansh Naidu,Bowled,1,player,4,25.0,2
-raw_303bb8f7_9395_423a_9037_8216390c3918,Ansh Patel,Ansh Patel,Caught,5,player,13,38.46153846153846,1
-raw_303bb8f7_9395_423a_9037_8216390c3918,Ansh Patel,Ansh Patel,Bowled,6,player,13,46.15384615384615,2
-raw_303bb8f7_9395_423a_9037_8216390c3918,Ansh Patel,Ansh Patel,Run out,2,player,13,15.384615384615385,4
+raw_303bb8f7_9395_423a_9037_8216390c3918,Ansh Patel,Ansh Patel,Caught,6,player,14,42.857142857142854,1
+raw_303bb8f7_9395_423a_9037_8216390c3918,Ansh Patel,Ansh Patel,Bowled,6,player,14,42.857142857142854,2
+raw_303bb8f7_9395_423a_9037_8216390c3918,Ansh Patel,Ansh Patel,Run out,2,player,14,14.285714285714286,4
 raw_16830c10_8c6b_448e_bcfb_a17e4b7d5533,Anshu Panjikar,Anshu Panjikar,Caught,13,player,21,61.904761904761905,1
 raw_16830c10_8c6b_448e_bcfb_a17e4b7d5533,Anshu Panjikar,Anshu Panjikar,Bowled,5,player,21,23.80952380952381,2
 raw_16830c10_8c6b_448e_bcfb_a17e4b7d5533,Anshu Panjikar,Anshu Panjikar,Run out,3,player,21,14.285714285714286,4
@@ -432,9 +432,9 @@ raw_2b1881c0_513a_4b52_8dbc_9bbbf9a0fdc1,Aryan Patel,Aryan Patel,Caught,3,player
 raw_2b1881c0_513a_4b52_8dbc_9bbbf9a0fdc1,Aryan Patel,Aryan Patel,Bowled,8,player,17,47.05882352941177,2
 raw_2b1881c0_513a_4b52_8dbc_9bbbf9a0fdc1,Aryan Patel,Aryan Patel,Run out,5,player,17,29.41176470588235,4
 raw_2b1881c0_513a_4b52_8dbc_9bbbf9a0fdc1,Aryan Patel,Aryan Patel,Other,1,player,17,5.882352941176471,6
-raw_bc708f08_8662_4bfb_8b33_018d57fa108b,Aryan Shah,Aryan Shah,Caught,9,player,12,75.0,1
-raw_bc708f08_8662_4bfb_8b33_018d57fa108b,Aryan Shah,Aryan Shah,Bowled,2,player,12,16.666666666666668,2
-raw_bc708f08_8662_4bfb_8b33_018d57fa108b,Aryan Shah,Aryan Shah,Run out,1,player,12,8.333333333333334,4
+raw_bc708f08_8662_4bfb_8b33_018d57fa108b,Aryan Shah,Aryan Shah,Caught,10,player,13,76.92307692307692,1
+raw_bc708f08_8662_4bfb_8b33_018d57fa108b,Aryan Shah,Aryan Shah,Bowled,2,player,13,15.384615384615385,2
+raw_bc708f08_8662_4bfb_8b33_018d57fa108b,Aryan Shah,Aryan Shah,Run out,1,player,13,7.6923076923076925,4
 raw_ed43f969_a4a3_489d_91ab_7e1dab3c3ad7,Ashan Samarakoon,Ashan Samarakoon,Caught,8,player,20,40.0,1
 raw_ed43f969_a4a3_489d_91ab_7e1dab3c3ad7,Ashan Samarakoon,Ashan Samarakoon,Bowled,8,player,20,40.0,2
 raw_ed43f969_a4a3_489d_91ab_7e1dab3c3ad7,Ashan Samarakoon,Ashan Samarakoon,LBW,1,player,20,5.0,3
@@ -466,11 +466,11 @@ raw_d18a1703_c4e8_41c6_bb53_d480b8cb34ad,Aum Patel,Aum Patel,Caught,4,player,12,
 raw_d18a1703_c4e8_41c6_bb53_d480b8cb34ad,Aum Patel,Aum Patel,Bowled,4,player,12,33.333333333333336,2
 raw_d18a1703_c4e8_41c6_bb53_d480b8cb34ad,Aum Patel,Aum Patel,Run out,3,player,12,25.0,4
 raw_d18a1703_c4e8_41c6_bb53_d480b8cb34ad,Aum Patel,Aum Patel,Other,1,player,12,8.333333333333334,6
-austin_swamy,Austin Swamy,Austin Swamy,Caught,31,player,56,55.357142857142854,1
-austin_swamy,Austin Swamy,Austin Swamy,Bowled,14,player,56,25.0,2
-austin_swamy,Austin Swamy,Austin Swamy,LBW,4,player,56,7.142857142857143,3
-austin_swamy,Austin Swamy,Austin Swamy,Run out,5,player,56,8.928571428571429,4
-austin_swamy,Austin Swamy,Austin Swamy,Other,2,player,56,3.5714285714285716,6
+austin_swamy,Austin Swamy,Austin Swamy,Caught,32,player,57,56.14035087719298,1
+austin_swamy,Austin Swamy,Austin Swamy,Bowled,14,player,57,24.56140350877193,2
+austin_swamy,Austin Swamy,Austin Swamy,LBW,4,player,57,7.017543859649122,3
+austin_swamy,Austin Swamy,Austin Swamy,Run out,5,player,57,8.771929824561404,4
+austin_swamy,Austin Swamy,Austin Swamy,Other,2,player,57,3.508771929824561,6
 raw_4263a799_b1ed_43bd_ae39_46b28b0ea1fa,Auzburt Tellis,Auzburt Tellis,Caught,38,player,52,73.07692307692308,1
 raw_4263a799_b1ed_43bd_ae39_46b28b0ea1fa,Auzburt Tellis,Auzburt Tellis,Bowled,8,player,52,15.384615384615385,2
 raw_4263a799_b1ed_43bd_ae39_46b28b0ea1fa,Auzburt Tellis,Auzburt Tellis,LBW,1,player,52,1.9230769230769231,3
@@ -565,11 +565,11 @@ raw_1447cf96_4ff1_47ca_95a8_a68713e997a2,Binu Joseph,Binu Joseph,Bowled,3,player
 raw_8fc07352_380c_4d27_8b75_427d016dca9c,Bivaan Negi,Bivaan Negi,Caught,5,player,15,33.333333333333336,1
 raw_8fc07352_380c_4d27_8b75_427d016dca9c,Bivaan Negi,Bivaan Negi,Bowled,8,player,15,53.333333333333336,2
 raw_8fc07352_380c_4d27_8b75_427d016dca9c,Bivaan Negi,Bivaan Negi,Run out,2,player,15,13.333333333333334,4
-biyon_mulleriyawa,Biyon Mulleriyawa,Biyon Mulleriyawa,Caught,8,player,23,34.78260869565217,1
-biyon_mulleriyawa,Biyon Mulleriyawa,Biyon Mulleriyawa,Bowled,8,player,23,34.78260869565217,2
-biyon_mulleriyawa,Biyon Mulleriyawa,Biyon Mulleriyawa,Run out,2,player,23,8.695652173913043,4
-biyon_mulleriyawa,Biyon Mulleriyawa,Biyon Mulleriyawa,Stumped,3,player,23,13.043478260869565,5
-biyon_mulleriyawa,Biyon Mulleriyawa,Biyon Mulleriyawa,Other,2,player,23,8.695652173913043,6
+biyon_mulleriyawa,Biyon Mulleriyawa,Biyon Mulleriyawa,Caught,9,player,24,37.5,1
+biyon_mulleriyawa,Biyon Mulleriyawa,Biyon Mulleriyawa,Bowled,8,player,24,33.333333333333336,2
+biyon_mulleriyawa,Biyon Mulleriyawa,Biyon Mulleriyawa,Run out,2,player,24,8.333333333333334,4
+biyon_mulleriyawa,Biyon Mulleriyawa,Biyon Mulleriyawa,Stumped,3,player,24,12.5,5
+biyon_mulleriyawa,Biyon Mulleriyawa,Biyon Mulleriyawa,Other,2,player,24,8.333333333333334,6
 raw_5708f8da_1943_4854_999d_5b54aa0e4f4a,Brad Coster,Brad Coster,Caught,35,player,48,72.91666666666667,1
 raw_5708f8da_1943_4854_999d_5b54aa0e4f4a,Brad Coster,Brad Coster,Bowled,9,player,48,18.75,2
 raw_5708f8da_1943_4854_999d_5b54aa0e4f4a,Brad Coster,Brad Coster,LBW,2,player,48,4.166666666666667,3
@@ -836,8 +836,8 @@ raw_6b7e6071_7c58_4823_b73e_4763ae067e62,Daminda Mulleriyawa,Daminda Mulleriyawa
 raw_6b7e6071_7c58_4823_b73e_4763ae067e62,Daminda Mulleriyawa,Daminda Mulleriyawa,Bowled,2,player,6,33.333333333333336,2
 raw_6b7e6071_7c58_4823_b73e_4763ae067e62,Daminda Mulleriyawa,Daminda Mulleriyawa,Run out,1,player,6,16.666666666666668,4
 raw_6b7e6071_7c58_4823_b73e_4763ae067e62,Daminda Mulleriyawa,Daminda Mulleriyawa,Other,2,player,6,33.333333333333336,6
-raw_697e8661_4c0b_4f8a_915f_bae8959f1a36,Danidu Perera,Danidu Perera,Caught,6,player,9,66.66666666666667,1
-raw_697e8661_4c0b_4f8a_915f_bae8959f1a36,Danidu Perera,Danidu Perera,Run out,2,player,9,22.22222222222222,4
+raw_697e8661_4c0b_4f8a_915f_bae8959f1a36,Danidu Perera,Danidu Perera,Caught,7,player,10,70.0,1
+raw_697e8661_4c0b_4f8a_915f_bae8959f1a36,Danidu Perera,Danidu Perera,Run out,2,player,10,20.0,4
 raw_be569498_26dc_49d0_92c0_a90ac2cdc104,Daniel D'Mello,Daniel D'Mello,Caught,1,player,3,33.333333333333336,1
 raw_be569498_26dc_49d0_92c0_a90ac2cdc104,Daniel D'Mello,Daniel D'Mello,Run out,1,player,3,33.333333333333336,4
 raw_be569498_26dc_49d0_92c0_a90ac2cdc104,Daniel D'Mello,Daniel D'Mello,Stumped,1,player,3,33.333333333333336,5
@@ -870,11 +870,11 @@ raw_592565df_d762_4f45_8b10_550b54771ae6,Danushka Weerasekara,Danushka Weeraseka
 raw_592565df_d762_4f45_8b10_550b54771ae6,Danushka Weerasekara,Danushka Weerasekara,Run out,2,player,5,40.0,4
 raw_03d84aab_6232_4ec1_84eb_304cc51fd2c7,Darcy Way,Darcy Way,Caught,1,player,2,50.0,1
 raw_03d84aab_6232_4ec1_84eb_304cc51fd2c7,Darcy Way,Darcy Way,Bowled,1,player,2,50.0,2
-darren_dineshkumar,Darren Dineshkumar,Darren Dineshkumar,Caught,49,player,80,61.25,1
-darren_dineshkumar,Darren Dineshkumar,Darren Dineshkumar,Bowled,14,player,80,17.5,2
-darren_dineshkumar,Darren Dineshkumar,Darren Dineshkumar,LBW,6,player,80,7.5,3
-darren_dineshkumar,Darren Dineshkumar,Darren Dineshkumar,Run out,8,player,80,10.0,4
-darren_dineshkumar,Darren Dineshkumar,Darren Dineshkumar,Stumped,3,player,80,3.75,5
+darren_dineshkumar,Darren Dineshkumar,Darren Dineshkumar,Caught,51,player,82,62.19512195121951,1
+darren_dineshkumar,Darren Dineshkumar,Darren Dineshkumar,Bowled,14,player,82,17.073170731707318,2
+darren_dineshkumar,Darren Dineshkumar,Darren Dineshkumar,LBW,6,player,82,7.317073170731708,3
+darren_dineshkumar,Darren Dineshkumar,Darren Dineshkumar,Run out,8,player,82,9.75609756097561,4
+darren_dineshkumar,Darren Dineshkumar,Darren Dineshkumar,Stumped,3,player,82,3.658536585365854,5
 raw_5ae8dc46_1002_40a5_b80f_d78819aa3d2d,Darren Halley,Darren Halley,Caught,7,player,13,53.84615384615385,1
 raw_5ae8dc46_1002_40a5_b80f_d78819aa3d2d,Darren Halley,Darren Halley,Bowled,2,player,13,15.384615384615385,2
 raw_5ae8dc46_1002_40a5_b80f_d78819aa3d2d,Darren Halley,Darren Halley,LBW,3,player,13,23.076923076923077,3
@@ -947,11 +947,11 @@ raw_5620667d_87b8_4ce6_82e3_bab7e15ceece,Dean Perkins,Dean Perkins,Stumped,1,pla
 raw_bca07212_f93a_4d2a_b98b_8c2586427293,Dean Purvis,Dean Purvis,Caught,5,player,9,55.55555555555556,1
 raw_bca07212_f93a_4d2a_b98b_8c2586427293,Dean Purvis,Dean Purvis,Bowled,3,player,9,33.333333333333336,2
 raw_bca07212_f93a_4d2a_b98b_8c2586427293,Dean Purvis,Dean Purvis,Run out,1,player,9,11.11111111111111,4
-raw_1871f22e_66fc_47b7_9f53_a806420d62be,Deep Khanchandani,Deep Khanchandani,Caught,4,player,11,36.36363636363637,1
-raw_1871f22e_66fc_47b7_9f53_a806420d62be,Deep Khanchandani,Deep Khanchandani,Bowled,6,player,11,54.54545454545455,2
-raw_2280c126_a08f_43b3_b178_70f7084a8e19,Devansh Singhal,Devansh Singhal,Caught,6,player,18,33.333333333333336,1
-raw_2280c126_a08f_43b3_b178_70f7084a8e19,Devansh Singhal,Devansh Singhal,Bowled,9,player,18,50.0,2
-raw_2280c126_a08f_43b3_b178_70f7084a8e19,Devansh Singhal,Devansh Singhal,Run out,3,player,18,16.666666666666668,4
+raw_1871f22e_66fc_47b7_9f53_a806420d62be,Deep Khanchandani,Deep Khanchandani,Caught,5,player,12,41.666666666666664,1
+raw_1871f22e_66fc_47b7_9f53_a806420d62be,Deep Khanchandani,Deep Khanchandani,Bowled,6,player,12,50.0,2
+raw_2280c126_a08f_43b3_b178_70f7084a8e19,Devansh Singhal,Devansh Singhal,Caught,8,player,20,40.0,1
+raw_2280c126_a08f_43b3_b178_70f7084a8e19,Devansh Singhal,Devansh Singhal,Bowled,9,player,20,45.0,2
+raw_2280c126_a08f_43b3_b178_70f7084a8e19,Devansh Singhal,Devansh Singhal,Run out,3,player,20,15.0,4
 raw_a2f8d261_482d_4603_8bb6_ed5a01463e56,Devpreet Sidhu,Devpreet Sidhu,Caught,2,player,8,25.0,1
 raw_a2f8d261_482d_4603_8bb6_ed5a01463e56,Devpreet Sidhu,Devpreet Sidhu,Bowled,4,player,8,50.0,2
 raw_a2f8d261_482d_4603_8bb6_ed5a01463e56,Devpreet Sidhu,Devpreet Sidhu,Run out,2,player,8,25.0,4
@@ -1016,8 +1016,8 @@ raw_d1f5bb44_857e_4873_a5d7_4d2daa39c936,Dularthe Hapuarachdchi,Dularthe Hapuara
 raw_97733e24_3386_4019_bb66_6e07e8262e10,Dulina Millawabandara,Dulina Millawabandara,Caught,13,player,25,52.0,1
 raw_97733e24_3386_4019_bb66_6e07e8262e10,Dulina Millawabandara,Dulina Millawabandara,Bowled,11,player,25,44.0,2
 raw_97733e24_3386_4019_bb66_6e07e8262e10,Dulina Millawabandara,Dulina Millawabandara,Run out,1,player,25,4.0,4
-raw_42015b9f_d48c_4fdf_8c1c_9365b825bb52,Dulith Gunaratne,Dulith Gunaratne,Caught,18,player,23,78.26086956521739,1
-raw_42015b9f_d48c_4fdf_8c1c_9365b825bb52,Dulith Gunaratne,Dulith Gunaratne,Bowled,4,player,23,17.391304347826086,2
+raw_42015b9f_d48c_4fdf_8c1c_9365b825bb52,Dulith Gunaratne,Dulith Gunaratne,Caught,19,player,25,76.0,1
+raw_42015b9f_d48c_4fdf_8c1c_9365b825bb52,Dulith Gunaratne,Dulith Gunaratne,Bowled,5,player,25,20.0,2
 raw_4af9eb68_499f_4fd6_9e82_ddc75e207e4e,Dustin Edge,Dustin Edge,Caught,1,player,11,9.090909090909092,1
 raw_4af9eb68_499f_4fd6_9e82_ddc75e207e4e,Dustin Edge,Dustin Edge,Bowled,4,player,11,36.36363636363637,2
 raw_4af9eb68_499f_4fd6_9e82_ddc75e207e4e,Dustin Edge,Dustin Edge,Run out,2,player,11,18.181818181818183,4
@@ -1129,12 +1129,12 @@ raw_47931087_deec_4394_9da5_cec94a162d4c,Grant Broadley,Grant Broadley,Caught,8,
 raw_47931087_deec_4394_9da5_cec94a162d4c,Grant Broadley,Grant Broadley,Bowled,7,player,17,41.1764705882353,2
 raw_47931087_deec_4394_9da5_cec94a162d4c,Grant Broadley,Grant Broadley,Stumped,1,player,17,5.882352941176471,5
 raw_47931087_deec_4394_9da5_cec94a162d4c,Grant Broadley,Grant Broadley,Other,1,player,17,5.882352941176471,6
-raw_237ceb1c_17d7_4296_9506_e785f681755a,Grant Haye,Grant Haye,Caught,169,player,238,71.00840336134453,1
-raw_237ceb1c_17d7_4296_9506_e785f681755a,Grant Haye,Grant Haye,Bowled,36,player,238,15.126050420168067,2
-raw_237ceb1c_17d7_4296_9506_e785f681755a,Grant Haye,Grant Haye,LBW,21,player,238,8.823529411764707,3
-raw_237ceb1c_17d7_4296_9506_e785f681755a,Grant Haye,Grant Haye,Run out,8,player,238,3.361344537815126,4
-raw_237ceb1c_17d7_4296_9506_e785f681755a,Grant Haye,Grant Haye,Stumped,3,player,238,1.2605042016806722,5
-raw_237ceb1c_17d7_4296_9506_e785f681755a,Grant Haye,Grant Haye,Other,1,player,238,0.42016806722689076,6
+raw_237ceb1c_17d7_4296_9506_e785f681755a,Grant Haye,Grant Haye,Caught,169,player,239,70.7112970711297,1
+raw_237ceb1c_17d7_4296_9506_e785f681755a,Grant Haye,Grant Haye,Bowled,36,player,239,15.06276150627615,2
+raw_237ceb1c_17d7_4296_9506_e785f681755a,Grant Haye,Grant Haye,LBW,21,player,239,8.786610878661088,3
+raw_237ceb1c_17d7_4296_9506_e785f681755a,Grant Haye,Grant Haye,Run out,9,player,239,3.7656903765690375,4
+raw_237ceb1c_17d7_4296_9506_e785f681755a,Grant Haye,Grant Haye,Stumped,3,player,239,1.2552301255230125,5
+raw_237ceb1c_17d7_4296_9506_e785f681755a,Grant Haye,Grant Haye,Other,1,player,239,0.41841004184100417,6
 raw_f5860e82_6516_4516_81d8_a1439b3aa8ff,Greg Brown,Greg Brown,Caught,16,player,29,55.172413793103445,1
 raw_f5860e82_6516_4516_81d8_a1439b3aa8ff,Greg Brown,Greg Brown,Bowled,11,player,29,37.93103448275862,2
 raw_f5860e82_6516_4516_81d8_a1439b3aa8ff,Greg Brown,Greg Brown,LBW,1,player,29,3.4482758620689653,3
@@ -1188,11 +1188,11 @@ raw_9b718a89_6b8b_4f4e_8867_6533abc64950,Hari Rambhatla,Hari Rambhatla,Run out,2
 raw_2664c710_becf_46b8_ac9a_db219e734313,Harindra Krishna Mendu,Harindra Krishna Mendu,Caught,5,player,8,62.5,1
 raw_2664c710_becf_46b8_ac9a_db219e734313,Harindra Krishna Mendu,Harindra Krishna Mendu,LBW,2,player,8,25.0,3
 raw_2664c710_becf_46b8_ac9a_db219e734313,Harindra Krishna Mendu,Harindra Krishna Mendu,Run out,1,player,8,12.5,4
-harindra_mendu,Harindra Mendu,Harindra Mendu,Caught,26,player,52,50.0,1
-harindra_mendu,Harindra Mendu,Harindra Mendu,Bowled,7,player,52,13.461538461538462,2
-harindra_mendu,Harindra Mendu,Harindra Mendu,LBW,3,player,52,5.769230769230769,3
-harindra_mendu,Harindra Mendu,Harindra Mendu,Run out,14,player,52,26.923076923076923,4
-harindra_mendu,Harindra Mendu,Harindra Mendu,Stumped,2,player,52,3.8461538461538463,5
+harindra_mendu,Harindra Mendu,Harindra Mendu,Caught,27,player,53,50.943396226415096,1
+harindra_mendu,Harindra Mendu,Harindra Mendu,Bowled,7,player,53,13.20754716981132,2
+harindra_mendu,Harindra Mendu,Harindra Mendu,LBW,3,player,53,5.660377358490566,3
+harindra_mendu,Harindra Mendu,Harindra Mendu,Run out,14,player,53,26.41509433962264,4
+harindra_mendu,Harindra Mendu,Harindra Mendu,Stumped,2,player,53,3.7735849056603774,5
 raw_0227ee3e_1224_4fd9_9949_bc23785d2b07,Harindu Abhayaratne,Harindu Abhayaratne,Caught,7,player,16,43.75,1
 raw_0227ee3e_1224_4fd9_9949_bc23785d2b07,Harindu Abhayaratne,Harindu Abhayaratne,Bowled,9,player,16,56.25,2
 raw_2c36cda9_5d38_4db9_acf9_f0ca6d9dfee4,Harish Siva,Harish Siva,Caught,1,player,2,50.0,1
@@ -1204,10 +1204,10 @@ raw_b8f0c64f_047e_486e_bb7b_3b5e0c750852,Harper Vicic,Harper Vicic,Bowled,10,pla
 raw_b8f0c64f_047e_486e_bb7b_3b5e0c750852,Harper Vicic,Harper Vicic,LBW,1,player,18,5.555555555555555,3
 raw_a548dff3_3c27_48bc_83e3_69aa69d01075,Harsch Kothari,Harsch Kothari,Caught,6,player,7,85.71428571428571,1
 raw_a548dff3_3c27_48bc_83e3_69aa69d01075,Harsch Kothari,Harsch Kothari,Stumped,1,player,7,14.285714285714286,5
-raw_ac777130_399c_4a03_8533_dcc7c1d0017c,Harsha Krishna Mendu,Harsha Krishna Mendu,Caught,9,player,23,39.130434782608695,1
-raw_ac777130_399c_4a03_8533_dcc7c1d0017c,Harsha Krishna Mendu,Harsha Krishna Mendu,Bowled,10,player,23,43.47826086956522,2
-raw_ac777130_399c_4a03_8533_dcc7c1d0017c,Harsha Krishna Mendu,Harsha Krishna Mendu,LBW,2,player,23,8.695652173913043,3
-raw_ac777130_399c_4a03_8533_dcc7c1d0017c,Harsha Krishna Mendu,Harsha Krishna Mendu,Run out,1,player,23,4.3478260869565215,4
+raw_ac777130_399c_4a03_8533_dcc7c1d0017c,Harsha Krishna Mendu,Harsha Krishna Mendu,Caught,10,player,24,41.666666666666664,1
+raw_ac777130_399c_4a03_8533_dcc7c1d0017c,Harsha Krishna Mendu,Harsha Krishna Mendu,Bowled,10,player,24,41.666666666666664,2
+raw_ac777130_399c_4a03_8533_dcc7c1d0017c,Harsha Krishna Mendu,Harsha Krishna Mendu,LBW,2,player,24,8.333333333333334,3
+raw_ac777130_399c_4a03_8533_dcc7c1d0017c,Harsha Krishna Mendu,Harsha Krishna Mendu,Run out,1,player,24,4.166666666666667,4
 raw_33657226_9c2d_45be_8585_8645322bf4ff,Harsha Mendu,Harsha Mendu,Caught,7,player,14,50.0,1
 raw_33657226_9c2d_45be_8585_8645322bf4ff,Harsha Mendu,Harsha Mendu,Bowled,5,player,14,35.714285714285715,2
 raw_33657226_9c2d_45be_8585_8645322bf4ff,Harsha Mendu,Harsha Mendu,LBW,1,player,14,7.142857142857143,3
@@ -1237,11 +1237,11 @@ raw_d37ad4d0_0849_475d_aca4_8c656d406e3c,Hiten Naik,Hiten Naik,Caught,1,player,1
 raw_d37ad4d0_0849_475d_aca4_8c656d406e3c,Hiten Naik,Hiten Naik,Bowled,4,player,12,33.333333333333336,2
 raw_d37ad4d0_0849_475d_aca4_8c656d406e3c,Hiten Naik,Hiten Naik,Run out,2,player,12,16.666666666666668,4
 raw_d37ad4d0_0849_475d_aca4_8c656d406e3c,Hiten Naik,Hiten Naik,Other,5,player,12,41.666666666666664,6
-raw_c1bfbf0b_446d_457c_8e87_b95b8b4cdc5b,Hodge Tyssen,Hodge Tyssen,Caught,17,player,30,56.666666666666664,1
-raw_c1bfbf0b_446d_457c_8e87_b95b8b4cdc5b,Hodge Tyssen,Hodge Tyssen,Bowled,7,player,30,23.333333333333332,2
-raw_c1bfbf0b_446d_457c_8e87_b95b8b4cdc5b,Hodge Tyssen,Hodge Tyssen,Run out,4,player,30,13.333333333333334,4
-raw_c1bfbf0b_446d_457c_8e87_b95b8b4cdc5b,Hodge Tyssen,Hodge Tyssen,Stumped,1,player,30,3.3333333333333335,5
-raw_c1bfbf0b_446d_457c_8e87_b95b8b4cdc5b,Hodge Tyssen,Hodge Tyssen,Other,1,player,30,3.3333333333333335,6
+raw_c1bfbf0b_446d_457c_8e87_b95b8b4cdc5b,Hodge Tyssen,Hodge Tyssen,Caught,18,player,31,58.064516129032256,1
+raw_c1bfbf0b_446d_457c_8e87_b95b8b4cdc5b,Hodge Tyssen,Hodge Tyssen,Bowled,7,player,31,22.580645161290324,2
+raw_c1bfbf0b_446d_457c_8e87_b95b8b4cdc5b,Hodge Tyssen,Hodge Tyssen,Run out,4,player,31,12.903225806451612,4
+raw_c1bfbf0b_446d_457c_8e87_b95b8b4cdc5b,Hodge Tyssen,Hodge Tyssen,Stumped,1,player,31,3.225806451612903,5
+raw_c1bfbf0b_446d_457c_8e87_b95b8b4cdc5b,Hodge Tyssen,Hodge Tyssen,Other,1,player,31,3.225806451612903,6
 raw_5c49026b_c009_4843_b6ff_9d0f0fb4cabc,Hrishith Vinodh,Hrishith Vinodh,Caught,5,player,6,83.33333333333333,1
 raw_5c49026b_c009_4843_b6ff_9d0f0fb4cabc,Hrishith Vinodh,Hrishith Vinodh,Other,1,player,6,16.666666666666668,6
 raw_0fb632dd_a20a_41ed_9a3f_3c6a0037e65a,Hunter Morgan,Hunter Morgan,Caught,14,player,21,66.66666666666667,1
@@ -1339,11 +1339,11 @@ raw_a6721f2e_5831_42c0_be6d_ac7073df8b92,Jahaan Goel,Jahaan Goel,Other,1,player,
 raw_7b0c3cbb_bc0b_49ef_a5f2_f94680a178f6,Jai Westbury,Jai Westbury,Bowled,3,player,4,75.0,2
 raw_7b0c3cbb_bc0b_49ef_a5f2_f94680a178f6,Jai Westbury,Jai Westbury,Run out,1,player,4,25.0,4
 raw_f56b0bd2_5515_4684_8fe2_8fb4959673dc,Jaime Agaliotis,Jaime Agaliotis,Caught,4,player,4,100.0,1
-jaimee_ellwood,Jaimee Ellwood,Jaimee Ellwood,Caught,28,player,60,46.666666666666664,1
-jaimee_ellwood,Jaimee Ellwood,Jaimee Ellwood,Bowled,19,player,60,31.666666666666668,2
-jaimee_ellwood,Jaimee Ellwood,Jaimee Ellwood,LBW,5,player,60,8.333333333333334,3
-jaimee_ellwood,Jaimee Ellwood,Jaimee Ellwood,Run out,7,player,60,11.666666666666666,4
-jaimee_ellwood,Jaimee Ellwood,Jaimee Ellwood,Stumped,1,player,60,1.6666666666666667,5
+jaimee_ellwood,Jaimee Ellwood,Jaimee Ellwood,Caught,29,player,61,47.540983606557376,1
+jaimee_ellwood,Jaimee Ellwood,Jaimee Ellwood,Bowled,19,player,61,31.147540983606557,2
+jaimee_ellwood,Jaimee Ellwood,Jaimee Ellwood,LBW,5,player,61,8.19672131147541,3
+jaimee_ellwood,Jaimee Ellwood,Jaimee Ellwood,Run out,7,player,61,11.475409836065573,4
+jaimee_ellwood,Jaimee Ellwood,Jaimee Ellwood,Stumped,1,player,61,1.639344262295082,5
 raw_3ca93cb9_9d41_446a_982a_bc07b008daa4,Jake Bunce,Jake Bunce,Caught,4,player,5,80.0,1
 raw_3ca93cb9_9d41_446a_982a_bc07b008daa4,Jake Bunce,Jake Bunce,Other,1,player,5,20.0,6
 raw_60410712_d354_41d1_8da7_71c889b96c60,Jake Burrell,Jake Burrell,Caught,6,player,9,66.66666666666667,1
@@ -1354,10 +1354,10 @@ raw_c5c70bd0_f3a3_43c5_8065_92e6084b94dc,Jake Pascoe,Jake Pascoe,LBW,1,player,20
 raw_ed2a3c4f_31ae_4fb6_b217_849d1d6731ec,Jake Zinner,Jake Zinner,Caught,1,player,5,20.0,1
 raw_ed2a3c4f_31ae_4fb6_b217_849d1d6731ec,Jake Zinner,Jake Zinner,Bowled,3,player,5,60.0,2
 raw_ed2a3c4f_31ae_4fb6_b217_849d1d6731ec,Jake Zinner,Jake Zinner,Run out,1,player,5,20.0,4
-raw_7da2b1b9_d764_4449_a12b_db21c554ba9a,James Anderson,James Anderson,Caught,32,player,51,62.745098039215684,1
-raw_7da2b1b9_d764_4449_a12b_db21c554ba9a,James Anderson,James Anderson,Bowled,13,player,51,25.49019607843137,2
-raw_7da2b1b9_d764_4449_a12b_db21c554ba9a,James Anderson,James Anderson,LBW,3,player,51,5.882352941176471,3
-raw_7da2b1b9_d764_4449_a12b_db21c554ba9a,James Anderson,James Anderson,Run out,2,player,51,3.9215686274509802,4
+raw_7da2b1b9_d764_4449_a12b_db21c554ba9a,James Anderson,James Anderson,Caught,33,player,53,62.264150943396224,1
+raw_7da2b1b9_d764_4449_a12b_db21c554ba9a,James Anderson,James Anderson,Bowled,14,player,53,26.41509433962264,2
+raw_7da2b1b9_d764_4449_a12b_db21c554ba9a,James Anderson,James Anderson,LBW,3,player,53,5.660377358490566,3
+raw_7da2b1b9_d764_4449_a12b_db21c554ba9a,James Anderson,James Anderson,Run out,2,player,53,3.7735849056603774,4
 raw_35418e3a_696a_4e58_9dbb_45e5854e73f8,James Connolly,James Connolly,Bowled,1,player,1,100.0,2
 raw_d9cce18e_9a65_45a2_842d_93d5abaf9872,James Davis,James Davis,Bowled,1,player,1,100.0,2
 raw_70bfdd05_ad94_4875_af45_c8dc8007bb63,James Diskin,James Diskin,Caught,1,player,1,100.0,1
@@ -1769,11 +1769,11 @@ raw_d53fe95f_f2c1_47ee_b951_2bccde54f5a7,Madhushka Hemachandra,Madhushka Hemacha
 raw_d53fe95f_f2c1_47ee_b951_2bccde54f5a7,Madhushka Hemachandra,Madhushka Hemachandra,Bowled,6,player,9,66.66666666666667,2
 raw_d53fe95f_f2c1_47ee_b951_2bccde54f5a7,Madhushka Hemachandra,Madhushka Hemachandra,Run out,1,player,9,11.11111111111111,4
 raw_7761128d_375f_4372_a3fe_4882514085db,Mahir Khan,Mahir Khan,Bowled,2,player,2,100.0,2
-mahir_qureshi,Mahir Qureshi,Mahir Qureshi,Caught,54,player,93,58.064516129032256,1
-mahir_qureshi,Mahir Qureshi,Mahir Qureshi,Bowled,14,player,93,15.053763440860216,2
-mahir_qureshi,Mahir Qureshi,Mahir Qureshi,LBW,11,player,93,11.827956989247312,3
-mahir_qureshi,Mahir Qureshi,Mahir Qureshi,Run out,11,player,93,11.827956989247312,4
-mahir_qureshi,Mahir Qureshi,Mahir Qureshi,Stumped,3,player,93,3.225806451612903,5
+mahir_qureshi,Mahir Qureshi,Mahir Qureshi,Caught,55,player,95,57.89473684210526,1
+mahir_qureshi,Mahir Qureshi,Mahir Qureshi,Bowled,14,player,95,14.736842105263158,2
+mahir_qureshi,Mahir Qureshi,Mahir Qureshi,LBW,11,player,95,11.578947368421053,3
+mahir_qureshi,Mahir Qureshi,Mahir Qureshi,Run out,12,player,95,12.631578947368421,4
+mahir_qureshi,Mahir Qureshi,Mahir Qureshi,Stumped,3,player,95,3.1578947368421053,5
 raw_2a5095c8_8f73_41e6_abd6_582d0bf1d32c,Malin Ratnayake,Malin Ratnayake,Caught,29,player,57,50.87719298245614,1
 raw_2a5095c8_8f73_41e6_abd6_582d0bf1d32c,Malin Ratnayake,Malin Ratnayake,Bowled,18,player,57,31.57894736842105,2
 raw_2a5095c8_8f73_41e6_abd6_582d0bf1d32c,Malin Ratnayake,Malin Ratnayake,LBW,2,player,57,3.508771929824561,3
@@ -1974,8 +1974,8 @@ raw_e179f93d_560b_4b98_9abc_6739b861e0e4,Mohit Kadam,Mohit Kadam,Caught,6,player
 raw_e179f93d_560b_4b98_9abc_6739b861e0e4,Mohit Kadam,Mohit Kadam,Bowled,3,player,11,27.272727272727273,2
 raw_e179f93d_560b_4b98_9abc_6739b861e0e4,Mohit Kadam,Mohit Kadam,LBW,1,player,11,9.090909090909092,3
 raw_e179f93d_560b_4b98_9abc_6739b861e0e4,Mohit Kadam,Mohit Kadam,Run out,1,player,11,9.090909090909092,4
-raw_84c67d3b_bd0f_4a19_a446_ff1943b60a70,Morgan Arundell,Morgan Arundell,Caught,7,player,9,77.77777777777777,1
-raw_84c67d3b_bd0f_4a19_a446_ff1943b60a70,Morgan Arundell,Morgan Arundell,Run out,1,player,9,11.11111111111111,4
+raw_84c67d3b_bd0f_4a19_a446_ff1943b60a70,Morgan Arundell,Morgan Arundell,Caught,9,player,11,81.81818181818181,1
+raw_84c67d3b_bd0f_4a19_a446_ff1943b60a70,Morgan Arundell,Morgan Arundell,Run out,1,player,11,9.090909090909092,4
 raw_fcdc08f8_f0eb_4509_881a_c6ffc1020891,Morris Yu,Morris Yu,Bowled,3,player,3,100.0,2
 raw_be1f64d6_26ed_487c_ba49_c1992c7235e9,Mudassir Butt,Mudassir Butt,Caught,1,player,1,100.0,1
 raw_561b5dda_3abc_467a_b91f_147590e6ed10,Mujib Timori,Mujib Timori,Caught,16,player,23,69.56521739130434,1
@@ -2089,16 +2089,16 @@ raw_798eee68_c51b_4d1f_a9e3_5ce37288bcce,Nikhil Monga,Nikhil Monga,Run out,3,pla
 raw_45f3638d_3fd2_4a4f_b1cd_f3b306f0031e,Nilud Samarasinghe,Nilud Samarasinghe,Caught,2,player,7,28.571428571428573,1
 raw_45f3638d_3fd2_4a4f_b1cd_f3b306f0031e,Nilud Samarasinghe,Nilud Samarasinghe,Bowled,4,player,7,57.142857142857146,2
 raw_45f3638d_3fd2_4a4f_b1cd_f3b306f0031e,Nilud Samarasinghe,Nilud Samarasinghe,Run out,1,player,7,14.285714285714286,4
-nishnaath_kancharla,Nishnaath Kancharla,Nishnaath Kancharla,Caught,9,player,21,42.857142857142854,1
-nishnaath_kancharla,Nishnaath Kancharla,Nishnaath Kancharla,Bowled,8,player,21,38.095238095238095,2
-nishnaath_kancharla,Nishnaath Kancharla,Nishnaath Kancharla,Run out,2,player,21,9.523809523809524,4
-nishnaath_kancharla,Nishnaath Kancharla,Nishnaath Kancharla,Stumped,1,player,21,4.761904761904762,5
-nishnaath_kancharla,Nishnaath Kancharla,Nishnaath Kancharla,Other,1,player,21,4.761904761904762,6
-noel_blacker,Noel Blacker,Noel Blacker,Caught,66,player,101,65.34653465346534,1
-noel_blacker,Noel Blacker,Noel Blacker,Bowled,11,player,101,10.891089108910892,2
-noel_blacker,Noel Blacker,Noel Blacker,LBW,15,player,101,14.851485148514852,3
-noel_blacker,Noel Blacker,Noel Blacker,Run out,7,player,101,6.930693069306931,4
-noel_blacker,Noel Blacker,Noel Blacker,Stumped,2,player,101,1.9801980198019802,5
+nishnaath_kancharla,Nishnaath Kancharla,Nishnaath Kancharla,Caught,10,player,22,45.45454545454545,1
+nishnaath_kancharla,Nishnaath Kancharla,Nishnaath Kancharla,Bowled,8,player,22,36.36363636363637,2
+nishnaath_kancharla,Nishnaath Kancharla,Nishnaath Kancharla,Run out,2,player,22,9.090909090909092,4
+nishnaath_kancharla,Nishnaath Kancharla,Nishnaath Kancharla,Stumped,1,player,22,4.545454545454546,5
+nishnaath_kancharla,Nishnaath Kancharla,Nishnaath Kancharla,Other,1,player,22,4.545454545454546,6
+noel_blacker,Noel Blacker,Noel Blacker,Caught,67,player,102,65.68627450980392,1
+noel_blacker,Noel Blacker,Noel Blacker,Bowled,11,player,102,10.784313725490197,2
+noel_blacker,Noel Blacker,Noel Blacker,LBW,15,player,102,14.705882352941176,3
+noel_blacker,Noel Blacker,Noel Blacker,Run out,7,player,102,6.862745098039215,4
+noel_blacker,Noel Blacker,Noel Blacker,Stumped,2,player,102,1.9607843137254901,5
 raw_ab1e6e21_5393_45bc_8fde_b973a5c4d8a4,Ohmkaaran Kalaiarul,Ohmkaaran Kalaiarul,Caught,1,player,1,100.0,1
 raw_0b6ab035_9303_4e7c_942e_40543466513f,Ojas Parashar,Ojas Parashar,Caught,23,player,39,58.97435897435897,1
 raw_0b6ab035_9303_4e7c_942e_40543466513f,Ojas Parashar,Ojas Parashar,Bowled,9,player,39,23.076923076923077,2
@@ -2124,11 +2124,11 @@ raw_b52989e1_4d30_429b_84ed_5bdbe89356f2,P Cochrane,P Cochrane,Run out,1,player,
 raw_b52989e1_4d30_429b_84ed_5bdbe89356f2,P Cochrane,P Cochrane,Stumped,2,player,6,33.333333333333336,5
 raw_2b4a8dd6_26df_44f7_9592_41f25c7823d4,P Gordon,P Gordon,Caught,2,player,3,66.66666666666667,1
 raw_2b4a8dd6_26df_44f7_9592_41f25c7823d4,P Gordon,P Gordon,Stumped,1,player,3,33.333333333333336,5
-raw_577c54ec_5298_41c7_bd0a_b56d36240a6d,Panav Negi,Panav Negi,Caught,22,player,37,59.45945945945946,1
-raw_577c54ec_5298_41c7_bd0a_b56d36240a6d,Panav Negi,Panav Negi,Bowled,9,player,37,24.324324324324323,2
-raw_577c54ec_5298_41c7_bd0a_b56d36240a6d,Panav Negi,Panav Negi,LBW,1,player,37,2.7027027027027026,3
-raw_577c54ec_5298_41c7_bd0a_b56d36240a6d,Panav Negi,Panav Negi,Run out,3,player,37,8.108108108108109,4
-raw_577c54ec_5298_41c7_bd0a_b56d36240a6d,Panav Negi,Panav Negi,Stumped,2,player,37,5.405405405405405,5
+raw_577c54ec_5298_41c7_bd0a_b56d36240a6d,Panav Negi,Panav Negi,Caught,24,player,39,61.53846153846154,1
+raw_577c54ec_5298_41c7_bd0a_b56d36240a6d,Panav Negi,Panav Negi,Bowled,9,player,39,23.076923076923077,2
+raw_577c54ec_5298_41c7_bd0a_b56d36240a6d,Panav Negi,Panav Negi,LBW,1,player,39,2.5641025641025643,3
+raw_577c54ec_5298_41c7_bd0a_b56d36240a6d,Panav Negi,Panav Negi,Run out,3,player,39,7.6923076923076925,4
+raw_577c54ec_5298_41c7_bd0a_b56d36240a6d,Panav Negi,Panav Negi,Stumped,2,player,39,5.128205128205129,5
 raw_f58aec9b_7225_4d9b_8ea0_bf679b36780d,Panshul Puri,Panshul Puri,Caught,3,player,6,50.0,1
 raw_f58aec9b_7225_4d9b_8ea0_bf679b36780d,Panshul Puri,Panshul Puri,Bowled,3,player,6,50.0,2
 raw_d2a6a7de_55af_434e_ac48_a96763f6dc07,Parth Mehta,Parth Mehta,Bowled,1,player,2,50.0,2
@@ -2343,11 +2343,11 @@ raw_180518c4_ab5d_4fc5_893d_75a9ab85035c,Ravin Mehra,Ravin Mehra,LBW,4,player,17
 raw_180518c4_ab5d_4fc5_893d_75a9ab85035c,Ravin Mehra,Ravin Mehra,Run out,1,player,17,5.882352941176471,4
 raw_dd357667_d2a7_4f78_94a1_e17b9a182481,Ray Camilleri,Ray Camilleri,Bowled,1,player,2,50.0,2
 raw_dd357667_d2a7_4f78_94a1_e17b9a182481,Ray Camilleri,Ray Camilleri,Run out,1,player,2,50.0,4
-reece_anderson,Reece Anderson,Reece Anderson,Caught,50,player,89,56.17977528089887,1
-reece_anderson,Reece Anderson,Reece Anderson,Bowled,24,player,89,26.96629213483146,2
-reece_anderson,Reece Anderson,Reece Anderson,LBW,5,player,89,5.617977528089888,3
-reece_anderson,Reece Anderson,Reece Anderson,Run out,7,player,89,7.865168539325842,4
-reece_anderson,Reece Anderson,Reece Anderson,Stumped,3,player,89,3.3707865168539324,5
+reece_anderson,Reece Anderson,Reece Anderson,Caught,52,player,91,57.142857142857146,1
+reece_anderson,Reece Anderson,Reece Anderson,Bowled,24,player,91,26.373626373626372,2
+reece_anderson,Reece Anderson,Reece Anderson,LBW,5,player,91,5.4945054945054945,3
+reece_anderson,Reece Anderson,Reece Anderson,Run out,7,player,91,7.6923076923076925,4
+reece_anderson,Reece Anderson,Reece Anderson,Stumped,3,player,91,3.2967032967032965,5
 raw_3a15fda4_32d3_4d3f_b833_92c3db0e01fc,Revan Patil,Revan Patil,Caught,1,player,2,50.0,1
 raw_3a15fda4_32d3_4d3f_b833_92c3db0e01fc,Revan Patil,Revan Patil,Bowled,1,player,2,50.0,2
 raw_184510d4_e736_4675_88c6_ad2e26bc3b4c,Reya Pandya,Reya Pandya,Caught,1,player,6,16.666666666666668,1
@@ -2519,10 +2519,10 @@ sachith_prasad,Sachith Prasad,Sachith Prasad,Bowled,24,player,88,27.272727272727
 sachith_prasad,Sachith Prasad,Sachith Prasad,LBW,1,player,88,1.1363636363636365,3
 sachith_prasad,Sachith Prasad,Sachith Prasad,Run out,9,player,88,10.227272727272727,4
 sachith_prasad,Sachith Prasad,Sachith Prasad,Stumped,2,player,88,2.272727272727273,5
-sahas_baduraliya,Sahas Baduraliya,Sahas Baduraliya,Caught,7,player,18,38.888888888888886,1
-sahas_baduraliya,Sahas Baduraliya,Sahas Baduraliya,Bowled,6,player,18,33.333333333333336,2
-sahas_baduraliya,Sahas Baduraliya,Sahas Baduraliya,Run out,4,player,18,22.22222222222222,4
-sahas_baduraliya,Sahas Baduraliya,Sahas Baduraliya,Other,1,player,18,5.555555555555555,6
+sahas_baduraliya,Sahas Baduraliya,Sahas Baduraliya,Caught,8,player,19,42.10526315789474,1
+sahas_baduraliya,Sahas Baduraliya,Sahas Baduraliya,Bowled,6,player,19,31.57894736842105,2
+sahas_baduraliya,Sahas Baduraliya,Sahas Baduraliya,Run out,4,player,19,21.05263157894737,4
+sahas_baduraliya,Sahas Baduraliya,Sahas Baduraliya,Other,1,player,19,5.2631578947368425,6
 raw_d816340d_73e1_4395_953b_8f9e2ea91984,Saijan Thananjeyan,Saijan Thananjeyan,Bowled,2,player,2,100.0,2
 raw_bcb50fcf_9136_4463_9a7c_ea150beb5026,Sailavan Ramesh,Sailavan Ramesh,Caught,4,player,8,50.0,1
 raw_bcb50fcf_9136_4463_9a7c_ea150beb5026,Sailavan Ramesh,Sailavan Ramesh,Bowled,2,player,8,25.0,2
@@ -2640,10 +2640,10 @@ raw_0e6dbc75_7ead_4d9a_aeca_f0616cda68d2,Senon Hewawasam,Senon Hewawasam,Other,1
 raw_65062bd5_4b58_4f02_8d8d_b957d8290941,Seran Parathan,Seran Parathan,Caught,2,player,5,40.0,1
 raw_65062bd5_4b58_4f02_8d8d_b957d8290941,Seran Parathan,Seran Parathan,Bowled,2,player,5,40.0,2
 raw_65062bd5_4b58_4f02_8d8d_b957d8290941,Seran Parathan,Seran Parathan,Run out,1,player,5,20.0,4
-raw_bbd3f925_daf9_4610_b338_993f0b73feb2,Shaan Kandola,Shaan Kandola,Caught,19,player,32,59.375,1
-raw_bbd3f925_daf9_4610_b338_993f0b73feb2,Shaan Kandola,Shaan Kandola,Bowled,6,player,32,18.75,2
-raw_bbd3f925_daf9_4610_b338_993f0b73feb2,Shaan Kandola,Shaan Kandola,LBW,2,player,32,6.25,3
-raw_bbd3f925_daf9_4610_b338_993f0b73feb2,Shaan Kandola,Shaan Kandola,Run out,5,player,32,15.625,4
+raw_bbd3f925_daf9_4610_b338_993f0b73feb2,Shaan Kandola,Shaan Kandola,Caught,20,player,33,60.60606060606061,1
+raw_bbd3f925_daf9_4610_b338_993f0b73feb2,Shaan Kandola,Shaan Kandola,Bowled,6,player,33,18.181818181818183,2
+raw_bbd3f925_daf9_4610_b338_993f0b73feb2,Shaan Kandola,Shaan Kandola,LBW,2,player,33,6.0606060606060606,3
+raw_bbd3f925_daf9_4610_b338_993f0b73feb2,Shaan Kandola,Shaan Kandola,Run out,5,player,33,15.151515151515152,4
 raw_8d7f8057_2f4a_4574_8c2c_6c2ea00221a9,Shahid Ghani,Shahid Ghani,Caught,7,player,11,63.63636363636363,1
 raw_8d7f8057_2f4a_4574_8c2c_6c2ea00221a9,Shahid Ghani,Shahid Ghani,Bowled,4,player,11,36.36363636363637,2
 raw_9d621f1e_2931_4432_8b45_842eae7b32bb,Shailendra Sircar,Shailendra Sircar,Caught,2,player,3,66.66666666666667,1
@@ -2667,13 +2667,13 @@ raw_3b819253_cd96_40c0_93cc_7aabe5770100,Sharan Prakash,Sharan Prakash,Run out,2
 raw_ded0718e_caa2_4153_979a_8a0a557f761a,Shasindu Abhayaratne,Shasindu Abhayaratne,Caught,3,player,5,60.0,1
 raw_ded0718e_caa2_4153_979a_8a0a557f761a,Shasindu Abhayaratne,Shasindu Abhayaratne,Bowled,1,player,5,20.0,2
 raw_ded0718e_caa2_4153_979a_8a0a557f761a,Shasindu Abhayaratne,Shasindu Abhayaratne,Run out,1,player,5,20.0,4
-raw_2377cd57_43e2_4849_a2f3_3a87689d1f2f,Shaunik Sharma,Shaunik Sharma,Caught,4,player,19,21.05263157894737,1
-raw_2377cd57_43e2_4849_a2f3_3a87689d1f2f,Shaunik Sharma,Shaunik Sharma,Bowled,12,player,19,63.1578947368421,2
-raw_2377cd57_43e2_4849_a2f3_3a87689d1f2f,Shaunik Sharma,Shaunik Sharma,Run out,2,player,19,10.526315789473685,4
-raw_2377cd57_43e2_4849_a2f3_3a87689d1f2f,Shaunik Sharma,Shaunik Sharma,Stumped,1,player,19,5.2631578947368425,5
-raw_953459c3_923b_4e57_a4df_8318b5c6cdf7,Shaurya Nikam,Shaurya Nikam,Caught,3,player,10,30.0,1
-raw_953459c3_923b_4e57_a4df_8318b5c6cdf7,Shaurya Nikam,Shaurya Nikam,Bowled,5,player,10,50.0,2
-raw_953459c3_923b_4e57_a4df_8318b5c6cdf7,Shaurya Nikam,Shaurya Nikam,Run out,2,player,10,20.0,4
+raw_2377cd57_43e2_4849_a2f3_3a87689d1f2f,Shaunik Sharma,Shaunik Sharma,Caught,4,player,20,20.0,1
+raw_2377cd57_43e2_4849_a2f3_3a87689d1f2f,Shaunik Sharma,Shaunik Sharma,Bowled,13,player,20,65.0,2
+raw_2377cd57_43e2_4849_a2f3_3a87689d1f2f,Shaunik Sharma,Shaunik Sharma,Run out,2,player,20,10.0,4
+raw_2377cd57_43e2_4849_a2f3_3a87689d1f2f,Shaunik Sharma,Shaunik Sharma,Stumped,1,player,20,5.0,5
+raw_953459c3_923b_4e57_a4df_8318b5c6cdf7,Shaurya Nikam,Shaurya Nikam,Caught,4,player,11,36.36363636363637,1
+raw_953459c3_923b_4e57_a4df_8318b5c6cdf7,Shaurya Nikam,Shaurya Nikam,Bowled,5,player,11,45.45454545454545,2
+raw_953459c3_923b_4e57_a4df_8318b5c6cdf7,Shaurya Nikam,Shaurya Nikam,Run out,2,player,11,18.181818181818183,4
 raw_3894e381_b5a1_42c7_a64a_44535d6b609c,Shayan Malik,Shayan Malik,Caught,4,player,10,40.0,1
 raw_3894e381_b5a1_42c7_a64a_44535d6b609c,Shayan Malik,Shayan Malik,Bowled,2,player,10,20.0,2
 raw_3894e381_b5a1_42c7_a64a_44535d6b609c,Shayan Malik,Shayan Malik,LBW,1,player,10,10.0,3
@@ -2694,10 +2694,10 @@ raw_49c78517_9bae_45c4_a6a0_7cac857c075b,Shiju Vargheer,Shiju Vargheer,Caught,3,
 raw_c0d9fa9f_1ced_4b96_a9e4_64b5c15ca6e4,Shithy Chandrasekaran,Shithy Chandrasekaran,Caught,4,player,9,44.44444444444444,1
 raw_c0d9fa9f_1ced_4b96_a9e4_64b5c15ca6e4,Shithy Chandrasekaran,Shithy Chandrasekaran,Bowled,3,player,9,33.333333333333336,2
 raw_c0d9fa9f_1ced_4b96_a9e4_64b5c15ca6e4,Shithy Chandrasekaran,Shithy Chandrasekaran,Stumped,2,player,9,22.22222222222222,5
-raw_3d53c671_8a3a_47a2_9ca0_7eac6d578264,Shiv Patel,Shiv Patel,Caught,14,player,27,51.851851851851855,1
-raw_3d53c671_8a3a_47a2_9ca0_7eac6d578264,Shiv Patel,Shiv Patel,Bowled,8,player,27,29.62962962962963,2
-raw_3d53c671_8a3a_47a2_9ca0_7eac6d578264,Shiv Patel,Shiv Patel,Run out,4,player,27,14.814814814814815,4
-raw_3d53c671_8a3a_47a2_9ca0_7eac6d578264,Shiv Patel,Shiv Patel,Stumped,1,player,27,3.7037037037037037,5
+raw_3d53c671_8a3a_47a2_9ca0_7eac6d578264,Shiv Patel,Shiv Patel,Caught,15,player,29,51.724137931034484,1
+raw_3d53c671_8a3a_47a2_9ca0_7eac6d578264,Shiv Patel,Shiv Patel,Bowled,8,player,29,27.586206896551722,2
+raw_3d53c671_8a3a_47a2_9ca0_7eac6d578264,Shiv Patel,Shiv Patel,Run out,4,player,29,13.793103448275861,4
+raw_3d53c671_8a3a_47a2_9ca0_7eac6d578264,Shiv Patel,Shiv Patel,Stumped,1,player,29,3.4482758620689653,5
 raw_9792612e_fca8_4ac8_ba09_e82e77057b98,Shivo Arivalakan,Shivo Arivalakan,Caught,5,player,17,29.41176470588235,1
 raw_9792612e_fca8_4ac8_ba09_e82e77057b98,Shivo Arivalakan,Shivo Arivalakan,Bowled,11,player,17,64.70588235294117,2
 raw_9792612e_fca8_4ac8_ba09_e82e77057b98,Shivo Arivalakan,Shivo Arivalakan,Run out,1,player,17,5.882352941176471,4
@@ -2707,10 +2707,10 @@ raw_3311122c_f0c7_4396_8e8d_1b94a3da6907,Shreshtah Manjunath,Shreshtah Manjunath
 raw_3311122c_f0c7_4396_8e8d_1b94a3da6907,Shreshtah Manjunath,Shreshtah Manjunath,Bowled,5,player,9,55.55555555555556,2
 raw_3311122c_f0c7_4396_8e8d_1b94a3da6907,Shreshtah Manjunath,Shreshtah Manjunath,Run out,2,player,9,22.22222222222222,4
 raw_3311122c_f0c7_4396_8e8d_1b94a3da6907,Shreshtah Manjunath,Shreshtah Manjunath,Other,1,player,9,11.11111111111111,6
-raw_55751160_94a5_4fa3_8bcc_369b7ca95ef0,Shrey Patel,Shrey Patel,Caught,9,player,12,75.0,1
-raw_55751160_94a5_4fa3_8bcc_369b7ca95ef0,Shrey Patel,Shrey Patel,Bowled,1,player,12,8.333333333333334,2
-raw_55751160_94a5_4fa3_8bcc_369b7ca95ef0,Shrey Patel,Shrey Patel,Run out,1,player,12,8.333333333333334,4
-raw_55751160_94a5_4fa3_8bcc_369b7ca95ef0,Shrey Patel,Shrey Patel,Stumped,1,player,12,8.333333333333334,5
+raw_55751160_94a5_4fa3_8bcc_369b7ca95ef0,Shrey Patel,Shrey Patel,Caught,10,player,13,76.92307692307692,1
+raw_55751160_94a5_4fa3_8bcc_369b7ca95ef0,Shrey Patel,Shrey Patel,Bowled,1,player,13,7.6923076923076925,2
+raw_55751160_94a5_4fa3_8bcc_369b7ca95ef0,Shrey Patel,Shrey Patel,Run out,1,player,13,7.6923076923076925,4
+raw_55751160_94a5_4fa3_8bcc_369b7ca95ef0,Shrey Patel,Shrey Patel,Stumped,1,player,13,7.6923076923076925,5
 raw_921bd2c6_11da_499a_b2f0_cb0e252167c6,Shreyaj Guha,Shreyaj Guha,Bowled,9,player,12,75.0,2
 raw_921bd2c6_11da_499a_b2f0_cb0e252167c6,Shreyaj Guha,Shreyaj Guha,Run out,2,player,12,16.666666666666668,4
 raw_921bd2c6_11da_499a_b2f0_cb0e252167c6,Shreyaj Guha,Shreyaj Guha,Other,1,player,12,8.333333333333334,6
@@ -2740,11 +2740,11 @@ raw_46924919_7f28_4f0b_a6dd_a2d9c8ce815a,Siddharth Bhatt,Siddharth Bhatt,Bowled,
 raw_46924919_7f28_4f0b_a6dd_a2d9c8ce815a,Siddharth Bhatt,Siddharth Bhatt,Run out,2,player,6,33.333333333333336,4
 raw_4d2abb15_cdc1_4459_98b3_dfb8e6541b47,Siddharth Dhall,Siddharth Dhall,Bowled,4,player,5,80.0,2
 raw_4d2abb15_cdc1_4459_98b3_dfb8e6541b47,Siddharth Dhall,Siddharth Dhall,Run out,1,player,5,20.0,4
-raw_b87aa1b8_3610_48e4_8d91_5207f4650c42,Siddharth Gomatam,Siddharth Gomatam,Caught,4,player,13,30.76923076923077,1
-raw_b87aa1b8_3610_48e4_8d91_5207f4650c42,Siddharth Gomatam,Siddharth Gomatam,Bowled,8,player,13,61.53846153846154,2
-raw_8846b304_210d_4ca4_826f_e23a482df465,Siddharth Kelaiya,Siddharth Kelaiya,Caught,6,player,26,23.076923076923077,1
-raw_8846b304_210d_4ca4_826f_e23a482df465,Siddharth Kelaiya,Siddharth Kelaiya,Bowled,13,player,26,50.0,2
-raw_8846b304_210d_4ca4_826f_e23a482df465,Siddharth Kelaiya,Siddharth Kelaiya,Run out,7,player,26,26.923076923076923,4
+raw_b87aa1b8_3610_48e4_8d91_5207f4650c42,Siddharth Gomatam,Siddharth Gomatam,Caught,4,player,14,28.571428571428573,1
+raw_b87aa1b8_3610_48e4_8d91_5207f4650c42,Siddharth Gomatam,Siddharth Gomatam,Bowled,9,player,14,64.28571428571429,2
+raw_8846b304_210d_4ca4_826f_e23a482df465,Siddharth Kelaiya,Siddharth Kelaiya,Caught,7,player,27,25.925925925925927,1
+raw_8846b304_210d_4ca4_826f_e23a482df465,Siddharth Kelaiya,Siddharth Kelaiya,Bowled,13,player,27,48.148148148148145,2
+raw_8846b304_210d_4ca4_826f_e23a482df465,Siddharth Kelaiya,Siddharth Kelaiya,Run out,7,player,27,25.925925925925927,4
 raw_80204248_8c56_47bb_8d8f_4ba169c7cc75,Siddharth Ramakrishnan,Siddharth Ramakrishnan,Caught,3,player,5,60.0,1
 raw_80204248_8c56_47bb_8d8f_4ba169c7cc75,Siddharth Ramakrishnan,Siddharth Ramakrishnan,Bowled,2,player,5,40.0,2
 raw_eb45dd26_3a4d_477e_80b6_a1bbe2405196,Simo Ivetic,Simo Ivetic,Caught,21,player,28,75.0,1
@@ -2800,9 +2800,9 @@ raw_04a59910_b027_47d1_9158_82ec4af69428,Sriram Sankar,Sriram Sankar,Run out,4,p
 raw_04a59910_b027_47d1_9158_82ec4af69428,Sriram Sankar,Sriram Sankar,Stumped,1,player,12,8.333333333333334,5
 raw_04a59910_b027_47d1_9158_82ec4af69428,Sriram Sankar,Sriram Sankar,Other,1,player,12,8.333333333333334,6
 raw_59606bf3_52e9_41eb_9d03_c0ea42e335dd,Srivatsav Muduganti,Srivatsav Muduganti,Run out,1,player,1,100.0,4
-raw_e4a5e975_3986_4d63_a469_9e32bc654770,Sruthik Chitrala,Sruthik Chitrala,Caught,2,player,9,22.22222222222222,1
-raw_e4a5e975_3986_4d63_a469_9e32bc654770,Sruthik Chitrala,Sruthik Chitrala,Bowled,6,player,9,66.66666666666667,2
-raw_e4a5e975_3986_4d63_a469_9e32bc654770,Sruthik Chitrala,Sruthik Chitrala,Run out,1,player,9,11.11111111111111,4
+raw_e4a5e975_3986_4d63_a469_9e32bc654770,Sruthik Chitrala,Sruthik Chitrala,Caught,3,player,10,30.0,1
+raw_e4a5e975_3986_4d63_a469_9e32bc654770,Sruthik Chitrala,Sruthik Chitrala,Bowled,6,player,10,60.0,2
+raw_e4a5e975_3986_4d63_a469_9e32bc654770,Sruthik Chitrala,Sruthik Chitrala,Run out,1,player,10,10.0,4
 raw_16b8c39c_5353_4c1a_b20b_147dedd107e4,Stanley Gunde,Stanley Gunde,Caught,1,player,1,100.0,1
 raw_4fc48801_698a_47c2_b26d_5479a1091329,Stefan Jarosz-Setiawan,Stefan Jarosz-Setiawan,Caught,3,player,5,60.0,1
 raw_4fc48801_698a_47c2_b26d_5479a1091329,Stefan Jarosz-Setiawan,Stefan Jarosz-Setiawan,Bowled,1,player,5,20.0,2
@@ -2905,8 +2905,8 @@ raw_e528d8b0_55f7_496e_8666_41bfb2d282df,Themera Amuhotuwa,Themera Amuhotuwa,Cau
 raw_e528d8b0_55f7_496e_8666_41bfb2d282df,Themera Amuhotuwa,Themera Amuhotuwa,Bowled,2,player,3,66.66666666666667,2
 raw_730d9223_fdde_48fa_af6e_805d8678b94c,Thevindu Wijesundara,Thevindu Wijesundara,Caught,6,player,9,66.66666666666667,1
 raw_730d9223_fdde_48fa_af6e_805d8678b94c,Thevindu Wijesundara,Thevindu Wijesundara,Bowled,3,player,9,33.333333333333336,2
-raw_8c8133d6_6eb8_4dca_a7fb_9e37d3ed51cd,Theviru Perera,Theviru Perera,Caught,1,player,6,16.666666666666668,1
-raw_8c8133d6_6eb8_4dca_a7fb_9e37d3ed51cd,Theviru Perera,Theviru Perera,Run out,2,player,6,33.333333333333336,4
+raw_8c8133d6_6eb8_4dca_a7fb_9e37d3ed51cd,Theviru Perera,Theviru Perera,Caught,1,player,7,14.285714285714286,1
+raw_8c8133d6_6eb8_4dca_a7fb_9e37d3ed51cd,Theviru Perera,Theviru Perera,Run out,3,player,7,42.857142857142854,4
 raw_ab476f5c_1200_4e11_9968_36548fcfbea1,Thilanga Jayasuriya,Thilanga Jayasuriya,Caught,8,player,14,57.142857142857146,1
 raw_ebf7e442_55f3_4a64_bb53_120df3d6df4f,Thilanga Jayasuriya,Thilanga Jayasuriya,Caught,4,player,5,80.0,1
 raw_ab476f5c_1200_4e11_9968_36548fcfbea1,Thilanga Jayasuriya,Thilanga Jayasuriya,Bowled,2,player,14,14.285714285714286,2
@@ -2997,13 +2997,13 @@ raw_3d98f5b0_7666_4c1a_8ab7_2407ed62ded9,Uditha Warnakulasooriya,Uditha Warnakul
 raw_3d98f5b0_7666_4c1a_8ab7_2407ed62ded9,Uditha Warnakulasooriya,Uditha Warnakulasooriya,Run out,2,player,12,16.666666666666668,4
 raw_3d98f5b0_7666_4c1a_8ab7_2407ed62ded9,Uditha Warnakulasooriya,Uditha Warnakulasooriya,Stumped,1,player,12,8.333333333333334,5
 raw_893a5ace_dfc8_4a0c_8988_e5877f946b18,Ulhas Kasbekar,Ulhas Kasbekar,Caught,1,player,1,100.0,1
-raw_f1bb8d00_986c_4658_867b_df54edce49eb,Umesh Naga Sashank Katta,Umesh Naga Sashank Katta,Caught,10,player,18,55.55555555555556,1
-raw_f1bb8d00_986c_4658_867b_df54edce49eb,Umesh Naga Sashank Katta,Umesh Naga Sashank Katta,Bowled,4,player,18,22.22222222222222,2
-raw_f1bb8d00_986c_4658_867b_df54edce49eb,Umesh Naga Sashank Katta,Umesh Naga Sashank Katta,Run out,1,player,18,5.555555555555555,4
-raw_00000000_0000_0000_0000_000000000001,Unknown Player_1,Unknown Player_1,Caught,1,player,11,9.090909090909092,1
-raw_00000000_0000_0000_0000_000000000001,Unknown Player_1,Unknown Player_1,Bowled,1,player,11,9.090909090909092,2
-raw_00000000_0000_0000_0000_000000000001,Unknown Player_1,Unknown Player_1,Run out,1,player,11,9.090909090909092,4
-raw_00000000_0000_0000_0000_000000000002,Unknown Player_2,Unknown Player_2,Bowled,1,player,1,100.0,2
+raw_f1bb8d00_986c_4658_867b_df54edce49eb,Umesh Naga Sashank Katta,Umesh Naga Sashank Katta,Caught,11,player,19,57.89473684210526,1
+raw_f1bb8d00_986c_4658_867b_df54edce49eb,Umesh Naga Sashank Katta,Umesh Naga Sashank Katta,Bowled,4,player,19,21.05263157894737,2
+raw_f1bb8d00_986c_4658_867b_df54edce49eb,Umesh Naga Sashank Katta,Umesh Naga Sashank Katta,Run out,1,player,19,5.2631578947368425,4
+,Private player,Private player,Caught,1,player,11,9.090909090909092,1
+,Private player,Private player,Bowled,1,player,11,9.090909090909092,2
+,Private player,Private player,Run out,1,player,11,9.090909090909092,4
+,Private player,Private player,Bowled,1,player,1,100.0,2
 raw_59c5a68b_332c_40c1_8318_d8b4b43ae187,Usman Khokhar,Usman Khokhar,Caught,1,player,1,100.0,1
 raw_9297bdae_7341_46be_adbc_46569819faac,V Pathman,V Pathman,Caught,1,player,2,50.0,1
 raw_9297bdae_7341_46be_adbc_46569819faac,V Pathman,V Pathman,Bowled,1,player,2,50.0,2
@@ -3029,10 +3029,10 @@ raw_85650a48_8f33_42ad_b118_d45d02da9aa0,Varun Lakshmanan,Varun Lakshmanan,LBW,2
 raw_85650a48_8f33_42ad_b118_d45d02da9aa0,Varun Lakshmanan,Varun Lakshmanan,Run out,1,player,15,6.666666666666667,4
 raw_6657849c_f3c7_453d_8ac2_05f4ddfffdc2,Vasudeu Cheukumilli,Vasudeu Cheukumilli,Caught,1,player,2,50.0,1
 raw_6657849c_f3c7_453d_8ac2_05f4ddfffdc2,Vasudeu Cheukumilli,Vasudeu Cheukumilli,Bowled,1,player,2,50.0,2
-raw_8d693c52_b5b5_4933_837e_49e2cc452735,Vedant Joshi,Vedant Joshi,Caught,29,player,59,49.152542372881356,1
-raw_8d693c52_b5b5_4933_837e_49e2cc452735,Vedant Joshi,Vedant Joshi,Bowled,22,player,59,37.28813559322034,2
-raw_8d693c52_b5b5_4933_837e_49e2cc452735,Vedant Joshi,Vedant Joshi,LBW,3,player,59,5.084745762711864,3
-raw_8d693c52_b5b5_4933_837e_49e2cc452735,Vedant Joshi,Vedant Joshi,Run out,5,player,59,8.474576271186441,4
+raw_8d693c52_b5b5_4933_837e_49e2cc452735,Vedant Joshi,Vedant Joshi,Caught,29,player,60,48.333333333333336,1
+raw_8d693c52_b5b5_4933_837e_49e2cc452735,Vedant Joshi,Vedant Joshi,Bowled,23,player,60,38.333333333333336,2
+raw_8d693c52_b5b5_4933_837e_49e2cc452735,Vedant Joshi,Vedant Joshi,LBW,3,player,60,5.0,3
+raw_8d693c52_b5b5_4933_837e_49e2cc452735,Vedant Joshi,Vedant Joshi,Run out,5,player,60,8.333333333333334,4
 raw_46aebc1c_5f59_4b24_91bd_7e03aa0f9384,Vedant Nandakumar,Vedant Nandakumar,Bowled,1,player,2,50.0,2
 raw_46aebc1c_5f59_4b24_91bd_7e03aa0f9384,Vedant Nandakumar,Vedant Nandakumar,Run out,1,player,2,50.0,4
 raw_ce9bac86_87af_48f1_a1fb_9030b35f4400,Vedant Singh,Vedant Singh,Caught,14,player,27,51.851851851851855,1
@@ -3048,10 +3048,10 @@ raw_e904c849_3cd5_4fbf_8257_21f91c7b5f22,Vibs Wardher,Vibs Wardher,Run out,2,pla
 raw_1b73d83b_274d_485b_9d50_ae8a77318e82,Videsh Wagh,Videsh Wagh,Caught,24,player,35,68.57142857142857,1
 raw_1b73d83b_274d_485b_9d50_ae8a77318e82,Videsh Wagh,Videsh Wagh,Bowled,10,player,35,28.571428571428573,2
 raw_1b73d83b_274d_485b_9d50_ae8a77318e82,Videsh Wagh,Videsh Wagh,Other,1,player,35,2.857142857142857,6
-raw_aa6bd8c6_c2cc_4154_8f0e_efba5eb723d1,Vihaan Tomer,Vihaan Tomer,Caught,6,player,18,33.333333333333336,1
-raw_aa6bd8c6_c2cc_4154_8f0e_efba5eb723d1,Vihaan Tomer,Vihaan Tomer,Bowled,8,player,18,44.44444444444444,2
-raw_aa6bd8c6_c2cc_4154_8f0e_efba5eb723d1,Vihaan Tomer,Vihaan Tomer,LBW,1,player,18,5.555555555555555,3
-raw_aa6bd8c6_c2cc_4154_8f0e_efba5eb723d1,Vihaan Tomer,Vihaan Tomer,Run out,2,player,18,11.11111111111111,4
+raw_aa6bd8c6_c2cc_4154_8f0e_efba5eb723d1,Vihaan Tomer,Vihaan Tomer,Caught,7,player,20,35.0,1
+raw_aa6bd8c6_c2cc_4154_8f0e_efba5eb723d1,Vihaan Tomer,Vihaan Tomer,Bowled,9,player,20,45.0,2
+raw_aa6bd8c6_c2cc_4154_8f0e_efba5eb723d1,Vihaan Tomer,Vihaan Tomer,LBW,1,player,20,5.0,3
+raw_aa6bd8c6_c2cc_4154_8f0e_efba5eb723d1,Vihaan Tomer,Vihaan Tomer,Run out,2,player,20,10.0,4
 raw_e345e811_30a1_4646_9788_33ca3ad9fbb5,Vihan Perera,Vihan Perera,Bowled,1,player,1,100.0,2
 raw_22e5fc2d_679f_4c34_ac7f_e4d588758df8,Vihan Shirguppe,Vihan Shirguppe,Caught,7,player,20,35.0,1
 raw_22e5fc2d_679f_4c34_ac7f_e4d588758df8,Vihan Shirguppe,Vihan Shirguppe,Bowled,8,player,20,40.0,2
@@ -3156,10 +3156,10 @@ raw_39a61dac_97cd_44b8_b618_d19d6c61589b,Yash Bilagi,Yash Bilagi,Run out,6,playe
 raw_39a61dac_97cd_44b8_b618_d19d6c61589b,Yash Bilagi,Yash Bilagi,Stumped,1,player,41,2.4390243902439024,5
 raw_2234f147_bea4_4844_9103_ff726405d79e,Yash Pendse,Yash Pendse,Caught,1,player,2,50.0,1
 raw_2234f147_bea4_4844_9103_ff726405d79e,Yash Pendse,Yash Pendse,Run out,1,player,2,50.0,4
-raw_361fb9d4_4d92_4260_9744_53d07fe2c185,Yochith Mandala,Yochith Mandala,Caught,11,player,24,45.833333333333336,1
-raw_361fb9d4_4d92_4260_9744_53d07fe2c185,Yochith Mandala,Yochith Mandala,Bowled,8,player,24,33.333333333333336,2
-raw_361fb9d4_4d92_4260_9744_53d07fe2c185,Yochith Mandala,Yochith Mandala,Run out,3,player,24,12.5,4
-raw_361fb9d4_4d92_4260_9744_53d07fe2c185,Yochith Mandala,Yochith Mandala,Stumped,2,player,24,8.333333333333334,5
+raw_361fb9d4_4d92_4260_9744_53d07fe2c185,Yochith Mandala,Yochith Mandala,Caught,11,player,25,44.0,1
+raw_361fb9d4_4d92_4260_9744_53d07fe2c185,Yochith Mandala,Yochith Mandala,Bowled,9,player,25,36.0,2
+raw_361fb9d4_4d92_4260_9744_53d07fe2c185,Yochith Mandala,Yochith Mandala,Run out,3,player,25,12.0,4
+raw_361fb9d4_4d92_4260_9744_53d07fe2c185,Yochith Mandala,Yochith Mandala,Stumped,2,player,25,8.0,5
 raw_88b767ef_bba7_4e59_b73e_aeffcdd214e0,Yogesh Khadilkar,Yogesh Khadilkar,Bowled,1,player,1,100.0,2
 raw_6546f40a_595f_4f8f_92f3_3e4db90b3521,Yohan Karunatileke,Yohan Karunatileke,Caught,23,player,34,67.6470588235294,1
 raw_6546f40a_595f_4f8f_92f3_3e4db90b3521,Yohan Karunatileke,Yohan Karunatileke,Bowled,6,player,34,17.647058823529413,2
@@ -3213,9 +3213,10 @@ raw_7ceaa8ee_ed93_4785_a4b4_8c670b67fd97,Sunil Somaia,Sunil Somaia,LBW,20,player
 raw_7ceaa8ee_ed93_4785_a4b4_8c670b67fd97,Sunil Somaia,Sunil Somaia,Stumped,8,player,253,3.1620553359683794,5
 raw_7ceaa8ee_ed93_4785_a4b4_8c670b67fd97,Sunil Somaia,Sunil Somaia,Run out,9,player,253,3.5573122529644268,4
 raw_7ceaa8ee_ed93_4785_a4b4_8c670b67fd97,Sunil Somaia,Sunil Somaia,Other,1,player,253,0.3952569169960474,6
-raw_44ef0345_e5d1_4896_8494_4564fbbdb792,Aakash Kokulan,Aakash Kokulan,Caught,1,player,7,14.285714285714286,1
-raw_0b985860_2264_4455_b19b_bf2813eb9322,Aarav Jain,Aarav Jain,Caught,3,player,4,75.0,1
-raw_0b985860_2264_4455_b19b_bf2813eb9322,Aarav Jain,Aarav Jain,LBW,1,player,4,25.0,3
+raw_44ef0345_e5d1_4896_8494_4564fbbdb792,Aakash Kokulan,Aakash Kokulan,Caught,1,player,8,12.5,1
+raw_0b985860_2264_4455_b19b_bf2813eb9322,Aarav Jain,Aarav Jain,Caught,3,player,5,60.0,1
+raw_0b985860_2264_4455_b19b_bf2813eb9322,Aarav Jain,Aarav Jain,LBW,2,player,5,40.0,3
+raw_d2f37298_3d20_4281_a3ac_57a4df1140cf,Aarish Hirani,Aarish Hirani,Stumped,1,player,12,8.333333333333334,5
 raw_4353423d_399e_4f7b_982f_c7a10ee236af,Aditya Arya,Aditya Arya,Bowled,2,player,3,66.66666666666667,2
 raw_4353423d_399e_4f7b_982f_c7a10ee236af,Aditya Arya,Aditya Arya,Other,1,player,3,33.333333333333336,6
 raw_cd62d17f_9d3c_41ec_a485_30df8c60016e,Aidan Griffin,Aidan Griffin,Caught,2,player,3,66.66666666666667,1
@@ -3224,13 +3225,13 @@ raw_510998cf_43bc_478a_98d7_9b6a8e649657,Akshaj Singh Rawat,Akshaj Singh Rawat,C
 raw_510998cf_43bc_478a_98d7_9b6a8e649657,Akshaj Singh Rawat,Akshaj Singh Rawat,Stumped,1,player,4,25.0,5
 raw_01031422_b2a8_47e1_a58f_bfebd8026746,Amay Sharma,Amay Sharma,Bowled,1,player,2,50.0,2
 raw_01031422_b2a8_47e1_a58f_bfebd8026746,Amay Sharma,Amay Sharma,Run out,1,player,2,50.0,4
-raw_0c662af5_9a2d_4057_868d_2bf537805045,Aneesh Kosgodage,Aneesh Kosgodage,Caught,3,player,3,100.0,1
-raw_033108c7_655c_4ead_8b51_4c2e99c9ee94,Anesh Sundara,Anesh Sundara,Caught,1,player,4,25.0,1
-raw_033108c7_655c_4ead_8b51_4c2e99c9ee94,Anesh Sundara,Anesh Sundara,Bowled,1,player,4,25.0,2
-raw_033108c7_655c_4ead_8b51_4c2e99c9ee94,Anesh Sundara,Anesh Sundara,Run out,2,player,4,50.0,4
+raw_0c662af5_9a2d_4057_868d_2bf537805045,Aneesh Kosgodage,Aneesh Kosgodage,Caught,5,player,5,100.0,1
+raw_033108c7_655c_4ead_8b51_4c2e99c9ee94,Anesh Sundara,Anesh Sundara,Caught,1,player,5,20.0,1
+raw_033108c7_655c_4ead_8b51_4c2e99c9ee94,Anesh Sundara,Anesh Sundara,Bowled,2,player,5,40.0,2
+raw_033108c7_655c_4ead_8b51_4c2e99c9ee94,Anesh Sundara,Anesh Sundara,Run out,2,player,5,40.0,4
 raw_7c4dc2d0_ab32_4788_9343_63b1aa45b4ed,Anvita Shinde,Anvita Shinde,Bowled,2,player,2,100.0,2
-raw_9682299c_bfb7_4d65_b6d8_0b17027179b4,Aprameya Ravi Nandan,Aprameya Ravi Nandan,Caught,2,player,3,66.66666666666667,1
-raw_9682299c_bfb7_4d65_b6d8_0b17027179b4,Aprameya Ravi Nandan,Aprameya Ravi Nandan,Bowled,1,player,3,33.333333333333336,2
+raw_9682299c_bfb7_4d65_b6d8_0b17027179b4,Aprameya Ravi Nandan,Aprameya Ravi Nandan,Caught,3,player,4,75.0,1
+raw_9682299c_bfb7_4d65_b6d8_0b17027179b4,Aprameya Ravi Nandan,Aprameya Ravi Nandan,Bowled,1,player,4,25.0,2
 raw_73a158cf_df70_47e5_befb_08f64ce4051e,Aradhya Srimayi Tummalapalli,Aradhya Srimayi Tummalapalli,LBW,1,player,1,100.0,3
 raw_fcdaf0f5_534e_4c38_83b9_a11a3163c3b6,Arjun Kartik Ganeshkumar,Arjun Kartik Ganeshkumar,Bowled,1,player,2,50.0,2
 raw_fcdaf0f5_534e_4c38_83b9_a11a3163c3b6,Arjun Kartik Ganeshkumar,Arjun Kartik Ganeshkumar,Run out,1,player,2,50.0,4
@@ -3240,20 +3241,21 @@ raw_695c191d_bcf4_44ce_aa4c_e94092aca16f,Ayansh Dhariwal,Ayansh Dhariwal,Bowled,
 raw_c4eece01_a2be_4ef6_a369_4084b07a0fb3,Caia Bungey,Caia Bungey,Caught,1,player,3,33.333333333333336,1
 raw_c4eece01_a2be_4ef6_a369_4084b07a0fb3,Caia Bungey,Caia Bungey,Bowled,1,player,3,33.333333333333336,2
 raw_c4eece01_a2be_4ef6_a369_4084b07a0fb3,Caia Bungey,Caia Bungey,Other,1,player,3,33.333333333333336,6
-raw_924e6387_5272_4b8c_8f33_2706f1d25472,Cameron Stow,Cameron Stow,Caught,3,player,4,75.0,1
-raw_924e6387_5272_4b8c_8f33_2706f1d25472,Cameron Stow,Cameron Stow,Bowled,1,player,4,25.0,2
-raw_697e8661_4c0b_4f8a_915f_bae8959f1a36,Danidu Perera,Danidu Perera,Bowled,1,player,9,11.11111111111111,2
+raw_924e6387_5272_4b8c_8f33_2706f1d25472,Cameron Stow,Cameron Stow,Caught,4,player,5,80.0,1
+raw_924e6387_5272_4b8c_8f33_2706f1d25472,Cameron Stow,Cameron Stow,Bowled,1,player,5,20.0,2
+raw_697e8661_4c0b_4f8a_915f_bae8959f1a36,Danidu Perera,Danidu Perera,Bowled,1,player,10,10.0,2
 raw_2548d1cf_7adc_4139_ba4b_449b4f948962,Danish Seth,Danish Seth,Stumped,1,player,7,14.285714285714286,5
-raw_d51567ac_f015_4f2e_8d81_7d0cb2f1774f,Deb Bhattacharya,Deb Bhattacharya,Caught,1,player,1,100.0,1
-raw_1871f22e_66fc_47b7_9f53_a806420d62be,Deep Khanchandani,Deep Khanchandani,Run out,1,player,11,9.090909090909092,4
+raw_d51567ac_f015_4f2e_8d81_7d0cb2f1774f,Deb Bhattacharya,Deb Bhattacharya,Caught,1,player,2,50.0,1
+raw_d51567ac_f015_4f2e_8d81_7d0cb2f1774f,Deb Bhattacharya,Deb Bhattacharya,Bowled,1,player,2,50.0,2
+raw_1871f22e_66fc_47b7_9f53_a806420d62be,Deep Khanchandani,Deep Khanchandani,Run out,1,player,12,8.333333333333334,4
 raw_4a716fe6_3f6f_46a3_b8a8_748b15dd454a,Devam Shah,Devam Shah,Caught,2,player,2,100.0,1
 raw_f5951ed4_5fc1_45de_ac74_b6f1db1e0aff,Dheera Wijetunge,Dheera Wijetunge,Bowled,1,player,2,50.0,2
 raw_f5951ed4_5fc1_45de_ac74_b6f1db1e0aff,Dheera Wijetunge,Dheera Wijetunge,Run out,1,player,2,50.0,4
 raw_dab96057_0167_480d_b2f7_25632e4891c3,Diyon Silva,Diyon Silva,Caught,2,player,2,100.0,1
-raw_42015b9f_d48c_4fdf_8c1c_9365b825bb52,Dulith Gunaratne,Dulith Gunaratne,Stumped,1,player,23,4.3478260869565215,5
+raw_42015b9f_d48c_4fdf_8c1c_9365b825bb52,Dulith Gunaratne,Dulith Gunaratne,Stumped,1,player,25,4.0,5
 raw_0fe2589b_cfbe_430f_b2de_760180df20a3,Dylan Singh,Dylan Singh,Caught,1,player,4,25.0,1
 raw_0fe2589b_cfbe_430f_b2de_760180df20a3,Dylan Singh,Dylan Singh,Bowled,3,player,4,75.0,2
-raw_ac777130_399c_4a03_8533_dcc7c1d0017c,Harsha Krishna Mendu,Harsha Krishna Mendu,Stumped,1,player,23,4.3478260869565215,5
+raw_ac777130_399c_4a03_8533_dcc7c1d0017c,Harsha Krishna Mendu,Harsha Krishna Mendu,Stumped,1,player,24,4.166666666666667,5
 raw_64f280b9_6bcf_4a94_9a00_3b5a2e258e1c,Harvin Dhillon,Harvin Dhillon,Caught,2,player,3,66.66666666666667,1
 raw_64f280b9_6bcf_4a94_9a00_3b5a2e258e1c,Harvin Dhillon,Harvin Dhillon,Bowled,1,player,3,33.333333333333336,2
 raw_44f84638_9b41_409a_9582_980efbe52240,Havish Katta,Havish Katta,Caught,1,player,5,20.0,1
@@ -3264,27 +3266,28 @@ raw_a8bbc19b_5055_47fa_8b70_ebb5860bc8af,Hridhaan Meshram,Hridhaan Meshram,Run o
 raw_8e77d61e_cd93_4f71_8054_61afa4ccfb50,Ivaan Sancheti,Ivaan Sancheti,Caught,1,player,1,100.0,1
 raw_91670ad8_aede_48c1_ade7_f250dac8d744,Ivy Hammerton,Ivy Hammerton,Caught,2,player,3,66.66666666666667,1
 raw_91670ad8_aede_48c1_ade7_f250dac8d744,Ivy Hammerton,Ivy Hammerton,Bowled,1,player,3,33.333333333333336,2
-raw_7da2b1b9_d764_4449_a12b_db21c554ba9a,James Anderson,James Anderson,Stumped,1,player,51,1.9607843137254901,5
+raw_132aa2c0_b3a3_4044_9412_363cb423628b,Jagadeesh Babu Mandala,Jagadeesh Babu Mandala,LBW,1,player,1,100.0,3
+raw_7da2b1b9_d764_4449_a12b_db21c554ba9a,James Anderson,James Anderson,Stumped,1,player,53,1.8867924528301887,5
 raw_c7629893_f2af_46aa_9e89_95f3e01167a6,Jiyaan Shah,Jiyaan Shah,Caught,1,player,3,33.333333333333336,1
 raw_c7629893_f2af_46aa_9e89_95f3e01167a6,Jiyaan Shah,Jiyaan Shah,Bowled,1,player,3,33.333333333333336,2
 raw_c7629893_f2af_46aa_9e89_95f3e01167a6,Jiyaan Shah,Jiyaan Shah,Other,1,player,3,33.333333333333336,6
 raw_388a84a8_9f2f_4f78_94a8_5c40abdbe930,Kavish Bhat Srivastava,Kavish Bhat Srivastava,Bowled,1,player,1,100.0,2
 raw_87959c22_6f53_463a_8576_d1fe09d0420c,Kiyansh Sancheti,Kiyansh Sancheti,Stumped,1,player,19,5.2631578947368425,5
-raw_78223301_4293_40c4_95d2_1e0bbadd9943,Kiyon Perera,Kiyon Perera,Caught,1,player,2,50.0,1
-raw_78223301_4293_40c4_95d2_1e0bbadd9943,Kiyon Perera,Kiyon Perera,Bowled,1,player,2,50.0,2
+raw_78223301_4293_40c4_95d2_1e0bbadd9943,Kiyon Perera,Kiyon Perera,Caught,2,player,3,66.66666666666667,1
+raw_78223301_4293_40c4_95d2_1e0bbadd9943,Kiyon Perera,Kiyon Perera,Bowled,1,player,3,33.333333333333336,2
 raw_f3de9346_4190_4b41_8248_8cbae3f1ae97,Krishiv Pathak,Krishiv Pathak,Bowled,1,player,2,50.0,2
 raw_f3de9346_4190_4b41_8248_8cbae3f1ae97,Krishiv Pathak,Krishiv Pathak,Run out,1,player,2,50.0,4
 raw_f40d4927_a05c_42fd_a33d_74d629735a08,Krithik Parepalli,Krithik Parepalli,Bowled,1,player,1,100.0,2
 raw_e7a64ef8_a70f_47ef_8bcb_5f0ffd03484e,Leo Gunatillake,Leo Gunatillake,Stumped,1,player,8,12.5,5
-raw_9842b38d_712c_411b_8692_92ba5b77308e,Lincoln Martin,Lincoln Martin,Caught,1,player,3,33.333333333333336,1
-raw_9842b38d_712c_411b_8692_92ba5b77308e,Lincoln Martin,Lincoln Martin,Bowled,1,player,3,33.333333333333336,2
-raw_9842b38d_712c_411b_8692_92ba5b77308e,Lincoln Martin,Lincoln Martin,Run out,1,player,3,33.333333333333336,4
+raw_9842b38d_712c_411b_8692_92ba5b77308e,Lincoln Martin,Lincoln Martin,Caught,2,player,4,50.0,1
+raw_9842b38d_712c_411b_8692_92ba5b77308e,Lincoln Martin,Lincoln Martin,Bowled,1,player,4,25.0,2
+raw_9842b38d_712c_411b_8692_92ba5b77308e,Lincoln Martin,Lincoln Martin,Run out,1,player,4,25.0,4
 raw_5638fbcb_9346_471c_a147_c28afde5a7e4,Manvidu Abeyawardana,Manvidu Abeyawardana,Caught,2,player,2,100.0,1
 raw_3cac631a_4d26_4f9d_91f8_18d0966803cd,Michael Killeen,Michael Killeen,Caught,1,player,2,50.0,1
 raw_3cac631a_4d26_4f9d_91f8_18d0966803cd,Michael Killeen,Michael Killeen,Run out,1,player,2,50.0,4
 raw_3be0a0d6_220c_4140_a056_1e4cd2a92fc9,Mohammad Zuhair Toor,Mohammad Zuhair Toor,Caught,1,player,2,50.0,1
 raw_3be0a0d6_220c_4140_a056_1e4cd2a92fc9,Mohammad Zuhair Toor,Mohammad Zuhair Toor,Bowled,1,player,2,50.0,2
-raw_84c67d3b_bd0f_4a19_a446_ff1943b60a70,Morgan Arundell,Morgan Arundell,Bowled,1,player,9,11.11111111111111,2
+raw_84c67d3b_bd0f_4a19_a446_ff1943b60a70,Morgan Arundell,Morgan Arundell,Bowled,1,player,11,9.090909090909092,2
 raw_da3ad2d9_d421_4d96_a479_2371768a57be,Neev Patel,Neev Patel,Bowled,2,player,3,66.66666666666667,2
 raw_da3ad2d9_d421_4d96_a479_2371768a57be,Neev Patel,Neev Patel,Run out,1,player,3,33.333333333333336,4
 raw_51e92aa1_d121_43db_8b02_edf634a12236,Neo Das,Neo Das,Bowled,2,player,3,66.66666666666667,2
@@ -3304,28 +3307,29 @@ raw_efe243e6_bec1_45ed_ab5d_297e6443273c,Samar Patel,Samar Patel,Bowled,2,player
 raw_efe243e6_bec1_45ed_ab5d_297e6443273c,Samar Patel,Samar Patel,Run out,2,player,4,50.0,4
 raw_3f843f0b_53a8_4f38_b6c9_a1693a8e21e8,Samrat Sharma,Samrat Sharma,Bowled,2,player,3,66.66666666666667,2
 raw_3f843f0b_53a8_4f38_b6c9_a1693a8e21e8,Samrat Sharma,Samrat Sharma,LBW,1,player,3,33.333333333333336,3
+raw_3d53c671_8a3a_47a2_9ca0_7eac6d578264,Shiv Patel,Shiv Patel,LBW,1,player,29,3.4482758620689653,3
 raw_c29fd8b6_4284_4799_a52d_73d58004cf16,Shoaib Virk,Shoaib Virk,Bowled,1,player,5,20.0,2
 raw_6923c81d_de2e_4cfb_b3a3_77509ad7e4cd,Siddhant Verma,Siddhant Verma,Run out,1,player,9,11.11111111111111,4
-raw_b87aa1b8_3610_48e4_8d91_5207f4650c42,Siddharth Gomatam,Siddharth Gomatam,Run out,1,player,13,7.6923076923076925,4
-raw_709e6451_eeec_440c_8271_aec7b1c17d73,Srinandana Dadi,Srinandana Dadi,Caught,1,player,1,100.0,1
+raw_b87aa1b8_3610_48e4_8d91_5207f4650c42,Siddharth Gomatam,Siddharth Gomatam,Run out,1,player,14,7.142857142857143,4
+raw_709e6451_eeec_440c_8271_aec7b1c17d73,Srinandana Dadi,Srinandana Dadi,Caught,2,player,2,100.0,1
 raw_5190f899_ce10_444d_a5a8_07671a06c99f,Sundara Moorthi,Sundara Moorthi,Caught,4,player,5,80.0,1
 raw_5190f899_ce10_444d_a5a8_07671a06c99f,Sundara Moorthi,Sundara Moorthi,LBW,1,player,5,20.0,3
 raw_96063fb3_fea2_4b56_b44b_cdaa43927337,Swanik Ojha,Swanik Ojha,Bowled,1,player,1,100.0,2
-raw_648b2094_1030_4e6e_a131_634441095935,Taha Calcuttawala,Taha Calcuttawala,Caught,3,player,3,100.0,1
+raw_648b2094_1030_4e6e_a131_634441095935,Taha Calcuttawala,Taha Calcuttawala,Caught,4,player,4,100.0,1
 raw_89bb6af8_0cc1_4c35_b563_f775cc106f89,Tanmay Patel,Tanmay Patel,Bowled,1,player,2,50.0,2
 raw_89bb6af8_0cc1_4c35_b563_f775cc106f89,Tanmay Patel,Tanmay Patel,Run out,1,player,2,50.0,4
-raw_8c8133d6_6eb8_4dca_a7fb_9e37d3ed51cd,Theviru Perera,Theviru Perera,Bowled,3,player,6,50.0,2
-raw_7643c536_1696_4d89_95a2_1671f8817180,Thishal Kodithuwakku,Thishal Kodithuwakku,Bowled,2,player,4,50.0,2
-raw_7643c536_1696_4d89_95a2_1671f8817180,Thishal Kodithuwakku,Thishal Kodithuwakku,Run out,2,player,4,50.0,4
-raw_f1bb8d00_986c_4658_867b_df54edce49eb,Umesh Naga Sashank Katta,Umesh Naga Sashank Katta,LBW,2,player,18,11.11111111111111,3
-raw_f1bb8d00_986c_4658_867b_df54edce49eb,Umesh Naga Sashank Katta,Umesh Naga Sashank Katta,Stumped,1,player,18,5.555555555555555,5
+raw_8c8133d6_6eb8_4dca_a7fb_9e37d3ed51cd,Theviru Perera,Theviru Perera,Bowled,3,player,7,42.857142857142854,2
+raw_7643c536_1696_4d89_95a2_1671f8817180,Thishal Kodithuwakku,Thishal Kodithuwakku,Bowled,3,player,5,60.0,2
+raw_7643c536_1696_4d89_95a2_1671f8817180,Thishal Kodithuwakku,Thishal Kodithuwakku,Run out,2,player,5,40.0,4
+raw_f1bb8d00_986c_4658_867b_df54edce49eb,Umesh Naga Sashank Katta,Umesh Naga Sashank Katta,LBW,2,player,19,10.526315789473685,3
+raw_f1bb8d00_986c_4658_867b_df54edce49eb,Umesh Naga Sashank Katta,Umesh Naga Sashank Katta,Stumped,1,player,19,5.2631578947368425,5
 raw_c7670fb4_5de1_458a_8b7c_cea851ebb599,Ved Iyer,Ved Iyer,Caught,1,player,1,100.0,1
 raw_ce9bac86_87af_48f1_a1fb_9030b35f4400,Vedant Singh,Vedant Singh,LBW,1,player,27,3.7037037037037037,3
 raw_cff0fdd3_c4db_4293_99a8_a054007d78ef,Viaan Bodla,Viaan Bodla,Caught,1,player,1,100.0,1
 raw_7f04b5ce_8a32_449f_bff9_07b645163710,Vihaan Patel,Vihaan Patel,Caught,1,player,4,25.0,1
 raw_7f04b5ce_8a32_449f_bff9_07b645163710,Vihaan Patel,Vihaan Patel,Bowled,2,player,4,50.0,2
 raw_7f04b5ce_8a32_449f_bff9_07b645163710,Vihaan Patel,Vihaan Patel,Run out,1,player,4,25.0,4
-raw_aa6bd8c6_c2cc_4154_8f0e_efba5eb723d1,Vihaan Tomer,Vihaan Tomer,Other,1,player,18,5.555555555555555,6
+raw_aa6bd8c6_c2cc_4154_8f0e_efba5eb723d1,Vihaan Tomer,Vihaan Tomer,Other,1,player,20,5.0,6
 raw_11e0b331_a0a9_4fa6_9d1e_40e956c19c3c,Vimal Ahuja,Vimal Ahuja,Caught,1,player,2,50.0,1
 raw_11e0b331_a0a9_4fa6_9d1e_40e956c19c3c,Vimal Ahuja,Vimal Ahuja,Bowled,1,player,2,50.0,2
 raw_581abbf3_d832_4ded_8ebd_48efdcba373e,Vishruth Mantrala,Vishruth Mantrala,Bowled,1,player,3,33.333333333333336,2
@@ -3335,8 +3339,9 @@ raw_ae9c0aee_2339_4af0_ac66_dcb9a0bd9b65,Vivaan Das,Vivaan Das,Caught,1,player,4
 raw_ae9c0aee_2339_4af0_ac66_dcb9a0bd9b65,Vivaan Das,Vivaan Das,Bowled,3,player,4,75.0,2
 raw_cd70a036_88da_4f2e_8029_38491f71a6a9,William Greaves,William Greaves,Bowled,1,player,1,100.0,2
 raw_ebd252f9_62e1_4556_b035_bf6ad05d4e64,Yash Singh,Yash Singh,Caught,3,player,3,100.0,1
-raw_55619c6b_cfb9_452c_8047_abd366d5a71a,Yogesh Sharma,Yogesh Sharma,Caught,1,player,3,33.333333333333336,1
-raw_55619c6b_cfb9_452c_8047_abd366d5a71a,Yogesh Sharma,Yogesh Sharma,Bowled,2,player,3,66.66666666666667,2
-raw_9a14524a_f7d8_42c2_885d_397cb19e7efb,Yuvan Mantrala,Yuvan Mantrala,Caught,3,player,4,75.0,1
-raw_9a14524a_f7d8_42c2_885d_397cb19e7efb,Yuvan Mantrala,Yuvan Mantrala,Run out,1,player,4,25.0,4
+raw_55619c6b_cfb9_452c_8047_abd366d5a71a,Yogesh Sharma,Yogesh Sharma,Caught,1,player,4,25.0,1
+raw_55619c6b_cfb9_452c_8047_abd366d5a71a,Yogesh Sharma,Yogesh Sharma,Bowled,2,player,4,50.0,2
+raw_55619c6b_cfb9_452c_8047_abd366d5a71a,Yogesh Sharma,Yogesh Sharma,LBW,1,player,4,25.0,3
+raw_9a14524a_f7d8_42c2_885d_397cb19e7efb,Yuvan Mantrala,Yuvan Mantrala,Caught,4,player,5,80.0,1
+raw_9a14524a_f7d8_42c2_885d_397cb19e7efb,Yuvan Mantrala,Yuvan Mantrala,Run out,1,player,5,20.0,4
 raw_d4f69080_1ccd_42fd_8d63_1d2df7aeab01,Zoe Greenough,Zoe Greenough,Bowled,1,player,1,100.0,2

@@ -1,8 +1,8 @@
 """Keep reused masked Hawks source identifiers generic and unlinked.
 
-The identifiers below are fingerprints of two reused masked PlayCricket
-participant tokens. They are not person identities and are scoped to the
-Glen Waverley Hawks only. Numeric scorecard evidence is retained.
+The fingerprints represent the existing Hawks protection decisions for
+reused and registered PlayCricket participant keys. Numeric scorecard and
+partnership evidence is retained.
 """
 
 from __future__ import annotations
@@ -34,6 +34,16 @@ MASKED_HAWKS_PARTICIPANT_ID_SHA256 = frozenset(
         "90d5b0a26955772ebda61cd86cef90ec4f0a4efd29b8a7099df640bc94a8cc0a",
     }
 )
+
+# A separate registered participant also has a historical derived export key.
+REGISTERED_HAWKS_PARTICIPANT_ID_SHA256 = frozenset({
+    "c67f2fc391b678929fa47eccbc9e5838712c50f95307f40e7edaf8a3677d5b7e",
+})
+PROTECTED_HAWKS_PARTICIPANT_ID_SHA256 = (
+    MASKED_HAWKS_PARTICIPANT_ID_SHA256 | REGISTERED_HAWKS_PARTICIPANT_ID_SHA256
+)
+_UUID_EXPORT_KEY = re.compile(r"^(?:raw_)?([a-f0-9]{8}(?:[-_][a-f0-9]{4}){3}[-_][a-f0-9]{12})$", re.IGNORECASE)
+
 
 ID_COLUMNS = frozenset(
     {
@@ -99,10 +109,16 @@ def participant_fingerprint(value: object) -> str:
 def is_masked_hawks_participant_id(
     value: object,
     *,
-    fingerprints: Iterable[str] = MASKED_HAWKS_PARTICIPANT_ID_SHA256,
+    fingerprints: Iterable[str] = PROTECTED_HAWKS_PARTICIPANT_ID_SHA256,
 ) -> bool:
     text = text_value(value)
-    return bool(text) and participant_fingerprint(text) in set(fingerprints)
+    if not text:
+        return False
+    match = _UUID_EXPORT_KEY.fullmatch(text)
+    normalized = match.group(1).casefold().replace("_", "-") if match else text
+    return participant_fingerprint(normalized) in fingerprints or (
+        normalized != text and participant_fingerprint(text) in fingerprints
+    )
 
 
 def is_match_scoped_hawks_placeholder(value: object, match_id: object) -> bool:
@@ -139,7 +155,7 @@ def scorecard_link_key(match_id: object, name: object) -> tuple[str, str] | None
 def collect_ambiguous_scorecard_link_keys(
     rows: Iterable[Mapping[str, object]] | pd.DataFrame,
     *,
-    fingerprints: Iterable[str] = MASKED_HAWKS_PARTICIPANT_ID_SHA256,
+    fingerprints: Iterable[str] = PROTECTED_HAWKS_PARTICIPANT_ID_SHA256,
 ) -> set[tuple[str, str]]:
     records = rows.to_dict("records") if isinstance(rows, pd.DataFrame) else rows
     keys: set[tuple[str, str]] = set()
@@ -172,7 +188,7 @@ def mask_hawks_participant_rows(
     *,
     id_columns: Iterable[str] | None = None,
     name_columns: Iterable[str] | None = None,
-    fingerprints: Iterable[str] = MASKED_HAWKS_PARTICIPANT_ID_SHA256,
+    fingerprints: Iterable[str] = PROTECTED_HAWKS_PARTICIPANT_ID_SHA256,
 ) -> tuple[pd.DataFrame, int]:
     """Mask governed Hawks placeholder rows, keeping scorecard statistics."""
     output = frame.copy()
@@ -188,6 +204,8 @@ def mask_hawks_participant_rows(
         output.loc[masked, column] = PRIVATE_PLAYER_LABEL
     for column in ids:
         output.loc[masked, column] = ""
+    if "player_name_key" in output:
+        output.loc[masked, "player_name_key"] = ""
     return output, count
 
 
@@ -195,7 +213,7 @@ def masked_hawks_participant_mask(
     frame: pd.DataFrame,
     *,
     id_columns: Iterable[str] | None = None,
-    fingerprints: Iterable[str] = MASKED_HAWKS_PARTICIPANT_ID_SHA256,
+    fingerprints: Iterable[str] = PROTECTED_HAWKS_PARTICIPANT_ID_SHA256,
 ) -> pd.Series:
     ids = [column for column in (id_columns or ID_COLUMNS) if column in frame.columns]
     masked = pd.Series(False, index=frame.index)
@@ -243,7 +261,7 @@ def sanitize_hawks_source_frames(
     frames: Mapping[str, pd.DataFrame],
     *,
     club_id: str | None,
-    fingerprints: Iterable[str] = MASKED_HAWKS_PARTICIPANT_ID_SHA256,
+    fingerprints: Iterable[str] = PROTECTED_HAWKS_PARTICIPANT_ID_SHA256,
 ) -> dict[str, pd.DataFrame]:
     """Anonymize reused source tokens in memory before club-specific builders run."""
     copied = {name: frame.copy() for name, frame in frames.items()}
@@ -321,6 +339,24 @@ def _write_csv_rows(path: Path, columns: list[str], rows: list[dict[str, str]]) 
         writer.writerows(rows)
 
 
+def mask_hawks_partnership_actors(frame: pd.DataFrame) -> tuple[pd.DataFrame, int]:
+    """Clear each protected batter independently and retain the partnership."""
+    output = frame.copy()
+    changed = pd.Series(False, index=output.index)
+    for side in (1, 2):
+        key_columns = {f"participant_{side}_id", f"player_{side}_id", f"player_{side}_canonical_id"}
+        present = key_columns.intersection(output.columns)
+        if not present:
+            continue
+        masked = masked_hawks_participant_mask(output, id_columns=present)
+        output.loc[masked, list(present)] = ""
+        name = f"player_{side}_name"
+        if name in output:
+            output.loc[masked, name] = PRIVATE_PLAYER_LABEL
+        changed |= masked
+    return output, int(changed.sum())
+
+
 def sanitize_hawks_processed_tree(processed_dir: str | Path) -> dict[str, int]:
     """Idempotently sanitize public output for governed token and match-scoped rows."""
     processed = Path(processed_dir)
@@ -342,6 +378,12 @@ def sanitize_hawks_processed_tree(processed_dir: str | Path) -> dict[str, int]:
     for path in sorted(processed.rglob("*.csv")):
         columns, rows = _read_csv_rows(path)
         if not rows:
+            continue
+        if path.name in {"partnership_events.csv", "partnership_records.csv"}:
+            sanitized, count = mask_hawks_partnership_actors(pd.DataFrame(rows, columns=columns))
+            if count:
+                _write_csv_rows(path, columns, sanitized.fillna("").to_dict("records"))
+                changed[path.relative_to(processed).as_posix()] = count
             continue
         if path.name == "scorecard_record_links.csv":
             frame = pd.DataFrame(rows, columns=columns)
