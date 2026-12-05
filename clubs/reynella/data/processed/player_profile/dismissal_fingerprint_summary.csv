@@ -2775,8 +2775,8 @@ raw_45a7f1e0_57e2_428c_83cb_0d1d47ec80ee,Tyson Threadgold,Tyson Threadgold,Run o
 raw_2d5a5289_1a46_406d_ace3_12da5e821cad,Umer Abro,Umer Abro,Caught,10,player,14,71.42857142857143,1
 raw_2d5a5289_1a46_406d_ace3_12da5e821cad,Umer Abro,Umer Abro,Bowled,3,player,14,21.428571428571427,2
 raw_2d5a5289_1a46_406d_ace3_12da5e821cad,Umer Abro,Umer Abro,Run out,1,player,14,7.142857142857143,4
-raw_00000000_0000_0000_0000_000000000001,Unknown Player_1,Unknown Player_1,Caught,4,player,20,20.0,1
-raw_00000000_0000_0000_0000_000000000001,Unknown Player_1,Unknown Player_1,Bowled,4,player,20,20.0,2
+,Private player,Private player,Caught,4,player,20,20.0,1
+,Private player,Private player,Bowled,4,player,20,20.0,2
 raw_083e1b72_6fbd_4395_9c71_4f02f3f339e4,Valentino Joannou,Valentino Joannou,Caught,6,player,15,40.0,1
 raw_083e1b72_6fbd_4395_9c71_4f02f3f339e4,Valentino Joannou,Valentino Joannou,Bowled,5,player,15,33.333333333333336,2
 raw_083e1b72_6fbd_4395_9c71_4f02f3f339e4,Valentino Joannou,Valentino Joannou,LBW,2,player,15,13.333333333333334,3

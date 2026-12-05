@@ -255,3 +255,57 @@ def test_hawks_match_centre_fallback_masks_placeholder_rows_without_dropping_sco
             assert masked[column].fillna("").eq("").all()
     public = rows[rows.player_name.eq("Public Player")]
     assert len(public) == 1 and public.iloc[0].canonical_player_id
+
+
+def test_public_derived_exports_clear_uuid_alias_and_name_lookup(tmp_path, monkeypatch):
+    from src.data import gwhcc_masked_privacy as privacy
+
+    actor = "01234567-89ab-4cde-8123-456789abcdef"
+    original_mask = privacy.mask_hawks_participant_rows
+
+    def use_test_fingerprint(frame, **kwargs):
+        return original_mask(frame, fingerprints={_sha(actor)}, **kwargs)
+
+    monkeypatch.setattr(privacy, "mask_hawks_participant_rows", use_test_fingerprint)
+    path = tmp_path / "player_win_rates.csv"
+    pd.DataFrame([
+        {"canonical_player_id": "raw_" + actor.replace("-", "_").upper(),
+         "player_key": actor.replace("-", "_"), "canonical_player_name": "Protected example",
+         "display_player_name": "Protected example", "player_name_key": "protected example",
+         "matches_with_result": 37},
+        {"canonical_player_id": "verified-player", "player_key": "verified-player",
+         "canonical_player_name": "Verified Player", "display_player_name": "Verified Player",
+         "player_name_key": "verified player", "matches_with_result": 41},
+    ]).to_csv(path, index=False)
+    assert sanitize_hawks_processed_tree(tmp_path) == {path.name: 1}
+    output = pd.read_csv(path, keep_default_na=False)
+    assert output["matches_with_result"].tolist() == [37, 41]
+    assert output.loc[0, ["canonical_player_id", "player_key", "player_name_key"]].tolist() == ["", "", ""]
+    assert output["canonical_player_name"].tolist() == [PRIVATE_PLAYER_LABEL, "Verified Player"]
+    assert sanitize_hawks_processed_tree(tmp_path) == {}
+
+
+def test_partnership_redacts_only_the_protected_partner(tmp_path, monkeypatch):
+    from src.data import gwhcc_masked_privacy as privacy
+
+    actor = "01234567-89ab-4cde-8123-456789abcdef"
+    original_mask = privacy.masked_hawks_participant_mask
+
+    def use_test_fingerprint(frame, **kwargs):
+        return original_mask(frame, fingerprints={_sha(actor)}, **kwargs)
+
+    monkeypatch.setattr(privacy, "masked_hawks_participant_mask", use_test_fingerprint)
+    path = tmp_path / "partnership_events.csv"
+    pd.DataFrame([{
+        "player_1_canonical_id": "raw_" + actor.replace("-", "_"),
+        "player_1_name": "Protected example", "player_2_canonical_id": "verified-player",
+        "player_2_name": "Verified Player", "match_id": "verified-match", "runs": 52,
+    }]).to_csv(path, index=False)
+    assert sanitize_hawks_processed_tree(tmp_path) == {path.name: 1}
+    output = pd.read_csv(path, keep_default_na=False).iloc[0]
+    assert output["player_1_canonical_id"] == ""
+    assert output["player_1_name"] == PRIVATE_PLAYER_LABEL
+    assert output["player_2_canonical_id"] == "verified-player"
+    assert output["player_2_name"] == "Verified Player"
+    assert (output["match_id"], output["runs"]) == ("verified-match", 52)
+    assert sanitize_hawks_processed_tree(tmp_path) == {}

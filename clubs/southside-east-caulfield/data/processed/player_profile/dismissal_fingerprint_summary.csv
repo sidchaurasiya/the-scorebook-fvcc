@@ -939,9 +939,9 @@ raw_fb7c3f0c_25bc_46f8_b42c_f59673682c77,Tushar Bhatt,Tushar Bhatt,Run out,1,pla
 raw_2c290990_1b74_4bfe_aae8_5fd2738533dd,Tushar Singh,Tushar Singh,Caught,1,player,2,50.0,1
 raw_2c290990_1b74_4bfe_aae8_5fd2738533dd,Tushar Singh,Tushar Singh,Run out,1,player,2,50.0,4
 raw_80aa941d_1a1e_43c2_9c62_ff10f3f0a722,Uma Mahesh,Uma Mahesh,Caught,1,player,1,100.0,1
-raw_00000000_0000_0000_0000_000000000001,Unknown Player_1,Unknown Player_1,Caught,1,player,12,8.333333333333334,1
-raw_00000000_0000_0000_0000_000000000001,Unknown Player_1,Unknown Player_1,Run out,2,player,12,16.666666666666668,4
-raw_00000000_0000_0000_0000_000000000002,Unknown Player_2,Unknown Player_2,Caught,1,player,3,33.333333333333336,1
+,Private player,Private player,Caught,1,player,12,8.333333333333334,1
+,Private player,Private player,Run out,2,player,12,16.666666666666668,4
+,Private player,Private player,Caught,1,player,3,33.333333333333336,1
 raw_ddbc45b3_f078_444c_9630_69bc7662a14e,Urmit Shah,Urmit Shah,Caught,8,player,14,57.142857142857146,1
 raw_ddbc45b3_f078_444c_9630_69bc7662a14e,Urmit Shah,Urmit Shah,Bowled,5,player,14,35.714285714285715,2
 raw_ddbc45b3_f078_444c_9630_69bc7662a14e,Urmit Shah,Urmit Shah,Run out,1,player,14,7.142857142857143,4

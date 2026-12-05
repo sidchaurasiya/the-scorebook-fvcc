@@ -6671,10 +6671,10 @@ raw_fb7c3f0c_25bc_46f8_b42c_f59673682c77,Tushar Bhatt,Tushar Bhatt,1222c5a9-7d7b
 raw_2c290990_1b74_4bfe_aae8_5fd2738533dd,Tushar Singh,Tushar Singh,80116caa-8d0e-4d86-aca9-3d1c596847a2,2010-02-06 13:30:00+00:00,7,4,,batting
 raw_2c290990_1b74_4bfe_aae8_5fd2738533dd,Tushar Singh,Tushar Singh,80116caa-8d0e-4d86-aca9-3d1c596847a2,2010-02-06 13:30:00+00:00,8,8,,batting
 raw_80aa941d_1a1e_43c2_9c62_ff10f3f0a722,Uma Mahesh,Uma Mahesh,05cab7ce-c283-423b-81e2-5137fb2877ed,2019-02-09 13:30:00+00:00,11,0,quiet,batting
-raw_00000000_0000_0000_0000_000000000001,Unknown Player_1,Unknown Player_1,1e288507-92bc-46c0-a355-b714142f2a7d,2021-12-18 13:00:00+00:00,6,11(10),,batting
-raw_00000000_0000_0000_0000_000000000001,Unknown Player_1,Unknown Player_1,b13560fe-ef45-44a4-bc51-9d45c75bb36a,2021-12-11 13:00:00+00:00,8,7(24),,batting
-raw_00000000_0000_0000_0000_000000000001,Unknown Player_1,Unknown Player_1,1f4b8c16-75bb-4812-8182-98ccdfcfa2ef,2021-12-04 13:00:00+00:00,8,10(48),,batting
-raw_00000000_0000_0000_0000_000000000002,Unknown Player_2,Unknown Player_2,b13560fe-ef45-44a4-bc51-9d45c75bb36a,2021-12-11 13:00:00+00:00,3,0(1),quiet,batting
+,Private player,Private player,1e288507-92bc-46c0-a355-b714142f2a7d,2021-12-18 13:00:00+00:00,6,11(10),,batting
+,Private player,Private player,b13560fe-ef45-44a4-bc51-9d45c75bb36a,2021-12-11 13:00:00+00:00,8,7(24),,batting
+,Private player,Private player,1f4b8c16-75bb-4812-8182-98ccdfcfa2ef,2021-12-04 13:00:00+00:00,8,10(48),,batting
+,Private player,Private player,b13560fe-ef45-44a4-bc51-9d45c75bb36a,2021-12-11 13:00:00+00:00,3,0(1),quiet,batting
 raw_ddbc45b3_f078_444c_9630_69bc7662a14e,Urmit Shah,Urmit Shah,420b982d-1cb8-4f0f-a56a-32a92665bcbb,2026-03-07 01:30:00+00:00,7,4(3),,batting
 raw_ddbc45b3_f078_444c_9630_69bc7662a14e,Urmit Shah,Urmit Shah,58299bee-0649-46aa-b28e-aaa6aba290b2,2026-02-28 01:30:00+00:00,7,3(7),,batting
 raw_ddbc45b3_f078_444c_9630_69bc7662a14e,Urmit Shah,Urmit Shah,bc04d063-d538-4745-9b30-300ff0ef68a5,2026-02-14 01:30:00+00:00,3,5(25),,batting
