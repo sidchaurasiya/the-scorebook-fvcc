@@ -1,3 +1,7 @@
+import csv
+from hashlib import sha256
+import json
+
 import pandas as pd
 import pytest
 
@@ -65,8 +69,19 @@ def test_scorecard_values_are_not_replaced_by_delivery_reconstruction():
 
 
 def test_accepted_partnership_history_and_other_new_events_remain():
-    rows = pd.read_csv(DATA / 'hall_of_fame/partnerships.csv')
-    assert len(rows) == 1041
+    path = DATA / 'hall_of_fame/partnerships.csv'
+    with path.open(newline='') as source:
+        frozen_rows = sorted(
+            (row for row in csv.DictReader(source)
+             if not row['match_date'] or row['match_date'][:10] <= '2026-11-21'),
+            key=lambda row: row['partnership_id'],
+        )
+    # The verified 21 November partition stays exact as later fixtures arrive.
+    payload = json.dumps(frozen_rows, sort_keys=True, separators=(',', ':')).encode()
+    assert len(frozen_rows) == 1041
+    assert sha256(payload).hexdigest() == '902366570f4ffb44f862901e89f0575910646258a1c37c90037c2c0a857b1170'
+    rows = pd.read_csv(path)
+    assert rows.partnership_id.is_unique
     new_ids=['5d2b32ff-c7c3-4900-81c9-548b1d918ffa','7e3dd365-03c0-4ac7-a601-fc0088327426','e734e2b8-d92b-4760-b9e8-489984e47547','f31cfd8e-4345-4a2a-84e0-5aabf75bafb5']
     assert len(rows[rows.match_id.isin(new_ids)]) == 35
     assert len(rows[rows.match_id.eq('8690c5cd-0280-43d7-936e-b76c3162246e')]) == 8
