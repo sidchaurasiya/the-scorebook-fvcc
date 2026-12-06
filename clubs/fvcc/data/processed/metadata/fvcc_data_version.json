@@ -15,29 +15,38 @@
     "9d32071b-8352-486a-8de4-b6445116fb1e",
     "a95e78f3-f275-4d37-8c9d-3684fd46aa96",
     "b51f12f3-3c4a-4f15-8735-928f005fb2d2",
+    "c69d641c-f197-4452-a145-186d4be34ef4",
     "cdf93da6-f0d4-405b-b1f3-d30744e4774e",
     "d454dfb9-b61d-4382-b6d2-f75594461198",
+    "e2bd555c-5a29-4822-9667-7f91c33ece77",
     "e3690747-8946-449e-afdb-cbc27e8ae537",
     "e734e2b8-d92b-4760-b9e8-489984e47547",
     "f31cfd8e-4345-4a2a-84e0-5aabf75bafb5",
     "f3e9f065-f39c-4be8-acb2-37b6512d8cae",
     "fa973310-7871-447f-a4ac-8f6aa4dbfc2a"
   ],
-  "cutoff_melbourne": "2026-12-01T21:07:11.571766+11:00",
-  "cutoff_utc": "2026-12-01T10:07:11.571766+00:00",
+  "cutoff_melbourne": "2026-12-06T17:52:46.167379+11:00",
+  "cutoff_utc": "2026-12-06T06:52:46.167379+00:00",
   "excluded_incomplete_match_ids": [],
-  "excluded_match_ids": [],
-  "generated_app_facing_data_version": "2026-12-01T10:07:11.571766+00:00",
-  "latest_match_date": "2026-11-21T12:30:00.0000000+11:00",
-  "latest_match_id": "9d32071b-8352-486a-8de4-b6445116fb1e",
-  "latest_match_opponent": "Camrea Stingrays 3rd XI",
-  "latest_match_result": "Fiji Victorian 4th XI won by 5 wickets",
-  "latest_match_round": "Round 8",
-  "latest_refresh_timestamp": "2026-12-01T10:07:11.571766+00:00",
+  "excluded_match_ids": [
+    "85eb8d49-0732-4bc4-99e4-d809504bb150"
+  ],
+  "generated_app_facing_data_version": "2026-12-06T06:50:27.624001+00:00",
+  "latest_match_date": "2026-12-05T12:30:00.0000000+11:00",
+  "latest_match_id": "e2bd555c-5a29-4822-9667-7f91c33ece77",
+  "latest_match_opponent": "Lalor Warriors 1st XI",
+  "latest_match_result": "Fiji Victorian  1st XI won by 14 runs",
+  "latest_match_round": "Round 7",
+  "latest_refresh_timestamp": "2026-12-06T06:50:27.624001+00:00",
   "latest_statistical_season": "Summer 2026/27",
-  "new_match_ids": [],
+  "new_match_ids": [
+    "c69d641c-f197-4452-a145-186d4be34ef4",
+    "e2bd555c-5a29-4822-9667-7f91c33ece77"
+  ],
   "source_data_mtime": 1785594572.7395265,
-  "source_issue_match_ids": [],
+  "source_issue_match_ids": [
+    "85eb8d49-0732-4bc4-99e4-d809504bb150"
+  ],
   "source_limitations": [
     "Accepted 10 October Second XI source discrepancy: official team 125, batter 110, extras 9, unexplained 6; no allocation invented.",
     "10 October First XI FVCC batting BBB sum 153 vs scorecard 152; affected whole-innings coverage excluded.",
@@ -50,9 +59,12 @@
     "Owner-approved scorecard and BBB are each retained for their own statistics despite score reconstruction differences; no adjustment is manufactured. Exact historical finalisation timestamps unavailable.",
     "16:33 Melbourne current fixture list recheck found no additional eligible or changed terminal fixtures.",
     "Current aggregate source values were independently rechecked at the final retrieval; no value changes from the prior snapshot.",
-    "Retained anonymous scorecard rows are restored generically from exact current scorecard evidence; no profile or identity attribution is created."
+    "Retained anonymous scorecard rows are restored generically from exact current scorecard evidence; no profile or identity attribution is created.",
+    "Only disjoint new matches with independently reconciled deliveries are staged.",
+    "Held source contributions were subtracted by exact team and participant.",
+    "Provider grade appearance counts do not determine cricket appearances."
   ],
-  "validator_status": "pass",
+  "validator_status": "pending",
   "last_source_correction": {
     "match_id": "d454dfb9-b61d-4382-b6d2-f75594461198",
     "source_sha256": "f1c049ffc3234e512f9379687385472d1e27fa4a6b4fef7c1a5a6ac843b29894",
