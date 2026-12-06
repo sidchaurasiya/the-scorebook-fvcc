@@ -10,6 +10,7 @@
     "6175cdef-3b87-4450-a00d-2b381f4324f7",
     "7e3dd365-03c0-4ac7-a601-fc0088327426",
     "80a88932-8bd2-43c5-9f49-3db456a60ffd",
+    "85eb8d49-0732-4bc4-99e4-d809504bb150",
     "8690c5cd-0280-43d7-936e-b76c3162246e",
     "871e228c-bb79-4057-973d-1a6bcf1953dc",
     "9d32071b-8352-486a-8de4-b6445116fb1e",
@@ -28,9 +29,7 @@
   "cutoff_melbourne": "2026-12-06T17:52:46.167379+11:00",
   "cutoff_utc": "2026-12-06T06:52:46.167379+00:00",
   "excluded_incomplete_match_ids": [],
-  "excluded_match_ids": [
-    "85eb8d49-0732-4bc4-99e4-d809504bb150"
-  ],
+  "excluded_match_ids": [],
   "generated_app_facing_data_version": "2026-12-06T06:50:27.624001+00:00",
   "latest_match_date": "2026-12-05T12:30:00.0000000+11:00",
   "latest_match_id": "e2bd555c-5a29-4822-9667-7f91c33ece77",
@@ -40,13 +39,12 @@
   "latest_refresh_timestamp": "2026-12-06T06:50:27.624001+00:00",
   "latest_statistical_season": "Summer 2026/27",
   "new_match_ids": [
+    "85eb8d49-0732-4bc4-99e4-d809504bb150",
     "c69d641c-f197-4452-a145-186d4be34ef4",
     "e2bd555c-5a29-4822-9667-7f91c33ece77"
   ],
   "source_data_mtime": 1785594572.7395265,
-  "source_issue_match_ids": [
-    "85eb8d49-0732-4bc4-99e4-d809504bb150"
-  ],
+  "source_issue_match_ids": [],
   "source_limitations": [
     "Accepted 10 October Second XI source discrepancy: official team 125, batter 110, extras 9, unexplained 6; no allocation invented.",
     "10 October First XI FVCC batting BBB sum 153 vs scorecard 152; affected whole-innings coverage excluded.",
