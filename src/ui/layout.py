@@ -17969,7 +17969,12 @@ def player_match_total(frames: list[pd.DataFrame]) -> int:
     combined = pd.concat(rows, ignore_index=True)
     group_cols = [column for column in ["season", "team_id"] if column in combined]
     if group_cols:
-        return int(combined.groupby(group_cols, dropna=False)["matches"].max().sum())
+        matches = int(combined.groupby(group_cols, dropna=False)["matches"].max().sum())
+        if get_active_club_id() == "fvcc":
+            from src.data.fvcc_appearance_evidence import fvcc_disjoint_appearance_delta
+
+            matches += fvcc_disjoint_appearance_delta(frames)
+        return matches
     return int(combined["matches"].max())
 
 
