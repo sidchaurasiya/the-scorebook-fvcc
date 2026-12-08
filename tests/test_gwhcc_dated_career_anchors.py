@@ -155,12 +155,43 @@ def test_real_authoritative_frame_changes_only_explicit_source_identities():
     assert docs.load_historical_career_metric_decisions().canonical_player_id.nunique() == 21
 
 
-@pytest.mark.parametrize("pid,name,expected", [
-    (CHRIS, "Chris Briginshaw", (392.5, 7055, 408, 37, 35, 95, 6, "Summer 1989/90")),
-    (MATTHEW, "Matthew Briginshaw", (300, 2430, 239, 45, 538, 49, 1, "Summer 1990/91")),
+@pytest.mark.parametrize("pid,name,debut", [
+    (CHRIS, "Chris Briginshaw", "Summer 1989/90"),
+    (MATTHEW, "Matthew Briginshaw", "Summer 1990/91"),
 ])
-def test_actual_profile_search_summary_and_annual_detail(pid, name, expected, monkeypatch):
+def test_actual_profile_search_summary_and_annual_detail(pid, name, debut, monkeypatch):
     from src.ui import layout
+    from src.data import gwhcc_document_overrides as documents
+
+    def source_rows(path):
+        frame = pd.read_csv(path)
+        rows = frame.loc[frame.canonical_player_id.eq(pid)]
+        assert not rows.empty
+        assert not rows.duplicated(["season", "team_id", "grade_id"]).any()
+        return rows
+
+    def after(rows, cutoff):
+        return rows.loc[rows.season.str.slice(7, 11).astype(int).gt(int(cutoff[7:11]))]
+
+    batting_rows = source_rows(history.BATTING)
+    bowling_rows = source_rows(history.BOWLING)
+    fielding_rows = source_rows(history.DATA / "processed/all_seasons_fielding.csv")
+    source = pd.read_csv(history.ANCHORS).set_index("canonical_player_id", verify_integrity=True).loc[pid]
+    match_source = pd.read_csv(history.MATCH_ANCHORS).set_index("canonical_player_id", verify_integrity=True).loc[pid]
+    assert source.decision_status == match_source.decision_status == "approved_dated_career"
+    late_batting = after(batting_rows, source.anchor_through_season)
+    late_bowling = after(bowling_rows, source.anchor_through_season)
+    hundreds = pd.read_csv(documents.HISTORICAL_CENTURIES)
+    expected = (
+        match_source.matches + after(batting_rows, match_source.anchor_through_season).matches.sum(),
+        source.runs + late_batting.battingAggregate.sum(),
+        source.innings + late_batting.battingInnings.sum(),
+        source.not_outs + late_batting.battingNotOuts.sum(),
+        source.wickets + late_bowling.bowlingWickets.sum(),
+        fielding_rows.fieldingTotalCatches.sum(),
+        batting_rows.batting100s.sum() + hundreds.canonical_player_id.eq(pid).sum(),
+        debut,
+    )
     monkeypatch.setenv("CLUB_ID", history.CLUB_ID)
     index = layout.load_player_profile_index.__wrapped__(history.CLUB_ID, layout.metadata_mtime(), layout.player_aliases_mtime())
     assert index[index.id.eq(pid)].name.tolist() == [name]
@@ -171,14 +202,15 @@ def test_actual_profile_search_summary_and_annual_detail(pid, name, expected, mo
     assert tuple(row[c] for c in columns) == expected
     assert row.Player == name
     assert min(view["season_table"].Season, key=history.season_start) == "Summer 1995/96"
-    assert view["season_table"].Runs.sum() == (5999 if pid == CHRIS else 1893)
-    assert view["season_table"].Wickets.sum() == (28 if pid == CHRIS else 419)
-    assert view["season_table"].Innings.sum() == (346 if pid == CHRIS else 187)
-    assert view["grade_table"].Runs.sum() == (5999 if pid == CHRIS else 1893)
-    assert view["grade_table"].Wickets.sum() == (28 if pid == CHRIS else 419)
+    assert view["season_table"].Runs.sum() == batting_rows.battingAggregate.sum()
+    assert view["season_table"].Wickets.sum() == bowling_rows.bowlingWickets.sum()
+    assert view["season_table"].Innings.sum() == batting_rows.battingInnings.sum()
+    assert view["grade_table"].Runs.sum() == batting_rows.battingAggregate.sum()
+    assert view["grade_table"].Wickets.sum() == bowling_rows.bowlingWickets.sum()
     assert html.escape(history.career_anchor_coverage_note(row)) in layout.player_profile_historical_coverage_html(row, view["season_table"])
     assert "Career matches use the club" in history.career_anchor_coverage_note(row)
-    assert dict(layout.player_profile_batting_career_metrics(row, str(expected[0])))["Not Outs"] == str(expected[3])
+    assert expected[3] == int(expected[3])
+    assert dict(layout.player_profile_batting_career_metrics(row, str(expected[0])))["Not Outs"] == str(int(expected[3]))
     all_time = pd.read_csv(DATA / "processed/hall_of_fame/prepared_career_all_time.csv")
     governed = apply_record_overrides(all_time, write_decisions=False)
     batting = pd.read_csv(DATA / "processed/hall_of_fame/prepared_career_batting.csv")

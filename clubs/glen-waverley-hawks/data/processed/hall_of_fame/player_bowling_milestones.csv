@@ -1,7 +1,7 @@
 player_key,canonical_player_id,canonical_player_name,display_player_name,three_wicket_innings,five_wicket_innings,ten_wicket_matches,bbi,bbi_wickets_sort,bbi_runs_sort
-,,********,********,0,0,0,0/11,0,11
-,,********,********,1,0,0,3/11,3,11
-,,********,********,0,0,0,0/1,0,1
+,,Private player,Private player,0,0,0,0/11,0,11
+,,Private player,Private player,1,0,0,3/11,3,11
+,,Private player,Private player,0,0,0,0/1,0,1
 ,,********,********,0,0,0,0/21,0,21
 ,,********,********,0,0,0,0/20,0,20
 ,,********,********,0,0,0,0/1,0,1
@@ -1119,7 +1119,7 @@ raw_c14e1f7f_c3bc_4cd7_a383_992ade37a42d,raw_c14e1f7f_c3bc_4cd7_a383_992ade37a42
 raw_32ab6b59_f9cb_4ccb_96f1_25163b88c944,raw_32ab6b59_f9cb_4ccb_96f1_25163b88c944,Ashton Dias,Ashton Dias,0,0,0,0/3,0,3
 raw_b22db388_f6f5_406a_89c1_97b195939bed,raw_b22db388_f6f5_406a_89c1_97b195939bed,Atharva Borse,Atharva Borse,0,0,0,2/2,2,2
 raw_ba1f087e_b302_4a3f_b60e_18cda19d6660,raw_ba1f087e_b302_4a3f_b60e_18cda19d6660,Aydin Dias,Aydin Dias,1,0,0,3/8,3,8
-raw_963a872e_37f3_4dda_adc6_81965a68fef5,raw_963a872e_37f3_4dda_adc6_81965a68fef5,Cameron Rogers,Cameron Rogers,0,0,0,0/4,0,4
+raw_963a872e_37f3_4dda_adc6_81965a68fef5,raw_963a872e_37f3_4dda_adc6_81965a68fef5,Cameron Rogers,Cameron Rogers,0,0,0,1/9,1,9
 raw_924e6387_5272_4b8c_8f33_2706f1d25472,raw_924e6387_5272_4b8c_8f33_2706f1d25472,Cameron Stow,Cameron Stow,2,0,0,4/75,4,75
 raw_8783bb92_8d13_4d21_bd11_20a402b41572,raw_8783bb92_8d13_4d21_bd11_20a402b41572,Che Mann,Che Mann,0,0,0,1/18,1,18
 raw_9b392f6d_8551_4bb8_97cf_9e4f8e970ab1,raw_9b392f6d_8551_4bb8_97cf_9e4f8e970ab1,Dehain Silva,Dehain Silva,0,0,0,0/2,0,2
@@ -1147,16 +1147,17 @@ raw_3be0a0d6_220c_4140_a056_1e4cd2a92fc9,raw_3be0a0d6_220c_4140_a056_1e4cd2a92fc
 raw_51e92aa1_d121_43db_8b02_edf634a12236,raw_51e92aa1_d121_43db_8b02_edf634a12236,Neo Das,Neo Das,0,0,0,1/7,1,7
 raw_85ccaa17_6fa6_42c7_a52c_a951e0924222,raw_85ccaa17_6fa6_42c7_a52c_a951e0924222,Nithyasree Dadi,Nithyasree Dadi,1,0,0,3/5,3,5
 raw_d944a1f8_4950_465d_8016_ccab0dc5a5cb,raw_d944a1f8_4950_465d_8016_ccab0dc5a5cb,Niwayne Yatawara,Niwayne Yatawara,0,0,0,1/7,1,7
-raw_85f972b8_76d1_4feb_886c_91d51a4f787e,raw_85f972b8_76d1_4feb_886c_91d51a4f787e,Ojas Utturkar,Ojas Utturkar,0,0,0,1/13,1,13
+raw_85f972b8_76d1_4feb_886c_91d51a4f787e,raw_85f972b8_76d1_4feb_886c_91d51a4f787e,Ojas Utturkar,Ojas Utturkar,0,0,0,2/13,2,13
 raw_a85a1de9_5d5a_4bdc_b4c5_5b1c6b77297c,raw_a85a1de9_5d5a_4bdc_b4c5_5b1c6b77297c,Rahel Kosgodage,Rahel Kosgodage,0,0,0,2/23,2,23
 raw_d6557373_569a_4982_b8f2_56d5e05b6708,raw_d6557373_569a_4982_b8f2_56d5e05b6708,Riyanshu Dharmavaram,Riyanshu Dharmavaram,1,0,0,3/2,3,2
+raw_79b58e26_17af_440c_b8f8_c7e700286997,raw_79b58e26_17af_440c_b8f8_c7e700286997,Rudra Negandhi,Rudra Negandhi,0,0,0,0/27,0,27
 raw_502a6a46_4894_462f_afbe_fe2663854747,raw_502a6a46_4894_462f_afbe_fe2663854747,Saidhev Yogaboopathi,Saidhev Yogaboopathi,0,0,0,2/21,2,21
 raw_3f843f0b_53a8_4f38_b6c9_a1693a8e21e8,raw_3f843f0b_53a8_4f38_b6c9_a1693a8e21e8,Samrat Sharma,Samrat Sharma,0,0,0,0/10,0,10
 raw_4df7fb5b_8351_4947_81c5_c923cdceeb53,raw_4df7fb5b_8351_4947_81c5_c923cdceeb53,Shourya Chandragiri,Shourya Chandragiri,0,0,0,1/17,1,17
 raw_3200f3db_6c43_43d2_b6cd_0acd346e730a,raw_3200f3db_6c43_43d2_b6cd_0acd346e730a,Sohum Konanki,Sohum Konanki,0,0,0,1/18,1,18
 raw_709e6451_eeec_440c_8271_aec7b1c17d73,raw_709e6451_eeec_440c_8271_aec7b1c17d73,Srinandana Dadi,Srinandana Dadi,0,0,0,1/3,1,3
 raw_5190f899_ce10_444d_a5a8_07671a06c99f,raw_5190f899_ce10_444d_a5a8_07671a06c99f,Sundara Moorthi,Sundara Moorthi,0,0,0,1/5,1,5
-raw_96063fb3_fea2_4b56_b44b_cdaa43927337,raw_96063fb3_fea2_4b56_b44b_cdaa43927337,Swanik Ojha,Swanik Ojha,0,0,0,1/11,1,11
+raw_96063fb3_fea2_4b56_b44b_cdaa43927337,raw_96063fb3_fea2_4b56_b44b_cdaa43927337,Swanik Ojha,Swanik Ojha,0,0,0,2/19,2,19
 raw_648b2094_1030_4e6e_a131_634441095935,raw_648b2094_1030_4e6e_a131_634441095935,Taha Calcuttawala,Taha Calcuttawala,0,0,0,2/18,2,18
 raw_02d6cd27_b2e3_41f6_8e4a_118b3d12edaf,raw_02d6cd27_b2e3_41f6_8e4a_118b3d12edaf,Taira Alam,Taira Alam,0,0,0,1/16,1,16
 raw_4025de05_c89b_4281_bbc3_e88b7c8dba5d,raw_4025de05_c89b_4281_bbc3_e88b7c8dba5d,Tanay Parikh,Tanay Parikh,0,0,0,0/3,0,3
