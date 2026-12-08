@@ -1,5 +1,6 @@
 from pathlib import Path
 import json
+from functools import lru_cache
 
 import pandas as pd
 import pytest
@@ -20,6 +21,24 @@ V6_CURRENT_MATCHES = {
     "anthony_stiles": 57.0,
     "noel_blacker": 108.5,
 }
+
+@lru_cache(maxsize=1)
+def annual_match_source():
+    return pd.read_csv(
+        history.BATTING, usecols=["canonical_player_id", "season", "team_id", "grade_id", "matches"]
+    )
+
+
+def source_weighted_matches(player_id, cutoff=None):
+    rows = annual_match_source()
+    selected = rows.loc[rows.canonical_player_id.eq(player_id)]
+    assert not selected.empty
+    assert not selected.duplicated(["season", "team_id", "grade_id"]).any()
+    if cutoff is not None:
+        selected = selected.loc[selected.season.str.slice(7, 11).astype(int).gt(int(cutoff[7:11]))]
+    credit = pd.to_numeric(selected.matches, errors="raise")
+    assert credit.notna().all() and credit.ge(0).all() and credit.mul(2).mod(1).eq(0).all()
+    return credit.sum()
 
 
 def test_exact_nine_added_and_both_closed_brother_decisions_preserved():
@@ -42,7 +61,7 @@ def test_each_approved_value_reaches_one_public_profile(decision, monkeypatch):
     assert index.id.eq(pid).sum() == 1
     profile = layout.get_player_profile_data(pid, layout.metadata_mtime(), layout.player_aliases_mtime(), club_id=history.CLUB_ID)
     career = layout.build_player_profile_view.__wrapped__(profile, layout.player_profile_view_signature())["career"].iloc[0]
-    expected_matches = V6_CURRENT_MATCHES.get(pid, CURRENT['profiles'][pid]['Matches'])
+    expected_matches = decision["anchor_matches"] + source_weighted_matches(pid, decision["cutoff"])
     assert career.Matches == expected_matches
     assert career.Player == decision["player_name"]
     assert decision["cutoff"] in history.career_anchor_coverage_note(career)
@@ -54,12 +73,11 @@ def test_each_approved_value_reaches_one_public_profile(decision, monkeypatch):
 def test_held_values_have_no_direct_or_indirect_match_anchor_effect():
     prepared = pd.read_csv(history.DATA / "processed/hall_of_fame/prepared_career_all_time.csv")
     actual = documents.apply_record_overrides(prepared, write_decisions=False)
-    for pid, value in HELD.items():
+    for pid in HELD:
         row = actual[actual.canonical_player_id.eq(pid)]
         # A held historical value is not a freeze against verified later play.
         digital = prepared.loc[prepared.canonical_player_id.eq(pid),'Matches'].iloc[0]
-        expected_matches = V6_CURRENT_MATCHES.get(pid, CURRENT['profiles'][pid]['Matches'])
-        assert len(row) == 1 and row.Matches.iloc[0] == digital == expected_matches
+        assert len(row) == 1 and row.Matches.iloc[0] == digital == source_weighted_matches(pid)
         assert str(row.iloc[0].get("historical_match_anchor_applied", "")).casefold() not in {"true", "1"}
         assert "Career matches use the club's verified total" not in history.career_anchor_coverage_note(row.iloc[0])
     again = documents.apply_record_overrides(actual, write_decisions=False)

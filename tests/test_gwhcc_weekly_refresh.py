@@ -94,14 +94,25 @@ DATA = Path(__file__).resolve().parents[1] / "clubs/glen-waverley-hawks/data/pro
 
 def test_weekly_snapshot_is_disjoint_preserves_history_and_excludes_pending_results():
     validation = json.loads((DATA / "validation/gwhcc_weekly_refresh_validation.json").read_text())
+    metadata = json.loads((DATA.parent / "metadata.json").read_text())
     matches = pd.read_csv(DATA / "all_seasons_matches.csv")
+    historical = matches.loc[matches.season.ne("Summer 2026/27"), "match_id"]
+    current = matches.loc[matches.season.eq("Summer 2026/27"), "match_id"]
+    assert matches.match_id.is_unique
+    assert len(historical) == WEEKLY["historical_matches"]
+    assert len(current) == metadata["incremental_refresh"]["current_source_match_count"]
+    round_cards = pd.read_csv(DATA / "season_overview/season_by_round_scorecards.csv")
+    round_ids = round_cards.loc[round_cards.season.eq("Summer 2026/27"), "match_id"]
+    assert round_ids.is_unique and set(round_ids) == set(current)
+
+    # This validation receipt belongs to the original November source cutoff.
+    # Evaluate its pending/completed decisions against that frozen inventory.
+    frozen_ids = set(WEEKLY["eligible_match_ids"])
+    assert frozen_ids <= set(current)
     assert validation["source_cutoff_melbourne"] == WEEKLY["cutoff"]
-    assert len(matches) == matches.match_id.nunique() == WEEKLY["total_matches"]
-    assert matches.season.ne("Summer 2026/27").sum() == WEEKLY["historical_matches"]
-    current_ids = set(matches.loc[matches.season.eq("Summer 2026/27"), "match_id"])
-    assert current_ids == set(WEEKLY["eligible_match_ids"])
-    assert set(validation["new_completed_match_ids"]) <= set(matches.match_id)
-    assert not set(validation["pending_match_ids"]) & set(matches.match_id)
+    assert len(historical) + len(frozen_ids) == WEEKLY["total_matches"]
+    assert set(validation["new_completed_match_ids"]) <= frozen_ids
+    assert not set(validation["pending_match_ids"]) & (set(historical) | frozen_ids)
     assert validation["canonical_merges_created"] == 0
     assert validation["new_canonical_identities"] == []
     assert len(validation["new_eligible_match_ids"]) == WEEKLY["new_eligible_matches_vs_2026_11_10"] == 7
