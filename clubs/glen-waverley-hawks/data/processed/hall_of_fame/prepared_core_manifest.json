@@ -9,43 +9,43 @@
     },
     {
       "path": "clubs/glen-waverley-hawks/data/processed/all_seasons_batting.csv",
-      "size": 4341782,
-      "sha256": "c005cee2b07b5e1bedd869b3dbb29043875cccf6f2c150f967b79cd79f137c29"
+      "size": 4341512,
+      "sha256": "0c9b078dc24a411a4e1270eb6c7d86c086bdd4d2a1a7952f5a239a245db876ce"
     },
     {
       "path": "clubs/glen-waverley-hawks/data/processed/all_seasons_bowling.csv",
-      "size": 4314050,
-      "sha256": "b0cb68751878e26c2a9f1053a1b505d50aa64340a289833c99f64625536a8272"
+      "size": 4313780,
+      "sha256": "dddc6f27913f1c690b386501e1be251c36d1a4c543ac5299d42b071e0a6dd840"
     },
     {
       "path": "clubs/glen-waverley-hawks/data/processed/all_seasons_fielding.csv",
-      "size": 4156050,
-      "sha256": "8c6b0d388e18d8c412364ccd6125d8fdd85fe5f53af691fb11685f1acfec634f"
+      "size": 4155780,
+      "sha256": "f410a4963d931690bd9902dc265704d2edabeec6ef12d74e8455b2dabc4b599b"
     },
     {
       "path": "clubs/glen-waverley-hawks/data/processed/hall_of_fame/player_bbb_batting_rates.csv",
-      "size": 69765,
-      "sha256": "086438d3a2ac1f22e5f68fc89e5151c174a11d23d86dc666f7227b4f9cb5642c"
+      "size": 69695,
+      "sha256": "7c612e536367a9bd8aae47d9ad7405f8e68a29152353ad94b94c0ddfb58f980e"
     },
     {
       "path": "clubs/glen-waverley-hawks/data/processed/hall_of_fame/player_bowling_milestones.csv",
-      "size": 144579,
-      "sha256": "0f5a77e3db57d6128cb2b5001996e80b28c52fb75d1f728e2202ab2e5ac2f440"
+      "size": 144509,
+      "sha256": "f97831dc9fd0f58a22b3c66f82f6c359f6185363c9ff75c7bd461c79ddc4e89b"
     },
     {
       "path": "clubs/glen-waverley-hawks/data/processed/hall_of_fame/player_scorecard_milestones.csv",
-      "size": 153383,
-      "sha256": "3e6b36850b5b21e411a1b6f120f95b68cab461de645756c7c5828b4205e089c0"
+      "size": 153313,
+      "sha256": "fa25ee082ecf85037bbb4c49ec9bad406f3b2e32ae197f5f3ee25cd5e7bbb382"
     },
     {
       "path": "clubs/glen-waverley-hawks/data/processed/hall_of_fame/player_win_rates.csv",
-      "size": 289924,
-      "sha256": "9c7e73d58bbbeb74de87bb3a7e1a11a9e2e3f306cd2ba79f4c6c868bcebb9949"
+      "size": 289845,
+      "sha256": "2ec99e40fb30fd70d6a6d4aee74edf95219199d9931a1b98e373d02ed42aa7cf"
     },
     {
       "path": "clubs/glen-waverley-hawks/data/processed/players.csv",
-      "size": 251245,
-      "sha256": "78510f5f7d377e915d9e674e3f352cdc1598bd9a9974769b1c54b04e436b1e10"
+      "size": 251214,
+      "sha256": "a3615cac630fe76c2996f19bbef0be31811d1a514eacb07cde92f460440fba3d"
     },
     {
       "path": "clubs/glen-waverley-hawks/data/processed/seasons.csv",
