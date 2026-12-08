@@ -35,27 +35,14 @@ MASKED_HAWKS_PARTICIPANT_ID_SHA256 = frozenset(
     }
 )
 
-# Registered participants can also have historical derived export keys.
+# A separate registered participant also has a historical derived export key.
 REGISTERED_HAWKS_PARTICIPANT_ID_SHA256 = frozenset({
     "c67f2fc391b678929fa47eccbc9e5838712c50f95307f40e7edaf8a3677d5b7e",
-    "f7705c84b4167610664d6ea08c43d5a862127ee05659415d2c1e7d807b503e6b",
-    "e0f9dff0dc486956fc9a34b81a48adc538ee1fbaabb96a38d7657390bb4389ae",
 })
 PROTECTED_HAWKS_PARTICIPANT_ID_SHA256 = (
     MASKED_HAWKS_PARTICIPANT_ID_SHA256 | REGISTERED_HAWKS_PARTICIPANT_ID_SHA256
 )
 _UUID_EXPORT_KEY = re.compile(r"^(?:raw_)?([a-f0-9]{8}(?:[-_][a-f0-9]{4}){3}[-_][a-f0-9]{12})$", re.IGNORECASE)
-# Full, verified Hawks labels used by legacy exports without participant IDs.
-# Initials and surname abbreviations can refer to unrelated players.
-REGISTERED_HAWKS_FULL_LABEL_SHA256 = frozenset({
-    "4a8005f05ddccbc743213171938189e01109e2d202724a09e767628975f640c7",
-})
-_FULL_LABEL_PARTS = re.compile(r"[^\W\d_]+(?:['’-][^\W\d_]+)*", re.UNICODE)
-PUBLIC_REFERENCE_COLUMNS = ("best_batter", "best_bowler", "dismissal", "dismissal_text", "breakdown_label")
-_IDENTITY_AUDIT_ID_COLUMNS = frozenset({
-    "source_ids", "seasons_by_source_id", "canonical_player_ids_after",
-})
-_UUID_IN_AUDIT = re.compile(r"(?<!\w)" + _UUID_EXPORT_KEY.pattern[1:-1] + r"(?!\w)", re.IGNORECASE)
 
 
 ID_COLUMNS = frozenset(
@@ -82,9 +69,6 @@ ID_COLUMNS = frozenset(
 NAME_COLUMNS = frozenset(
     {
         "player_name",
-        "Player",
-        "player",
-        "short_name",
         "raw_player_name",
         "canonical_player_name",
         "display_player_name",
@@ -160,46 +144,6 @@ def normalize_link_label(value: object) -> str:
     return " ".join(text_value(value).casefold().split())
 
 
-def is_registered_hawks_label(
-    value: object, *, fingerprints: Iterable[str] = REGISTERED_HAWKS_FULL_LABEL_SHA256,
-) -> bool:
-    return participant_fingerprint(normalize_link_label(value)) in fingerprints
-
-
-def mask_registered_hawks_reference(
-    value: object, *, fingerprints: Iterable[str] = REGISTERED_HAWKS_FULL_LABEL_SHA256,
-) -> object:
-    """Mask a registered full label in a rendered reference, keeping its figures."""
-    if not isinstance(value, str):
-        return value
-    words = list(_FULL_LABEL_PARTS.finditer(value))
-    for start, end in reversed(list(zip(words, words[1:]))):
-        separator = value[start.end():end.start()]
-        if not separator or not all(c.isspace() or c in "_-" for c in separator):
-            continue
-        label = f"{start.group()} {end.group()}"
-        if is_registered_hawks_label(label, fingerprints=fingerprints):
-            value = value[:start.start()] + PRIVATE_PLAYER_LABEL + value[end.end():]
-    return value
-
-
-def mask_hawks_identity_audit(frame: pd.DataFrame) -> pd.DataFrame:
-    """Redact protected keys inside historical diagnostic lists and label the affected rows."""
-    output = frame.copy()
-    protected = pd.Series(False, index=output.index)
-    def redact(match: re.Match) -> str:
-        token = match.group(0)
-        return PRIVATE_PLAYER_LABEL if is_masked_hawks_participant_id(token) else token
-
-    for column in _IDENTITY_AUDIT_ID_COLUMNS.intersection(output.columns):
-        redacted = output[column].map(lambda value: _UUID_IN_AUDIT.sub(redact, value) if isinstance(value, str) else value)
-        protected |= output[column].fillna("").ne(redacted.fillna(""))
-        output[column] = redacted
-    if "display_name" in output:
-        output.loc[protected, "display_name"] = PRIVATE_PLAYER_LABEL
-    return output
-
-
 def scorecard_link_key(match_id: object, name: object) -> tuple[str, str] | None:
     match_text = text_value(match_id)
     name_text = normalize_link_label(name)
@@ -250,11 +194,9 @@ def mask_hawks_participant_rows(
     output = frame.copy()
     ids = [column for column in (id_columns or ID_COLUMNS) if column in output.columns]
     names = [column for column in (name_columns or NAME_COLUMNS) if column in output.columns]
-    if output.empty or not (ids or names):
+    if output.empty or not ids:
         return output, 0
     masked = masked_hawks_participant_mask(output, id_columns=ids, fingerprints=fingerprints)
-    for column in names:
-        masked |= output[column].map(is_registered_hawks_label)
     count = int(masked.sum())
     if not count:
         return output, 0
@@ -331,8 +273,6 @@ def sanitize_hawks_source_frames(
             output[name] = frame
             continue
         mask = masked_hawks_participant_mask(frame, fingerprints=fingerprints)
-        for column in NAME_COLUMNS.intersection(frame.columns):
-            mask |= frame[column].map(is_registered_hawks_label)
         sanitized, _ = mask_hawks_participant_rows(frame, fingerprints=fingerprints)
         if mask.any():
             sanitized["_gwhcc_masked_placeholder"] = mask
@@ -363,7 +303,6 @@ def mask_scorecard_record_links(
     if output.empty or not {"match_id", "canonical_player_name"} <= set(output.columns):
         return output, 0
     masked = output["canonical_player_name"].map(is_generic_player_label)
-    masked |= output["canonical_player_name"].map(is_registered_hawks_label)
     masked |= output.apply(
         lambda row: scorecard_link_key(row.get("match_id"), row.get("canonical_player_name")) in key_set,
         axis=1,
@@ -410,10 +349,8 @@ def mask_hawks_partnership_actors(frame: pd.DataFrame) -> tuple[pd.DataFrame, in
         if not present:
             continue
         masked = masked_hawks_participant_mask(output, id_columns=present)
-        name = f"player_{side}_name"
-        if name in output:
-            masked |= output[name].map(is_registered_hawks_label)
         output.loc[masked, list(present)] = ""
+        name = f"player_{side}_name"
         if name in output:
             output.loc[masked, name] = PRIVATE_PLAYER_LABEL
         changed |= masked
@@ -457,26 +394,21 @@ def sanitize_hawks_processed_tree(processed_dir: str | Path) -> dict[str, int]:
             continue
         id_columns = [column for column in columns if column in ID_COLUMNS]
         name_columns = [column for column in columns if column in NAME_COLUMNS]
+        if not id_columns:
+            continue
         frame = pd.DataFrame(rows, columns=columns).fillna("")
         relative = path.relative_to(processed).as_posix()
         if relative == "validation/gwhcc_match_count_policy_player_impact.csv":
-            frame, _ = mask_hawks_unscoped_match_count_diagnostic(frame)
-        sanitized, _ = mask_hawks_participant_rows(
+            sanitized, count = mask_hawks_unscoped_match_count_diagnostic(frame)
+            if count:
+                _write_csv_rows(path, columns, sanitized.fillna("").to_dict("records"))
+                changed[relative] = count
+            continue
+        sanitized, count = mask_hawks_participant_rows(
             frame,
             id_columns=id_columns,
             name_columns=name_columns,
         )
-        for column in set(PUBLIC_REFERENCE_COLUMNS).intersection(columns):
-            sanitized[column] = sanitized[column].map(mask_registered_hawks_reference)
-        if relative in {
-            "validation/gwhcc_customer_feedback_identity_audit.csv",
-            "validation/gwhcc_duplicate_identity_review.csv",
-        }:
-            sanitized = mask_hawks_identity_audit(sanitized)
-        count = sum(left != right for left, right in zip(
-            (tuple(row[column] for column in columns) for row in rows),
-            sanitized.itertuples(index=False, name=None),
-        ))
         if count:
             _write_csv_rows(path, columns, sanitized.fillna("").to_dict("records"))
             changed[path.relative_to(processed).as_posix()] = count
