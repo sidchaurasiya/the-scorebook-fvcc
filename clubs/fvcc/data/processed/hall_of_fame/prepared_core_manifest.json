@@ -19,8 +19,8 @@
     },
     {
       "path": "clubs/fvcc/data/processed/all_seasons_fielding.csv",
-      "size": 959710,
-      "sha256": "26fe71ffa4a08b860da515c3f2cdd30b25dda80bbd2c5adc9963830514f324f2"
+      "size": 959686,
+      "sha256": "f6739aacf777691bf18364aebc17935c8c28a344df3791f48b02759b10fe3234"
     },
     {
       "path": "clubs/fvcc/data/processed/hall_of_fame/player_bbb_batting_rates.csv",

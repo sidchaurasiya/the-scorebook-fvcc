@@ -101,5 +101,20 @@
     "source_cutoff": "2026-12-01T21:07:11.571766+11:00",
     "eligible_fixture_count": 21,
     "new_fixtures": 0
+  },
+  "verified_existing_fixture_fielding_revision": {
+    "fixture_ids": [
+      "85eb8d49-0732-4bc4-99e4-d809504bb150",
+      "c69d641c-f197-4452-a145-186d4be34ef4",
+      "e2bd555c-5a29-4822-9667-7f91c33ece77"
+    ],
+    "eligible_fixture_count": 24,
+    "new_fixtures": 0,
+    "accepted_source_manifest_sha256": "800bc071b24a6546c4ca2f45568cabf8904432bcd89972acee371e275f9bca16",
+    "retained_full_comparison_manifest_sha256": "d41d8f78cb74cb022e1daa7aff8c83d3b439222d97e87d9c8a010dd39c0210ed",
+    "scoped_official_receipts_sha256": "2704dbd61e1f89423fa1abd2b5d8c475166dfac662ca5c8d3cd7d648e60aae09",
+    "scoped_verified_at_utc": "2026-12-08T03:02:52.176633+00:00",
+    "fielding_catches_delta": 5,
+    "assisted_run_out_credits_delta": 2
   }
 }
