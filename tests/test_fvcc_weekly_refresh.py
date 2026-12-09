@@ -46,8 +46,16 @@ def test_round_cards_match_declared_finalized_partition(scope):
     assert not current.match_id.duplicated().any()
     assert set(current.match_id) == set(scope['current_finalized_match_ids'])
     assert set(scope['new_match_ids']) <= set(current.match_id)
-    assert set(scope['new_match_ids']) == {'8690c5cd-0280-43d7-936e-b76c3162246e'}
-    assert scope.get('excluded_match_ids') == []
+    november = json.loads(
+        (ROOT / 'tests/fixtures/fvcc_weekly_output_snapshot_2026-11-16.json').read_text()
+    )
+    assert set(november['new_match_ids']) <= set(current.match_id)
+    version = json.loads((DATA / 'metadata/fvcc_data_version.json').read_text())
+    assert version['cutoff_melbourne'] == scope['cutoff_melbourne']
+    reviewed = version['verified_existing_fixture_fielding_revision']
+    assert set(scope['new_match_ids']) == set(reviewed['fixture_ids'])
+    assert reviewed['eligible_fixture_count'] == len(current)
+    assert not set(current.match_id) & set(scope.get('excluded_match_ids', []))
 
 
 def test_third_xi_first_innings_result_is_retained_without_placeholder_stats():

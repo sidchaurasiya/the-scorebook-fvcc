@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 import json
+from hashlib import sha256
 import pandas as pd
 import pytest
 from pathlib import Path
 
 from scripts.build_fvcc_incremental_refresh import add_first_innings_result_context, append_disjoint, merge_same_season_aggregate, scored_participation, stable_candidate_rows, validate_same_season_match_partitions
 from scripts.grdcc_incremental_summaries import merge_summary
+from fvcc_source_snapshot import november_csv
 
 
 def payload(status='COMPLETED', scored=True):
@@ -113,12 +115,11 @@ def test_captain_historical_keys_survive_new_evidence():
     assert result.iloc[0]['runs']==100
 
 
-def test_verified_current_fvcc_contributions_and_excluded_cancelled_counts():
-    root=Path(__file__).resolve().parents[1]/'clubs/fvcc/data/processed'
+def test_verified_november_fvcc_contributions_and_excluded_cancelled_counts():
     snapshot=json.loads((Path(__file__).resolve().parents[1]/'tests/fixtures/fvcc_post_match_output_2026-11-21.json').read_text())
     cases=[('batting','battingAggregate',snapshot['current_runs']),('bowling','bowlingWickets',snapshot['current_wickets']),('fielding','fieldingTotalCatches',snapshot['current_catches'])]
     for kind,metric,expected in cases:
-        frame=pd.read_csv(root/f'all_seasons_{kind}.csv')
+        frame=november_csv(f'all_seasons_{kind}.csv')
         current=frame[frame.season.eq('Summer 2026/27')]
         assert len(frame)==snapshot['processed_rows_per_discipline']
         assert len(current)==snapshot['current_rows_per_discipline']
@@ -131,14 +132,14 @@ def test_verified_current_fvcc_contributions_and_excluded_cancelled_counts():
     # The provider aggregate reports eight for both; the accepted FVCC builder
     # retains that source value separately and publishes the seven finalized
     # scorecard appearances for this weekly candidate.
-    batting = pd.read_csv(root/'all_seasons_batting.csv', low_memory=False)
+    batting = november_csv('all_seasons_batting.csv', low_memory=False)
     current_batting = batting[batting.season.eq('Summer 2026/27')]
     seven_match_rows = current_batting[current_batting.matches.eq(7)]
     assert len(seven_match_rows) == snapshot['appearance_provider_exceptions']['records'] == 2
     assert seven_match_rows.provider_appearance_count.eq(
         snapshot['appearance_provider_exceptions']['provider_aggregate_matches']
     ).all()
-    scorecards = pd.read_csv(root/'all_seasons_scorecard_batting.csv', low_memory=False)
+    scorecards = november_csv('all_seasons_scorecard_batting.csv', low_memory=False)
     scorecards = scorecards[scorecards.season.eq('Summer 2026/27')]
     scorecard_match_counts = scorecards.groupby('player_id').match_id.nunique()
     for row in seven_match_rows.itertuples(index=False):
@@ -147,14 +148,47 @@ def test_verified_current_fvcc_contributions_and_excluded_cancelled_counts():
         ]['verified_scorecard_appearances']
 
 
+def test_current_fvcc_grade_totals_reconcile_to_the_accepted_fixture_scope():
+    processed = Path(__file__).resolve().parents[1] / "clubs/fvcc/data/processed"
+    version = json.loads((processed / "metadata/fvcc_data_version.json").read_text())
+    ids = version["current_finalized_match_ids"]
+    matches = pd.read_csv(processed / "all_seasons_matches.csv")
+    current = matches.loc[matches.season.eq("Summer 2026/27"), "match_id"]
+    assert current.is_unique and len(current) == len(ids) == 24
+    assert set(current) == set(ids)
+    published_set = sha256("\n".join(sorted(ids)).encode()).hexdigest()
+    assert published_set == "e96349ff79ffb6a27c8ec6dc3cd920dce55da554fc2595cbdb7b4a0c4745e3a9"
+    assert set(version.get("excluded_match_ids", [])) & set(ids) == set()
+    assert set(version.get("excluded_incomplete_match_ids", [])) & set(ids) == set()
+
+    for kind, column, total in (
+        ("batting", "battingAggregate", 2753),
+        ("bowling", "bowlingWickets", 176),
+        ("fielding", "fieldingTotalCatches", 81),
+    ):
+        grades = pd.read_csv(processed / f"all_seasons_{kind}.csv", low_memory=False)
+        season = grades.loc[grades.season.eq("Summer 2026/27")]
+        assert len(grades) == 2012
+        assert len(season) == 100 and season.matches.sum() == 257
+        assert not season.duplicated(["season_id", "team_id", "player_id"]).any()
+        assert season[column].sum() == total
+
+
+def test_november_fvcc_prepared_snapshot_matches_public_player_population():
+    from src.utils.player_identity import filter_public_player_rows
+    core = november_csv("hall_of_fame/prepared_career_all_time.csv")
+    assert len(core) == len(filter_public_player_rows(core, club_id="fvcc")) == 301
+    assert core.canonical_player_id.is_unique
+
+
 def test_current_fvcc_prepared_snapshot_matches_public_player_population():
     from src.data.hall_of_fame_prepared import load_prepared_hall_of_fame_core
     from src.ui import layout
     from src.utils.player_identity import filter_public_player_rows
     core=load_prepared_hall_of_fame_core('fvcc',layout.HALL_OF_FAME_DATA_VERSION)
     assert core is not None
-    assert len(core['all_time'])==301
-    assert len(filter_public_player_rows(core['all_time']))==301
+    assert len(core['all_time'])==302
+    assert len(filter_public_player_rows(core['all_time'],club_id='fvcc'))==302
     assert not core['all_time'].canonical_player_id.duplicated().any()
 
 

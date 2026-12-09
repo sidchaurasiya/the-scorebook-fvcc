@@ -11,6 +11,7 @@ from scripts import build_club_app_facing_scorecards as cards
 from scripts.correct_fvcc_match_fielding import replace_match_rows
 from src.data import playcricket_ingestion as ingestion
 from src.utils.player_identity import is_private_or_anonymised_player
+from fvcc_source_snapshot import november_csv
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -155,29 +156,17 @@ def test_app_facing_scorecard_builder_applies_only_explicit_fvcc_guard():
     assert other_club.loc[0, "player_id"] == "00000000-0000-0000-0000-000000000099"
 
 
-def test_accepted_fvcc_scorecard_rows_have_no_reused_tokens_and_keep_source_figures():
+def test_november_fvcc_scorecard_rows_preserve_frozen_privacy_and_figures():
     snapshot = json.loads((ROOT / "tests/fixtures/fvcc_post_match_output_2026-11-21.json").read_text())
-    batting = pd.read_csv(FVCC_PROCESSED / "all_seasons_scorecard_batting.csv", dtype=str, keep_default_na=False)
-    bowling = pd.read_csv(FVCC_PROCESSED / "all_seasons_scorecard_bowling.csv", dtype=str, keep_default_na=False)
-    fielding = pd.read_csv(FVCC_PROCESSED / "all_seasons_scorecard_fielding.csv", dtype=str, keep_default_na=False)
+    batting = november_csv("all_seasons_scorecard_batting.csv", dtype=str, keep_default_na=False)
+    bowling = november_csv("all_seasons_scorecard_bowling.csv", dtype=str, keep_default_na=False)
+    fielding = november_csv("all_seasons_scorecard_fielding.csv", dtype=str, keep_default_na=False)
 
     anonymous_batting = batting[batting.public_scorecard_row_key.astype(str).str.startswith("fvcc-anon-")]
     anonymous_bowling = bowling[bowling.public_scorecard_row_key.astype(str).str.startswith("fvcc-anon-")]
     assert len(batting) == snapshot["current_scorecard_rows"]["batting"]
     assert len(bowling) == snapshot["current_scorecard_rows"]["bowling"]
-    # Both fixtures had zero public fielding rows in the frozen November snapshot.
-    # The December receipts add nine named rows. Keep the original total for every other fixture.
-    revised_fielding = {
-        "871e228c-bb79-4057-973d-1a6bcf1953dc": (5, 3, 0, 2),
-        "9d32071b-8352-486a-8de4-b6445116fb1e": (4, 5, 1, 2),
-    }
-    retained = fielding.loc[~fielding.match_id.isin(revised_fielding)]
-    assert len(retained) == snapshot["current_scorecard_rows"]["fielding"]
-    for fixture, expected in revised_fielding.items():
-        rows = fielding.loc[fielding.match_id.eq(fixture)]
-        assert rows.player_id.ne("").all() and rows.player_id.is_unique
-        totals = rows[["catches", "stumpings", "run_outs"]].apply(pd.to_numeric).sum()
-        assert (len(rows), *totals) == expected
+    assert len(fielding) == snapshot["current_scorecard_rows"]["fielding"]
     assert len(anonymous_batting) == snapshot["anonymous_scorecard_rows"]["batting"]
     assert len(anonymous_bowling) == snapshot["anonymous_scorecard_rows"]["bowling"]
     assert anonymous_batting.player_id.eq("").all()
@@ -201,6 +190,41 @@ def test_accepted_fvcc_scorecard_rows_have_no_reused_tokens_and_keep_source_figu
         assert pd.to_numeric(anonymous_fielding[metric]).sum() == expected
     for frame in [batting, bowling, fielding]:
         assert not frame.player_id.map(privacy.is_fvcc_placeholder_participant_id).any()
+
+
+def test_current_fvcc_scorecard_rows_are_scoped_and_keep_anonymous_keys():
+    current = json.loads((FVCC_PROCESSED / "metadata/fvcc_data_version.json").read_text())
+    ids = set(current["current_finalized_match_ids"])
+    assert len(ids) == 24
+    for kind, expected, anonymous_count in (
+        ("batting", 269, 9), ("bowling", 162, 5), ("fielding", 80, 2)
+    ):
+        frame = pd.read_csv(
+            FVCC_PROCESSED / f"all_seasons_scorecard_{kind}.csv", dtype=str, keep_default_na=False
+        )
+        assert len(frame) == expected
+        assert set(frame.match_id) <= ids
+        masked = frame.loc[
+            frame.player_id.eq("") | frame.player_name.map(is_private_or_anonymised_player)
+        ]
+        assert len(masked) == anonymous_count
+        assert masked.player_id.eq("").all()
+        assert masked.public_scorecard_row_key.str.strip().ne("").all()
+        assert masked.public_scorecard_row_key.is_unique
+        assert not frame.player_id.map(privacy.is_fvcc_placeholder_participant_id).any()
+
+
+def test_accepted_fvcc_fielding_replacements_keep_exact_fixture_totals():
+    fielding = pd.read_csv(FVCC_PROCESSED / "all_seasons_scorecard_fielding.csv")
+    revised_fielding = {
+        "871e228c-bb79-4057-973d-1a6bcf1953dc": (5, 3, 0, 2),
+        "9d32071b-8352-486a-8de4-b6445116fb1e": (4, 5, 1, 2),
+    }
+    for fixture, expected in revised_fielding.items():
+        rows = fielding.loc[fielding.match_id.eq(fixture)]
+        assert rows.player_id.notna().all() and rows.player_id.is_unique
+        totals = rows[["catches", "stumpings", "run_outs"]].sum()
+        assert (len(rows), *totals) == expected
 
 
 def test_anonymous_scorecard_rows_have_no_public_profile_link():
