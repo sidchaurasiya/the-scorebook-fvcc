@@ -2,6 +2,7 @@
   "club_id": "fvcc",
   "current_finalized_match_ids": [
     "22342e82-4bc8-4dfa-ba67-5d9cb831247d",
+    "35d3339e-3889-4459-b611-4062dc6d7d8f",
     "3a3a57d1-9dcf-483d-b16b-fc7d372f7bd6",
     "4318991d-6757-42d7-b8b9-c94314a2849c",
     "46105be8-0e2c-4fba-87d1-1a61b2293deb",
@@ -22,26 +23,26 @@
     "e2bd555c-5a29-4822-9667-7f91c33ece77",
     "e3690747-8946-449e-afdb-cbc27e8ae537",
     "e734e2b8-d92b-4760-b9e8-489984e47547",
+    "ee3fc78a-9899-48e0-9946-69db00faf777",
     "f31cfd8e-4345-4a2a-84e0-5aabf75bafb5",
     "f3e9f065-f39c-4be8-acb2-37b6512d8cae",
     "fa973310-7871-447f-a4ac-8f6aa4dbfc2a"
   ],
-  "cutoff_melbourne": "2026-12-06T17:52:46.167379+11:00",
-  "cutoff_utc": "2026-12-06T06:52:46.167379+00:00",
+  "cutoff_melbourne": "2026-12-12T20:12:26.309466+11:00",
+  "cutoff_utc": "2026-12-12T09:12:26.309466+00:00",
   "excluded_incomplete_match_ids": [],
   "excluded_match_ids": [],
-  "generated_app_facing_data_version": "2026-12-06T06:50:27.624001+00:00",
-  "latest_match_date": "2026-12-05T12:30:00.0000000+11:00",
-  "latest_match_id": "e2bd555c-5a29-4822-9667-7f91c33ece77",
-  "latest_match_opponent": "Lalor Warriors 1st XI",
-  "latest_match_result": "Fiji Victorian  1st XI won by 14 runs",
-  "latest_match_round": "Round 7",
-  "latest_refresh_timestamp": "2026-12-06T06:50:27.624001+00:00",
+  "generated_app_facing_data_version": "2026-12-12T09:12:13.541842+00:00",
+  "latest_match_date": "2026-12-12T12:30:00.0000000+11:00",
+  "latest_match_id": "ee3fc78a-9899-48e0-9946-69db00faf777",
+  "latest_match_opponent": "Olympic Colts CC 1st XI",
+  "latest_match_result": "Olympic Colts CC 1st XI won by 4 wickets",
+  "latest_match_round": "Round 8",
+  "latest_refresh_timestamp": "2026-12-12T09:12:13.541842+00:00",
   "latest_statistical_season": "Summer 2026/27",
   "new_match_ids": [
-    "85eb8d49-0732-4bc4-99e4-d809504bb150",
-    "c69d641c-f197-4452-a145-186d4be34ef4",
-    "e2bd555c-5a29-4822-9667-7f91c33ece77"
+    "35d3339e-3889-4459-b611-4062dc6d7d8f",
+    "ee3fc78a-9899-48e0-9946-69db00faf777"
   ],
   "source_data_mtime": 1785594572.7395265,
   "source_issue_match_ids": [],
@@ -60,7 +61,9 @@
     "Retained anonymous scorecard rows are restored generically from exact current scorecard evidence; no profile or identity attribution is created.",
     "Only disjoint new matches with independently reconciled deliveries are staged.",
     "Held source contributions were subtracted by exact team and participant.",
-    "Provider grade appearance counts do not determine cricket appearances."
+    "Provider grade appearance counts do not determine cricket appearances.",
+    "Two independently reconciled December 12 additions. The third final and accepted metadata-only revisions are retained for separate review.",
+    "Unqualified teams use the exact earlier accepted grade projection. Provider appearances do not determine match credit."
   ],
   "validator_status": "pending",
   "last_source_correction": {

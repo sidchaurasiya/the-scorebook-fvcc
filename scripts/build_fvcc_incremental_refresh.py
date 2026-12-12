@@ -247,6 +247,14 @@ def merge_same_season_aggregate(
         row = dict(previous or {})
         if live is not None:
             row.update(live)
+            if previous is not None:
+                accepted_label = previous.get('player_name')
+                source_label = live.get('player_name')
+                if isinstance(accepted_label, str) and isinstance(source_label, str) and ',' in source_label:
+                    surname, given = source_label.split(',', 1)
+                    reordered_label = ' '.join(f'{given} {surname}'.split())
+                    if reordered_label.casefold() == ' '.join(accepted_label.split()).casefold():
+                        row['player_name'] = accepted_label
         row.pop('_key',None)
         row['season_id'] = str(season_id)
         provider_count = live.get('matches') if live is not None else (previous or {}).get('provider_appearance_count',pd.NA)
