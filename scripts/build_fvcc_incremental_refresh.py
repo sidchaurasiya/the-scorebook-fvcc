@@ -426,6 +426,10 @@ def build(bundle: Path, candidate: Path, baseline_root: Path = ROOT):
     from src.utils.player_identity import apply_player_identity_mapping, filter_public_player_rows
 
     state = json.loads((bundle/'task_state.json').read_text())
+    from scripts.fvcc_round8_exception import verify_round8_exception
+
+    verify_round8_exception(bundle/'source_payloads', state['new_match_ids'],
+                            state.get('quarantined_delivery_innings_ids', []))
     discovery = json.loads((bundle/'discovery.json').read_text())
     same_season = state.get('mode') == 'same_season_incremental'
     if same_season:
@@ -564,6 +568,8 @@ def build(bundle: Path, candidate: Path, baseline_root: Path = ROOT):
         path = processed/relative
         old = pd.read_csv(path,low_memory=False)
         current = filter_public_player_rows(current)
+        if current.empty:
+            return old
         result = merge_fvcc_player_summary(old,current,keys,history_ids,increment_ids)
         # Extras counters are additive too; the existing pure merger predates
         # their export. Update only keys with verified new bowling figures.
@@ -609,6 +615,8 @@ def build(bundle: Path, candidate: Path, baseline_root: Path = ROOT):
         path = processed/'season_overview'/filename
         old = pd.read_csv(path)
         current=filter_public_player_rows(current)
+        if current.empty:
+            continue
         if filename == 'season_by_round_scorecards.csv':
             if set(old['match_id'].astype(str)) & set(current['match_id'].astype(str)):
                 raise ValueError('Season-by-round match overlap')
