@@ -7,6 +7,8 @@ from typing import Any
 
 import pandas as pd
 
+from src.data.partnership_segments import PAIR_COLUMNS, delivery_stands
+
 
 DEFAULT_PLAYCRICKET_CLUB_ID = "7b78f08d-87d8-eb11-a7ad-2818780da0cc"
 
@@ -100,6 +102,7 @@ OVERS_COLUMNS = [
 ]
 
 PARTNERSHIPS_COLUMNS = [
+    *PAIR_COLUMNS,
     "match_id",
     "innings_id",
     "innings_number",
@@ -376,64 +379,24 @@ def build_partnerships(ball_by_ball: pd.DataFrame) -> pd.DataFrame:
         dropna=False,
         sort=True,
     ):
-        current: list[pd.Series] = []
-        partnership_number = 1
-        for _, ball in innings.sort_values(["over_number", "ball_number", "source_ball_event_id"]).iterrows():
-            current.append(ball)
-            if bool(ball["is_wicket"]):
-                rows.append(partnership_row(keys, partnership_number, current, ball))
-                current = []
-                partnership_number += 1
-        if current:
-            rows.append(partnership_row(keys, partnership_number, current, None))
-
+        for stand in delivery_stands(innings, "source_ball_event_id"):
+            first, last = stand["first"], stand["last"]
+            rows.append({
+                **stand,
+                "match_id": keys[0],
+                "innings_id": keys[1],
+                "innings_number": keys[2],
+                "innings_order": keys[3],
+                "batting_team_id": keys[4],
+                "batter_1_short_name": stand["batter_1_name"],
+                "batter_2_short_name": stand["batter_2_name"],
+                "start_over_number": first["over_number"],
+                "start_ball_display_number": first["ball_display_number"],
+                "end_over_number": last["over_number"],
+                "end_ball_display_number": last["ball_display_number"],
+                "legal_balls": stand["balls"],
+            })
     return pd.DataFrame(rows, columns=PARTNERSHIPS_COLUMNS)
-
-
-def partnership_row(
-    keys: tuple[Any, ...],
-    partnership_number: int,
-    balls: list[pd.Series],
-    wicket_ball: pd.Series | None,
-) -> dict[str, Any]:
-    first = balls[0]
-    last = balls[-1]
-    batters = batter_pair_from_balls(balls)
-    return {
-        "match_id": keys[0],
-        "innings_id": keys[1],
-        "innings_number": keys[2],
-        "innings_order": keys[3],
-        "batting_team_id": keys[4],
-        "partnership_number": partnership_number,
-        "batter_1_participant_id": batters[0][0] if len(batters) > 0 else None,
-        "batter_1_short_name": batters[0][1] if len(batters) > 0 else None,
-        "batter_2_participant_id": batters[1][0] if len(batters) > 1 else None,
-        "batter_2_short_name": batters[1][1] if len(batters) > 1 else None,
-        "start_over_number": first["over_number"],
-        "start_ball_display_number": first["ball_display_number"],
-        "end_over_number": last["over_number"],
-        "end_ball_display_number": last["ball_display_number"],
-        "runs": int(sum(ball["total_runs"] for ball in balls)),
-        "legal_balls": int(sum(bool(ball["is_legal_delivery"]) for ball in balls)),
-        "wicket_ending_participant_id": wicket_ball.get("dismissed_participant_id") if wicket_ball is not None else None,
-        "dismissal_type": wicket_ball.get("dismissal_type") if wicket_ball is not None else None,
-    }
-
-
-def batter_pair_from_balls(balls: list[pd.Series]) -> list[tuple[Any, Any]]:
-    seen: dict[Any, Any] = {}
-    order: list[Any] = []
-    for ball in balls:
-        for id_col, name_col in [
-            ("striker_participant_id", "striker_short_name"),
-            ("non_striker_participant_id", "non_striker_short_name"),
-        ]:
-            participant_id = ball.get(id_col)
-            if pd.notna(participant_id) and participant_id not in seen:
-                seen[participant_id] = ball.get(name_col)
-                order.append(participant_id)
-    return [(participant_id, seen[participant_id]) for participant_id in order[:2]]
 
 
 def build_officials(match_id: str, officials_payload: dict[str, Any]) -> pd.DataFrame:

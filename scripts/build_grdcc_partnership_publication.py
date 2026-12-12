@@ -126,23 +126,14 @@ def main() -> int:
             match_centre_root=current_root,
         )
 
-        expected_historical = historical_scope["expected_partnerships"]
-        expected_current = current_scope["expected_partnerships"]
-        expected_combined = manifest["combined_expected_partnerships"]
-        if len(historical.events) != expected_historical["events"]:
-            raise ValueError("Historical event count differs from its pinned source receipt")
-        if historical.events.privacy_status.value_counts().to_dict() != {
-            "PUBLIC_PUBLIC": expected_historical["PUBLIC_PUBLIC"],
-            "PUBLIC_PRIVATE": expected_historical["PUBLIC_PRIVATE"],
-        }:
-            raise ValueError("Historical privacy distribution differs from its pinned source receipt")
-        if len(current.events) != expected_current["events"]:
-            raise ValueError("Cutoff current event count differs from its pinned source receipt")
-        if current.events.privacy_status.value_counts().to_dict() != {
-            "PUBLIC_PUBLIC": expected_current["PUBLIC_PUBLIC"],
-            "PUBLIC_PRIVATE": expected_current["PUBLIC_PRIVATE"],
-        }:
-            raise ValueError("Cutoff current privacy distribution differs from its pinned source receipt")
+        # The receipt pins the original source files and legacy published
+        # counts. Segment reconstruction can change both output counts and IDs.
+        for result in (historical, current):
+            side = result.coverage.iloc[0]
+            if len(result.events) + len(result.rejected) != side["candidate_partnership_rows"]:
+                raise ValueError("Partnership candidates were not all accounted for")
+            if not set(result.events["privacy_status"]) <= {"PUBLIC_PUBLIC", "PUBLIC_PRIVATE"}:
+                raise ValueError("A non-publishable partnership entered the public projection")
 
         historical_events = historical.events.copy()
         current_events = current.events.copy()
@@ -156,15 +147,8 @@ def main() -> int:
             na_position="last",
         ).reset_index(drop=True)
         records, selection_audit = build_verified_partnership_record_holders(events)
-        if len(events) != expected_combined["events"]:
-            raise ValueError("Combined partnership population differs from its pinned reconciliation")
-        if events.privacy_status.value_counts().to_dict() != {
-            "PUBLIC_PUBLIC": expected_combined["PUBLIC_PUBLIC"],
-            "PUBLIC_PRIVATE": expected_combined["PUBLIC_PRIVATE"],
-        }:
-            raise ValueError("Combined privacy distribution differs from its pinned reconciliation")
-        if len(records) != expected_combined["record_rows"]:
-            raise ValueError("Combined partnership record-holder count differs from its pinned audit")
+        if not selection_audit["validation_status"].eq("PASS").all():
+            raise ValueError("Combined partnership record selection failed")
 
         args.output_dir.mkdir(parents=True, exist_ok=True)
         write_csv_atomic(events, args.output_dir / "partnerships.csv")

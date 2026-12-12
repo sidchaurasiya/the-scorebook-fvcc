@@ -660,7 +660,12 @@ def build(bundle: Path, candidate: Path, baseline_root: Path = ROOT):
     combined_fastest.to_csv(path,index=False)
     partnerships = build_governed_club_partnerships(club_id=CLUB,match_centre_root=bundle)
     path = processed/'hall_of_fame/partnerships.csv'
-    events = pd.concat([pd.read_csv(path),partnerships.events],ignore_index=True,sort=False)
+    previous_partnerships = pd.read_csv(path)
+    if set(previous_partnerships["match_id"]) & increment_ids:
+        raise ValueError("FVCC partnership contribution overlaps an accepted fixture")
+    events = pd.concat([previous_partnerships, partnerships.events], ignore_index=True, sort=False)
+    if events["partnership_id"].duplicated().any():
+        raise ValueError("FVCC partnership segment key is not unique")
     events.to_csv(path,index=False)
     records, audit = build_verified_partnership_record_holders(events)
     records.to_csv(processed/'hall_of_fame/partnership_records.csv',index=False)

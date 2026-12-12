@@ -1,6 +1,8 @@
 import csv
 from hashlib import sha256
 import json
+from io import StringIO
+import subprocess
 
 import pandas as pd
 import pytest
@@ -46,7 +48,13 @@ def test_owner_approved_source_discrepancy_retains_authentic_records():
     }
     partnerships = pd.read_csv(DATA / 'hall_of_fame/partnerships.csv')
     fastest = pd.read_csv(DATA / 'hall_of_fame/fastest_batting_milestones.csv')
-    assert len(partnerships[partnerships.innings_id.isin(inn)]) == 16
+    retained = partnerships[partnerships.innings_id.isin(inn)]
+    assert retained.groupby("innings_id").partnership_runs.sum().to_dict() == {
+        "73c01bbf-2e62-4bd3-86e2-1b966aa608dd": 149,
+        "a0220f78-0e64-4a75-8bca-a8913e7641e0": 113,
+    }
+    assert retained.groupby("innings_id").balls_faced.sum().tolist() == [199, 193]
+    assert retained.groupby("innings_id").reconciliation_difference.first().tolist() == [1, -2]
     assert len(fastest[fastest.innings_id.isin(inn)]) == 2
 
 
@@ -70,21 +78,33 @@ def test_scorecard_values_are_not_replaced_by_delivery_reconstruction():
 
 def test_accepted_partnership_history_and_other_new_events_remain():
     path = DATA / 'hall_of_fame/partnerships.csv'
-    with path.open(newline='') as source:
-        frozen_rows = sorted(
-            (row for row in csv.DictReader(source)
-             if not row['match_date'] or row['match_date'][:10] <= '2026-11-21'),
-            key=lambda row: row['partnership_id'],
-        )
-    # The verified 21 November partition stays exact as later fixtures arrive.
+    root = DATA.parents[3]
+    frozen = "044ab34a5ec6ba63b5d696edac17cc8c76cf115d"
+    historic = subprocess.run(
+        ["git", "-C", str(root), "show", f"{frozen}:{path.relative_to(root)}"],
+        capture_output=True, text=True,
+    )
+    if historic.returncode:
+        if subprocess.check_output(["git", "-C", str(root), "rev-parse", "--is-shallow-repository"], text=True).strip() == "true":
+            pytest.skip("The pre-repair archive is unavailable in this shallow checkout")
+        pytest.fail("The pinned pre-repair partnership archive could not be read")
+    frozen_rows = sorted(
+        (row for row in csv.DictReader(StringIO(historic.stdout))
+         if not row["match_date"] or row["match_date"][:10] <= "2026-11-21"),
+        key=lambda row: row["partnership_id"],
+    )
+    # Preserve the frozen pre-repair evidence alongside the corrected projection.
     payload = json.dumps(frozen_rows, sort_keys=True, separators=(',', ':')).encode()
     assert len(frozen_rows) == 1041
     assert sha256(payload).hexdigest() == '902366570f4ffb44f862901e89f0575910646258a1c37c90037c2c0a857b1170'
     rows = pd.read_csv(path)
     assert rows.partnership_id.is_unique
     new_ids=['5d2b32ff-c7c3-4900-81c9-548b1d918ffa','7e3dd365-03c0-4ac7-a601-fc0088327426','e734e2b8-d92b-4760-b9e8-489984e47547','f31cfd8e-4345-4a2a-84e0-5aabf75bafb5']
-    assert len(rows[rows.match_id.isin(new_ids)]) == 35
-    assert len(rows[rows.match_id.eq('8690c5cd-0280-43d7-936e-b76c3162246e')]) == 8
+    assert rows[rows.match_id.isin(new_ids)].groupby("match_id").partnership_runs.sum().to_dict() == {
+        new_ids[0]: 83, new_ids[1]: 113, new_ids[2]: 149, new_ids[3]: 147,
+    }
+    latest = rows[rows.match_id.eq("8690c5cd-0280-43d7-936e-b76c3162246e")]
+    assert (latest.partnership_runs.sum(), latest.balls_faced.sum()) == (192, 210)
 
 
 def test_season_batting_dot_coverage_adds_counts_and_recomputes_percentage():

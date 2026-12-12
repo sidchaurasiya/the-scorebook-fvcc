@@ -246,7 +246,11 @@ def validation_rows(events: pd.DataFrame, records: pd.DataFrame, audit: pd.DataF
 
 
 def main() -> int:
-    partnerships = read_match_source("all_partnerships.csv")
+    from src.data.match_centre_parser import build_ball_partnerships
+    from src.data.partnerships import deduplicate_partnership_deliveries
+
+    deliveries, _ = deduplicate_partnership_deliveries(read_match_source("all_ball_by_ball.csv"))
+    partnerships = build_ball_partnerships(deliveries)
     matches = read_match_source("all_matches.csv")
     innings = read_match_source("all_match_innings.csv")
     batting = read_match_source("all_scorecard_batting.csv")
@@ -259,6 +263,7 @@ def main() -> int:
         selected_team_ids_by_match=selected,
         identity_lookup=identity_lookup,
         grade_display=display_grade_name,
+        club_id=CLUB_ID,
     )
     historical_events, historical_audit = historical_partnership_rows(matches)
     events = combine_partnership_events(calculated.events, historical_events)

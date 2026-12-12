@@ -2698,6 +2698,20 @@ def inject_theme() -> None:
             padding: 20px 22px;
         }
 
+        .block-container:has(.hall-of-fame-page) .hof-static-highlights {
+            height: auto !important;
+            max-height: none !important;
+            overflow: visible !important;
+        }
+
+        .hof-card.hof-static-highlights :is(.progress-name, .performance-player, .performance-player > span, .premiership-row-copy) {
+            min-width: 0;
+            overflow: visible;
+            overflow-wrap: anywhere;
+            text-overflow: clip;
+            white-space: normal;
+        }
+
         .premiership-card-title {
             color: var(--ink);
             font-size: 1.02rem;
@@ -2900,14 +2914,14 @@ def inject_theme() -> None:
             max-height: 474px;
         }
 
-        .iconic-performance-scroll .performance-player > span,
-        .iconic-performance-scroll .performance-player > span a,
-        .iconic-performance-scroll .performance-player > span a:visited {
+        .hof-iconic-card .performance-player > span,
+        .hof-iconic-card .performance-player > span a,
+        .hof-iconic-card .performance-player > span a:visited {
             color: var(--club-muted-text, #66758D) !important;
         }
 
-        .iconic-performance-scroll .performance-player > span a.scorecard-link,
-        .iconic-performance-scroll .performance-player > span a.scorecard-link:visited {
+        .hof-iconic-card .performance-player > span a.scorecard-link,
+        .hof-iconic-card .performance-player > span a.scorecard-link:visited {
             color: var(--club-link) !important;
         }
 

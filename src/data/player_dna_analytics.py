@@ -72,10 +72,14 @@ def load_match_centre_scope(scope: Path) -> dict[str, pd.DataFrame]:
         "fall_of_wickets": "all_fall_of_wickets.csv",
         "ball_by_ball": "all_ball_by_ball.csv",
         "overs": "all_overs.csv",
-        "partnerships": "all_partnerships.csv",
         "identity": "player_identity_audit.csv",
     }
-    return {key: read_csv(scope / filename) for key, filename in names.items()}
+    from src.data.match_centre_parser import build_ball_partnerships
+
+    frames = {key: read_csv(scope / filename) for key, filename in names.items()}
+    partnerships = build_ball_partnerships(frames["ball_by_ball"])
+    frames["partnerships"] = partnerships[partnerships["pair_evidence_status"].eq("verified")]
+    return frames
 
 
 def empty_match_centre_frames() -> dict[str, pd.DataFrame]:
