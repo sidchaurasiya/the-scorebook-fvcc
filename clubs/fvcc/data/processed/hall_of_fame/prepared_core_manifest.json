@@ -9,43 +9,43 @@
     },
     {
       "path": "clubs/fvcc/data/processed/all_seasons_batting.csv",
-      "size": 1022140,
-      "sha256": "8711ad8fb781f4f8863bb3079adb14fbcd2c7970b8804859048831ac7998abc3"
+      "size": 1025421,
+      "sha256": "07adab15c50ce9ed6b7c0db2c3caf91d38624b798bdfb1dbdcf634eb67fe2c42"
     },
     {
       "path": "clubs/fvcc/data/processed/all_seasons_bowling.csv",
-      "size": 1011528,
-      "sha256": "b22b93d4ef2b0319706d31904b9264e12149d878e532cb7651299393b938c36c"
+      "size": 1014773,
+      "sha256": "1cd89233398cb3b8250706ae77ac8de4f8a267ab0650350576a3cb046a68a141"
     },
     {
       "path": "clubs/fvcc/data/processed/all_seasons_fielding.csv",
-      "size": 961298,
-      "sha256": "4a523864e292e881bb5291b5f0b927bb1d347871f3d03112f9b882c689baaabc"
+      "size": 964390,
+      "sha256": "778d76d157d5bc02aea4b83cf01055c02a97a4e31626f493299f9c0f96dcdab7"
     },
     {
       "path": "clubs/fvcc/data/processed/hall_of_fame/player_bbb_batting_rates.csv",
-      "size": 12336,
-      "sha256": "6ea9fb4ea252caa079370344a3fa14147f948e7cd0f7456fb62bedce634b4012"
+      "size": 12339,
+      "sha256": "e5c327988023136184bfc094e311cc9c23a2f687f1754202c0552e758f82dede"
     },
     {
       "path": "clubs/fvcc/data/processed/hall_of_fame/player_bowling_milestones.csv",
       "size": 32434,
-      "sha256": "760facaca4ed1afe6ee74a7c10da693197717901daea9959ee4ba3e59697f1cf"
+      "sha256": "afa077cefd69aadac1f6ee5a5e890be5e23494c5df00f2f631d95632f8e6b0f1"
     },
     {
       "path": "clubs/fvcc/data/processed/hall_of_fame/player_scorecard_milestones.csv",
       "size": 38082,
-      "sha256": "9f68b3b1af796035db75a692af7d7be97777afd6f733ab5fd3428f13af17692e"
+      "sha256": "cd1c9676c163f56c82aa66c1938a8015221a9ab6c46985d598c90de1c0b8c202"
     },
     {
       "path": "clubs/fvcc/data/processed/hall_of_fame/player_win_rates.csv",
-      "size": 63684,
-      "sha256": "3579224c04455ab0286bbbad1d969323e5818e6db2c61647b9d11c7e4006e3f8"
+      "size": 63677,
+      "sha256": "43a172d1c673ef3d8b5c8e6ffe9547f8da55f14b91464aafb478f014857ee597"
     },
     {
       "path": "clubs/fvcc/data/processed/players.csv",
-      "size": 77272,
-      "sha256": "c0eea68958fd4157d3a3226f7edcb5386a71e76709daba53e720ba648367ee98"
+      "size": 77299,
+      "sha256": "12d6cc0b20913a689844d05bf91f629607329cb804a2d76da56d263589c7281b"
     },
     {
       "path": "clubs/fvcc/data/processed/seasons.csv",

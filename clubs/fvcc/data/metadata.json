@@ -375,8 +375,8 @@
       "isCurrentSeason": false
     }
   ],
-  "fetch_date_time": "2026-12-12T09:12:13.541842+00:00",
-  "last_successful_refresh_time": "2026-12-12T09:12:13.541842+00:00",
+  "fetch_date_time": "2026-12-13T00:11:38.394220+11:00",
+  "last_successful_refresh_time": "2026-12-13T00:11:38.394220+11:00",
   "source_endpoints_used": [
     "/fixturesladders/organisations/{club_id}/seasons",
     "/fixturesladders/organisations/{club_id}/teams",
@@ -384,13 +384,13 @@
     "/participants/grades/{grade_id}/bowling-statistics",
     "/participants/grades/{grade_id}/fielding-statistics"
   ],
-  "matches_fetched": 987,
+  "matches_fetched": 988,
   "players_fetched": 341,
   "teams_fetched": 78,
   "stat_rows": {
-    "batting": 2015,
-    "bowling": 2015,
-    "fielding": 2015
+    "batting": 2021,
+    "bowling": 2021,
+    "fielding": 2021
   },
   "live_requests": 5,
   "cache_hits": 248,
@@ -401,11 +401,10 @@
     "Public match/result/scorecard endpoints were not available without API access during implementation, so stable empty tables are created for future population."
   ],
   "incremental_refresh": {
-    "cutoff_utc": "2026-12-12T09:12:26.309466+00:00",
-    "cutoff_melbourne": "2026-12-12T20:12:26.309466+11:00",
+    "cutoff_utc": "2026-12-12T13:11:38.402604+00:00",
+    "cutoff_melbourne": "2026-12-13T00:11:38.402604+11:00",
     "new_match_ids": [
-      "35d3339e-3889-4459-b611-4062dc6d7d8f",
-      "ee3fc78a-9899-48e0-9946-69db00faf777"
+      "d0972d67-acdd-4ea5-b140-21a587a70e14"
     ],
     "historical_rows_preserved": true,
     "provider_cancelled_appearances_excluded": true,
@@ -428,6 +427,7 @@
       "b51f12f3-3c4a-4f15-8735-928f005fb2d2",
       "c69d641c-f197-4452-a145-186d4be34ef4",
       "cdf93da6-f0d4-405b-b1f3-d30744e4774e",
+      "d0972d67-acdd-4ea5-b140-21a587a70e14",
       "d454dfb9-b61d-4382-b6d2-f75594461198",
       "e2bd555c-5a29-4822-9667-7f91c33ece77",
       "e3690747-8946-449e-afdb-cbc27e8ae537",
@@ -442,7 +442,7 @@
       "balaji_viswanathan": 7,
       "baurel_d_mello": 7,
       "damien_vikash": 2,
-      "danny_singh": 6,
+      "danny_singh": 7,
       "faraz_khan": 3,
       "feroz_hassan": 9,
       "janaka_wijayakoon": 5,
@@ -452,17 +452,17 @@
       "nikhil_sawant": 5,
       "ravi_chowdary": 4,
       "raw_05220db1_794d_452c_b921_2eb60d032d21": 5,
-      "raw_0ceda279_1aad_42cd_a342_75c5faf3ad14": 6,
+      "raw_0ceda279_1aad_42cd_a342_75c5faf3ad14": 7,
       "raw_162cce2f_a5bb_451f_ab68_d7a037f018ee": 3,
       "raw_17d58ef7_cae1_444e_adba_71c74067872b": 3,
       "raw_1876a444_275e_4ae9_92aa_1eebf5760833": 5,
       "raw_232cc042_1e4c_423a_9190_e3432698c99d": 5,
       "raw_233ce417_fb9f_4e1e_a318_95e28e0e9d5a": 1,
       "raw_242a967d_4a20_4cc8_9a32_bf2121ad6d26": 6,
-      "raw_2c167bd3_c65c_4abd_8fa8_7351cfe9aa59": 5,
+      "raw_2c167bd3_c65c_4abd_8fa8_7351cfe9aa59": 6,
       "raw_360868ba_5d2a_4f9f_9f3a_fff5756f3f85": 3,
       "raw_548ed130_0c8c_49a5_939a_1edb2247cbd4": 1,
-      "raw_643f54d7_4a3b_4c87_bf4c_b5d277365b72": 5,
+      "raw_643f54d7_4a3b_4c87_bf4c_b5d277365b72": 6,
       "raw_661bdd19_e67a_4978_a255_36e16789ab1f": 5,
       "raw_6b74d336_b105_407c_b4ef_f68e2fba7862": 6,
       "raw_745a495b_1f91_49cc_9d90_3c0c0ebdf2e6": 1,
@@ -483,21 +483,21 @@
       "raw_cc39f432_071b_4940_b2d8_1a8218d46cc3": 6,
       "raw_cde56a07_7d3e_47b6_9586_f49472e1ee4b": 6,
       "raw_cefd9f7d_2787_4b4c_9a13_4e1d0d434ff8": 5,
-      "raw_d7f93a87_6b05_4830_a524_41457fd00603": 6,
+      "raw_d7f93a87_6b05_4830_a524_41457fd00603": 7,
       "raw_d9077c6e_e8c8_492a_b8e0_6e6e5fc78b3b": 2,
-      "raw_e76d9035_6b7f_48f7_8b69_e8b983e82080": 6,
+      "raw_e76d9035_6b7f_48f7_8b69_e8b983e82080": 7,
       "raw_f4637a59_f96c_4cc2_853a_ff2bd9fb5afc": 7,
       "raw_f4eec6b0_c7ff_4771_b4f1_8ea5865e1186": 5,
-      "raw_f6dd9552_fbc5_4490_ac27_b50ff948f8f5": 5,
+      "raw_f6dd9552_fbc5_4490_ac27_b50ff948f8f5": 6,
       "raw_f98d21ef_bddd_406f_bbea_ea0fbc3a630b": 1,
       "ricky_singh": 1,
-      "sandeep_gill": 6,
-      "shivnyl_naidu": 2,
+      "sandeep_gill": 7,
+      "shivnyl_naidu": 3,
       "shrikant_sharma": 1,
       "srikanth_para": 1,
-      "vinay_sharma": 6,
+      "vinay_sharma": 7,
       "vinit_naidu": 7,
-      "vishnu_para": 5,
+      "vishnu_para": 6,
       "wajhi_syed": 7
     },
     "excluded_incomplete_match_ids": [],
@@ -510,9 +510,24 @@
         "bbb_runs": 99,
         "difference": -1,
         "policy": "Owner-approved source-as-recorded: scorecard governs scorecard metrics; authentic BBB retained for delivery metrics."
+      },
+      {
+        "fixture_id": "d0972d67-acdd-4ea5-b140-21a587a70e14",
+        "innings_id": "3df0e19b-3a67-4f5c-98c2-9ca4df3125a5",
+        "scorecard_sha256": "79ad514592fb622ed7a303b9bc4d534f22a4a13f707ee58cfa1759b6ef5057a6",
+        "delivery_sha256": "860a434dd117edfd95b6dd7f751cc05d4b4a5430877e944ebe0276c85b21dd1e",
+        "scorecard_runs": 187,
+        "scorecard_wides": 8,
+        "delivery_runs": 186,
+        "delivery_wides": 7,
+        "legal_balls": 210,
+        "scorecard_authority": "Result, innings total and official individual bowling rows.",
+        "delivery_authority": "Authentic raw receipt retained privately. Affected delivery analytics omitted."
       }
     ],
-    "quarantined_delivery_innings_ids": []
+    "quarantined_delivery_innings_ids": [
+      "3df0e19b-3a67-4f5c-98c2-9ca4df3125a5"
+    ]
   },
   "public_generic_identity_revision": "public-generic-identity-v8"
 }

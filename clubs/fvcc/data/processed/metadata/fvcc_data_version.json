@@ -19,6 +19,7 @@
     "b51f12f3-3c4a-4f15-8735-928f005fb2d2",
     "c69d641c-f197-4452-a145-186d4be34ef4",
     "cdf93da6-f0d4-405b-b1f3-d30744e4774e",
+    "d0972d67-acdd-4ea5-b140-21a587a70e14",
     "d454dfb9-b61d-4382-b6d2-f75594461198",
     "e2bd555c-5a29-4822-9667-7f91c33ece77",
     "e3690747-8946-449e-afdb-cbc27e8ae537",
@@ -28,21 +29,20 @@
     "f3e9f065-f39c-4be8-acb2-37b6512d8cae",
     "fa973310-7871-447f-a4ac-8f6aa4dbfc2a"
   ],
-  "cutoff_melbourne": "2026-12-12T20:12:26.309466+11:00",
-  "cutoff_utc": "2026-12-12T09:12:26.309466+00:00",
+  "cutoff_melbourne": "2026-12-13T00:11:38.402604+11:00",
+  "cutoff_utc": "2026-12-12T13:11:38.402604+00:00",
   "excluded_incomplete_match_ids": [],
   "excluded_match_ids": [],
-  "generated_app_facing_data_version": "2026-12-12T09:12:13.541842+00:00",
-  "latest_match_date": "2026-12-12T12:30:00.0000000+11:00",
-  "latest_match_id": "ee3fc78a-9899-48e0-9946-69db00faf777",
-  "latest_match_opponent": "Olympic Colts CC 1st XI",
-  "latest_match_result": "Olympic Colts CC 1st XI won by 4 wickets",
+  "generated_app_facing_data_version": "2026-12-13T00:11:38.394220+11:00",
+  "latest_match_date": "2026-12-12T14:00:00.0000000+11:00",
+  "latest_match_id": "d0972d67-acdd-4ea5-b140-21a587a70e14",
+  "latest_match_opponent": "Northern Socials 1st XI",
+  "latest_match_result": "Fiji Victorian 3rd XI won by 5 runs",
   "latest_match_round": "Round 8",
-  "latest_refresh_timestamp": "2026-12-12T09:12:13.541842+00:00",
+  "latest_refresh_timestamp": "2026-12-13T00:11:38.394220+11:00",
   "latest_statistical_season": "Summer 2026/27",
   "new_match_ids": [
-    "35d3339e-3889-4459-b611-4062dc6d7d8f",
-    "ee3fc78a-9899-48e0-9946-69db00faf777"
+    "d0972d67-acdd-4ea5-b140-21a587a70e14"
   ],
   "source_data_mtime": 1785594572.7395265,
   "source_issue_match_ids": [],
@@ -63,7 +63,8 @@
     "Held source contributions were subtracted by exact team and participant.",
     "Provider grade appearance counts do not determine cricket appearances.",
     "Two independently reconciled December 12 additions. The third final and accepted metadata-only revisions are retained for separate review.",
-    "Unqualified teams use the exact earlier accepted grade projection. Provider appearances do not determine match credit."
+    "Unqualified teams use the exact earlier accepted grade projection. Provider appearances do not determine match credit.",
+    "Third XI Round 8: official scorecard governs the one-wide difference. Affected Northern Socials innings delivery analytics are unavailable."
   ],
   "validator_status": "pending",
   "last_source_correction": {
@@ -72,7 +73,9 @@
     "policy": "existing-match-catches-v1"
   },
   "validation_scope": "Post-rollback FVCC refresh with owner-approved scorecard and source-as-recorded delivery policy",
-  "quarantined_delivery_innings_ids": [],
+  "quarantined_delivery_innings_ids": [
+    "3df0e19b-3a67-4f5c-98c2-9ca4df3125a5"
+  ],
   "owner_accepted_delivery_discrepancies": [
     {
       "match_id": "a95e78f3-f275-4d37-8c9d-3684fd46aa96",
@@ -81,6 +84,19 @@
       "bbb_runs": 99,
       "difference": -1,
       "policy": "Owner-approved source-as-recorded: scorecard governs scorecard metrics; authentic BBB retained for delivery metrics."
+    },
+    {
+      "fixture_id": "d0972d67-acdd-4ea5-b140-21a587a70e14",
+      "innings_id": "3df0e19b-3a67-4f5c-98c2-9ca4df3125a5",
+      "scorecard_sha256": "79ad514592fb622ed7a303b9bc4d534f22a4a13f707ee58cfa1759b6ef5057a6",
+      "delivery_sha256": "860a434dd117edfd95b6dd7f751cc05d4b4a5430877e944ebe0276c85b21dd1e",
+      "scorecard_runs": 187,
+      "scorecard_wides": 8,
+      "delivery_runs": 186,
+      "delivery_wides": 7,
+      "legal_balls": 210,
+      "scorecard_authority": "Result, innings total and official individual bowling rows.",
+      "delivery_authority": "Authentic raw receipt retained privately. Affected delivery analytics omitted."
     }
   ],
   "validation_summary": {

@@ -94,3 +94,15 @@ def test_season_batting_dot_coverage_adds_counts_and_recomputes_percentage():
     assert result.iloc[0].bbb_dot_balls == 12
     assert result.iloc[0].bbb_dot_ball_balls_faced == 30
     assert result.iloc[0].batting_dot_ball_pct == 40
+
+def test_round8_exception_requires_exact_fixture_source_and_quarantine(tmp_path):
+    from scripts.fvcc_round8_exception import FIXTURE, INNINGS, verify_round8_exception
+
+    verify_round8_exception(tmp_path, ["independent-fixture"], [])
+    with pytest.raises(ValueError, match="stay quarantined"):
+        verify_round8_exception(tmp_path, [FIXTURE], [])
+    stem = tmp_path / f"match={FIXTURE}__scorecard"
+    stem.with_suffix(".body").write_bytes(b'{"runsScored":188}')
+    stem.with_suffix(".json").write_text('{"payload":{"runsScored":188}}')
+    with pytest.raises(ValueError, match="source versions require renewed review"):
+        verify_round8_exception(tmp_path, [FIXTURE], [INNINGS])
