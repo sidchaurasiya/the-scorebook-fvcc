@@ -13548,6 +13548,11 @@ def _load_player_profile_index_cached(
     if club_id == "georges-river-district" and cache_version != "synthetic-test":
         index = pd.concat([index, report_profile_index(club_id)], ignore_index=True)
     index["name_sort"] = index["name"].astype(str).str.casefold()
+    if club_id == "fvcc":
+        # A refreshed provider can return surname-first variants alongside the
+        # accepted label for the same exact ID. Keep one public profile per ID.
+        index["source_name_order"] = index["name"].str.contains(",", regex=False).astype(int)
+        index = index.sort_values(["source_name_order", "name_sort", "id"], kind="stable").drop_duplicates("id")
     if str(club_id).strip().casefold() == "georges-river-district":
         index["profile_source_priority"] = index["id"].astype(str).str.startswith("grdcc_excel_exact_").map({True: 0, False: 1})
         index = (
