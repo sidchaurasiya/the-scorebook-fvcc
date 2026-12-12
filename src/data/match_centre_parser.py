@@ -9,6 +9,7 @@ from typing import Any
 import pandas as pd
 
 from src.data.dismissal_status import dismissed_mask
+from src.data.partnership_segments import PAIR_COLUMNS, delivery_stands
 
 
 ALL_MATCHES_COLUMNS = [
@@ -194,6 +195,7 @@ ALL_OVERS_COLUMNS = [
 ]
 
 ALL_PARTNERSHIPS_COLUMNS = [
+    *PAIR_COLUMNS,
     "match_id",
     "innings_id",
     "batting_team_id",
@@ -723,49 +725,19 @@ def build_partnerships(ball_by_ball: pd.DataFrame, fall_of_wickets: pd.DataFrame
 
 
 def build_ball_partnerships(ball_by_ball: pd.DataFrame) -> pd.DataFrame:
+    if ball_by_ball.empty:
+        return pd.DataFrame(columns=ALL_PARTNERSHIPS_COLUMNS)
     rows = []
     for keys, innings in ball_by_ball.groupby(["match_id", "innings_id", "batting_team_id"], dropna=False, sort=True):
-        current: list[pd.Series] = []
-        start_score = "0-0"
-        partnership_number = 1
-        for _, ball in innings.sort_values(["over_number", "ball_number", "ball_event_id"]).iterrows():
-            current.append(ball)
-            if bool(ball["is_wicket"]):
-                rows.append(ball_partnership_row(keys, partnership_number, current, start_score, ball))
-                start_score = ball.get("progress_score")
-                current = []
-                partnership_number += 1
-        if current:
-            rows.append(ball_partnership_row(keys, partnership_number, current, start_score, None))
+        for stand in delivery_stands(innings, "ball_event_id"):
+            rows.append({
+                **stand,
+                "match_id": keys[0],
+                "innings_id": keys[1],
+                "batting_team_id": keys[2],
+                "source": "ball_by_ball",
+            })
     return pd.DataFrame(rows, columns=ALL_PARTNERSHIPS_COLUMNS)
-
-
-def ball_partnership_row(
-    keys: tuple[Any, ...],
-    partnership_number: int,
-    balls: list[pd.Series],
-    start_score: Any,
-    wicket_ball: pd.Series | None,
-) -> dict[str, Any]:
-    batters = batter_pair_from_balls(balls)
-    last = balls[-1]
-    return {
-        "match_id": keys[0],
-        "innings_id": keys[1],
-        "batting_team_id": keys[2],
-        "partnership_number": partnership_number,
-        "batter_1_participant_id": batters[0][0] if len(batters) > 0 else None,
-        "batter_1_name": batters[0][1] if len(batters) > 0 else None,
-        "batter_2_participant_id": batters[1][0] if len(batters) > 1 else None,
-        "batter_2_name": batters[1][1] if len(batters) > 1 else None,
-        "start_score": start_score,
-        "end_score": last.get("progress_score"),
-        "runs": int(sum(ball["total_runs"] for ball in balls)),
-        "balls": int(sum(bool(ball["is_legal_delivery"]) for ball in balls)),
-        "source": "ball_by_ball",
-        "wicket_ending_participant_id": wicket_ball.get("dismissed_participant_id") if wicket_ball is not None else None,
-        "dismissal_type": wicket_ball.get("dismissal_type") if wicket_ball is not None else None,
-    }
 
 
 def build_fow_partnerships(fall_of_wickets: pd.DataFrame) -> pd.DataFrame:
@@ -784,6 +756,9 @@ def build_fow_partnerships(fall_of_wickets: pd.DataFrame) -> pd.DataFrame:
                     "innings_id": keys[1],
                     "batting_team_id": keys[2],
                     "partnership_number": wicket.get("wicket_number"),
+                    "partnership_segment_id": str(wicket.get("wicket_number")),
+                    "pair_evidence_status": "fall of wickets only",
+                    "segment_end_reason": "fall of wickets",
                     "batter_1_participant_id": wicket.get("dismissed_participant_id"),
                     "batter_1_name": wicket.get("dismissed_player_name"),
                     "batter_2_participant_id": wicket.get("not_out_participant_id"),
@@ -958,21 +933,6 @@ def report_row(
         "actual_value": actual_value,
         "detail": detail or ("Values match." if resolved_status == "pass" else "Values differ or are missing; inspect raw source."),
     }
-
-
-def batter_pair_from_balls(balls: list[pd.Series]) -> list[tuple[Any, Any]]:
-    seen: dict[Any, Any] = {}
-    order: list[Any] = []
-    for ball in balls:
-        for id_col, name_col in [
-            ("striker_participant_id", "striker_short_name"),
-            ("non_striker_participant_id", "non_striker_short_name"),
-        ]:
-            participant_id = ball.get(id_col)
-            if pd.notna(participant_id) and participant_id not in seen:
-                seen[participant_id] = ball.get(name_col)
-                order.append(participant_id)
-    return [(participant_id, seen[participant_id]) for participant_id in order[:2]]
 
 
 def first_present(row: dict[str, Any], keys: list[str]) -> Any:

@@ -644,14 +644,21 @@ def build(bundle: Path, candidate: Path, cutoff: str, baseline_root: Path = ROOT
 
     from scripts import build_gwhcc_partnerships as partnerships
     from scripts import build_gwhcc_hat_tricks as hats
-    from src.data.partnerships import prepare_ball_by_ball_partnerships, combine_partnership_events, build_partnership_record_holders
+    from src.data.match_centre_parser import build_ball_partnerships
+    from src.data.partnerships import (prepare_ball_by_ball_partnerships, combine_partnership_events,
+                                      build_partnership_record_holders, deduplicate_partnership_deliveries)
     from src.data.hat_tricks import detect_hat_tricks, public_hat_trick_events
     from src.data.gwhcc_governance import display_grade_name
-    calculated = prepare_ball_by_ball_partnerships(frames['partnerships'],matches=frames['matches'],innings=frames['innings'],
-                    selected_team_ids_by_match=selected,identity_lookup=partnerships.build_identity_lookup(frames['batting'],selected),grade_display=display_grade_name)
+    deliveries, _ = deduplicate_partnership_deliveries(frames['balls'])
+    calculated = prepare_ball_by_ball_partnerships(build_ball_partnerships(deliveries), matches=frames['matches'],
+        innings=frames['innings'], selected_team_ids_by_match=selected,
+        identity_lookup=partnerships.build_identity_lookup(frames['batting'],selected),
+        grade_display=display_grade_name, club_id=CLUB)
     old_events = pd.read_csv(processed/'partnerships/partnership_events.csv',dtype=str)
-    events = combine_partnership_events(old_events,calculated.events)
-    pd.concat([old_events, calculated.events], ignore_index=True, sort=False).to_csv(processed/'partnerships/partnership_events.csv',index=False)
+    if set(old_events.loc[old_events['source_classification'].eq('ball_by_ball_calculated'), 'match_id']) & set(selected):
+        raise ValueError("Hawks partnership contribution overlaps an accepted fixture")
+    events = combine_partnership_events(old_events, calculated.events)
+    events.to_csv(processed/'partnerships/partnership_events.csv',index=False)
     records_path = processed/'hall_of_fame/partnership_records.csv'
     records = build_partnership_record_holders(events)
     try:

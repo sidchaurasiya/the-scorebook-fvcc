@@ -228,9 +228,8 @@ SHOW_EXPERIMENTAL_MATCH_CENTRE_PAGES = False
 SHOW_SEASON_OVERVIEW_V2 = os.getenv("FVCC_SHOW_EXPERIMENTAL") == "1"
 SHOW_HALL_OF_FAME_V2 = os.getenv("FVCC_SHOW_EXPERIMENTAL") == "1"
 SHOW_PLAYER_PROFILE_V2 = os.getenv("FVCC_SHOW_EXPERIMENTAL") == "1"
-FASTEST_MILESTONE_RECORD_LIMIT = 10
+HOF_HIGHLIGHT_LIMIT = 5
 PREMIERSHIP_PLAYER_DEFAULT_LIMIT = 6
-PREMIERSHIP_PLAYER_EXPANDED_LIMIT = 10
 HALL_OF_FAME_DATA_VERSION = "hof-historical-match-proxy-v6"
 PLAYER_PROFILE_INDEX_VERSION = "2026-11-grdcc-approved-group-v1"
 GWHCC_PROFILE_DISPLAY_NAME_SOURCE = "verified_source_id_display_name"
@@ -1890,10 +1889,6 @@ def active_club_is_grdcc() -> bool:
 
 def active_club_is_fvcc() -> bool:
     return get_active_club_id() == "fvcc"
-
-
-def active_club_uses_premium_hof_scroll() -> bool:
-    return get_active_club_id() in {"georges-river-district", "fvcc", "glen-waverley-hawks"}
 
 
 def runtime_identity_maintenance_enabled() -> bool:
@@ -5664,10 +5659,6 @@ def render_hof_highlights(hall_of_fame_data, team_group_slug):
     render_fastest_batting_milestone_records(team_group_slug)
     log_hof_timing("render fastest innings", section_started_at)
     section_started_at = time.perf_counter()
-    if HALL_OF_FAME_HAT_TRICKS_PATH.exists():
-        render_hat_trick_records(team_group_slug)
-        log_hof_timing("render hat-tricks", section_started_at)
-    section_started_at = time.perf_counter()
     if HALL_OF_FAME_PARTNERSHIP_RECORDS_PATH.exists():
         if get_active_club_id() in {"fvcc", "georges-river-district"}:
             render_verified_partnership_records(team_group_slug)
@@ -5675,6 +5666,10 @@ def render_hof_highlights(hall_of_fame_data, team_group_slug):
         else:
             render_partnership_records(team_group_slug)
             log_hof_timing("render partnership records", section_started_at)
+    section_started_at = time.perf_counter()
+    if HALL_OF_FAME_HAT_TRICKS_PATH.exists():
+        render_hat_trick_records(team_group_slug)
+        log_hof_timing("render hat-tricks", section_started_at)
     section_started_at = time.perf_counter()
     render_record_holders(hall_of_fame_data)
     log_hof_timing("render record holders", section_started_at)
@@ -8643,9 +8638,6 @@ def render_hall_of_fame_leaders(all_time: pd.DataFrame, active_players: set[str]
                     metric,
                     suffix,
                     mode,
-                    limit=15,
-                    visible_rows=6,
-                    scrollable=True,
                     active_players=active_players or set(),
                 )
 
@@ -8657,9 +8649,6 @@ def render_hof_leader_card(
     suffix: str,
     mode: str,
     *,
-    limit: int = 10,
-    visible_rows: int = 6,
-    scrollable: bool = False,
     active_players: set[str] | None = None,
 ) -> None:
     if metric not in df:
@@ -8667,16 +8656,13 @@ def render_hof_leader_card(
     leaders = df.copy()
     leaders[metric] = pd.to_numeric(leaders[metric], errors="coerce").fillna(0)
     leaders = leaders[leaders[metric] > 0]
-    leaders = sort_hof_leaders(leaders, metric, mode).head(limit)
+    leaders = sort_hof_leaders(leaders, metric, mode).head(HOF_HIGHLIGHT_LIMIT)
     if leaders.empty:
         return
 
-    state_key = f"hof_leader_expanded_{re.sub(r'[^a-z0-9]+', '_', title.casefold()).strip('_')}"
-    expanded = bool(st.session_state.get(state_key, False))
-    displayed_leaders = leaders if scrollable or expanded else leaders.head(visible_rows)
     max_value = leaders[metric].max()
     rows = []
-    for rank, (_, row) in enumerate(displayed_leaders.iterrows(), start=1):
+    for rank, (_, row) in enumerate(leaders.iterrows(), start=1):
         value = float(row[metric])
         width = 0 if not max_value else value / max_value * 100
         if metric == "Matches":
@@ -8697,30 +8683,10 @@ def render_hof_leader_card(
             "</div>"
         )
     rows_html = "".join(rows)
-    if scrollable:
-        rows_html = (
-            f'<div class="hof-leader-scroll" style="--hof-visible-rows:{visible_rows}" '
-            'data-mobile-visible-rows="5" data-scroll-enabled="true">'
-            f"{rows_html}</div>"
-        )
     st.markdown(
-        f'<div class="hof-card"><div class="card-title">{html.escape(title)}</div>{rows_html}</div>',
+        f'<div class="hof-card hof-static-highlights"><div class="card-title">{html.escape(title)}</div>{rows_html}</div>',
         unsafe_allow_html=True,
     )
-    if not scrollable:
-        render_hof_expand_control(state_key, expanded, len(leaders), collapsed_limit=visible_rows)
-
-
-def render_hof_expand_control(state_key: str, expanded: bool, row_count: int, collapsed_limit: int = 6) -> None:
-    if row_count <= collapsed_limit:
-        return
-    with st.container(key=f"{state_key}_control"):
-        if st.button(
-            "Show less ↑" if expanded else "Show more ↓",
-            key=f"{state_key}_toggle",
-        ):
-            st.session_state[state_key] = not expanded
-            st.rerun()
 
 
 def render_match_winning_performances(data: dict[str, object]) -> None:
@@ -8861,13 +8827,11 @@ def premiership_wins_card_html(wins: pd.DataFrame) -> str:
         lambda value: safe_record_int(value) or season_sort_key(value)
     )
     rows = rows.sort_values("_season_sort", ascending=False, na_position="last", kind="mergesort")
-    rows_html = "".join(premiership_win_row_html(row) for _, row in rows.iterrows())
+    rows_html = "".join(premiership_win_row_html(row) for _, row in rows.head(HOF_HIGHLIGHT_LIMIT).iterrows())
     return (
-        '<div class="hof-card premiership-wall-card premiership-wins-card">'
+        '<div class="hof-card premiership-wall-card premiership-wins-card hof-static-highlights">'
         f'<div class="premiership-card-title">{heading_name} Premiership Wins</div>'
-        '<div class="premiership-card-scroll premiership-wins-scroll" '
-        'data-desktop-visible-rows="6" data-mobile-visible-rows="5" data-scroll-enabled="true">'
-        f'{rows_html}</div>'
+        f'{rows_html}'
         "</div>"
     )
 
@@ -8928,19 +8892,16 @@ def player_premiership_leaders_card_html(
             "<p>No verified player premiership records available yet.</p>"
             "</div>"
         )
-    limit = min(PREMIERSHIP_PLAYER_EXPANDED_LIMIT, len(players))
-    rows = players.head(limit).copy()
+    rows = players.head(HOF_HIGHLIGHT_LIMIT)
     row_html = "".join(
         player_premiership_row_html(rank, row)
         for rank, (_, row) in enumerate(rows.iterrows(), start=1)
     )
     compact_years_class = " compact-year-premiership-player-card"
     return (
-        f'<div class="hof-card premiership-wall-card performance-card premiership-player-card{compact_years_class}">'
+        f'<div class="hof-card premiership-wall-card performance-card premiership-player-card hof-static-highlights{compact_years_class}">'
         '<div class="premiership-card-title">Most Premierships</div>'
-        '<div class="premiership-card-scroll premiership-player-scroll">'
         f"{row_html}"
-        "</div>"
         "</div>"
     )
 
@@ -9843,30 +9804,15 @@ def render_ranked_record_card(
     rows = rows.sort_values(
         [value_col, "final_runs", "match_date_sort"],
         ascending=[True, False, False],
-    ).head(FASTEST_MILESTONE_RECORD_LIMIT)
-    state_key = f"hof_ranked_record_expanded_{re.sub(r'[^a-z0-9]+', '_', title.casefold()).strip('_')}"
-    grdcc_scroll = get_active_club_id() == "georges-river-district"
-    premium_scroll = active_club_uses_premium_hof_scroll()
-    expanded = bool(st.session_state.get(state_key, False))
-    displayed_rows = rows if premium_scroll or expanded else rows.head(6)
+    ).head(HOF_HIGHLIGHT_LIMIT)
     row_html = "".join(
         milestone_record_row_html(rank, row, value_col, value_suffix)
-        for rank, (_, row) in enumerate(displayed_rows.iterrows(), start=1)
+        for rank, (_, row) in enumerate(rows.iterrows(), start=1)
     )
-    if grdcc_scroll:
-        row_html = f'<div class="hof-five-row-scroll">{row_html}</div>'
-    elif premium_scroll:
-        row_html = (
-            '<div class="hof-responsive-record-scroll" '
-            'data-desktop-visible-rows="5" data-mobile-visible-rows="5" data-scroll-enabled="true">'
-            f'{row_html}</div>'
-        )
     st.markdown(
-        f'<div class="hof-card performance-card fastest-innings-card"><div class="card-title">{html.escape(title)}</div>{row_html}</div>',
+        f'<div class="hof-card performance-card fastest-innings-card hof-static-highlights"><div class="card-title">{html.escape(title)}</div>{row_html}</div>',
         unsafe_allow_html=True,
     )
-    if not premium_scroll:
-        render_hof_expand_control(state_key, expanded, len(rows))
 
 
 def milestone_record_row_html(rank: int, row: pd.Series, value_col: str, value_suffix: str) -> str:
@@ -10069,14 +10015,9 @@ def top_best_bowling_innings(df: pd.DataFrame, limit: int = 10) -> pd.DataFrame:
 def render_performance_card(title: str, df: pd.DataFrame, mode: str) -> None:
     if df.empty:
         return
-    records = df.head(10).copy()
-    state_key = f"hof_performance_expanded_{re.sub(r'[^a-z0-9]+', '_', title.casefold()).strip('_')}"
-    grdcc_scroll = get_active_club_id() == "georges-river-district"
-    premium_scroll = active_club_uses_premium_hof_scroll()
-    expanded = bool(st.session_state.get(state_key, False))
-    displayed_records = records if premium_scroll or expanded else records.head(6)
+    records = df.head(HOF_HIGHLIGHT_LIMIT)
     rows = []
-    for rank, (_, row) in enumerate(displayed_records.iterrows(), start=1):
+    for rank, (_, row) in enumerate(records.iterrows(), start=1):
         if mode == "batting":
             value = format_high_score_value(row)
         else:
@@ -10097,20 +10038,10 @@ def render_performance_card(title: str, df: pd.DataFrame, mode: str) -> None:
             "</div>"
         )
     rows_html = "".join(rows)
-    if grdcc_scroll:
-        rows_html = f'<div class="hof-five-row-scroll iconic-performance-scroll">{rows_html}</div>'
-    elif premium_scroll:
-        rows_html = (
-            '<div class="hof-responsive-record-scroll iconic-performance-scroll" '
-            'data-desktop-visible-rows="6" data-mobile-visible-rows="5" data-scroll-enabled="true">'
-            f'{rows_html}</div>'
-        )
     st.markdown(
-        f'<div class="hof-card performance-card"><div class="card-title">{html.escape(title)}</div>{rows_html}</div>',
+        f'<div class="hof-card performance-card hof-static-highlights hof-iconic-card"><div class="card-title">{html.escape(title)}</div>{rows_html}</div>',
         unsafe_allow_html=True,
     )
-    if not premium_scroll:
-        render_hof_expand_control(state_key, expanded, len(records))
 
 
 def sort_hof_leaders(df: pd.DataFrame, metric: str, mode: str) -> pd.DataFrame:

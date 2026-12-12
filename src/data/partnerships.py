@@ -131,7 +131,8 @@ def prepare_ball_by_ball_partnerships(
     rows["runs"] = pd.to_numeric(rows.get("runs"), errors="coerce")
     rows["balls"] = pd.to_numeric(rows.get("balls"), errors="coerce")
     rows["partnership_number"] = pd.to_numeric(rows.get("partnership_number"), errors="coerce")
-    key_columns = ["match_id", "innings_id", "partnership_number"]
+    rows["_segment"] = segment_keys(rows)
+    key_columns = ["match_id", "innings_id", "_segment"]
     rows["_duplicate_key"] = rows.duplicated(key_columns, keep=False)
 
     innings_runs = innings[["match_id", "innings_id", "runs_scored", "wickets_fallen"]].drop_duplicates(
@@ -175,7 +176,7 @@ def prepare_ball_by_ball_partnerships(
             wicket_ordinal_reason,
         ) = conventional_partnership_ordinal(row)
         event = {
-            "record_id": f"bbb:{match_id}:{innings_id}:{source_partnership_number or 'unknown'}",
+            "record_id": f"bbb:{match_id}:{innings_id}:{row['_segment'] or 'unknown'}",
             "player_1_canonical_id": public_1[0],
             "player_1_name": public_1[1],
             "player_2_canonical_id": public_2[0],
@@ -298,12 +299,22 @@ def combine_partnership_events(*frames: pd.DataFrame) -> pd.DataFrame:
     return rows.drop(columns=["_pair_key", "_equivalent_key"]).sort_values("record_id").reset_index(drop=True)[EVENT_COLUMNS]
 
 
+def segment_keys(rows: pd.DataFrame) -> pd.Series:
+    legacy = rows["partnership_number"].map(lambda value: str(numeric_int(value) or ""))
+    if "partnership_segment_id" not in rows:
+        return legacy
+    exact = rows["partnership_segment_id"].map(clean_text)
+    return exact.where(exact.ne(""), legacy)
+
+
 def partnership_validation_status(
     row: pd.Series,
     player_1: Mapping[str, object],
     player_2: Mapping[str, object],
     privacy_status: str,
 ) -> tuple[str, str]:
+    if row.get("pair_evidence_status") == "unresolved":
+        return "REVIEW", "Incomplete or invalid two-batter delivery sequence."
     if bool(row.get("_duplicate_key")):
         return "REVIEW", "Duplicate match/innings/partnership key."
     raw_ids = [clean_text(player_1.get("raw_id")), clean_text(player_2.get("raw_id"))]
@@ -456,7 +467,8 @@ def build_governed_club_partnerships(
     partnership_rows["partnership_number"] = pd.to_numeric(
         partnership_rows.get("partnership_number"), errors="coerce"
     )
-    key_columns = ["match_id", "innings_id", "partnership_number"]
+    partnership_rows["_segment"] = segment_keys(partnership_rows)
+    key_columns = ["match_id", "innings_id", "_segment"]
     partnership_rows["_duplicate_key"] = partnership_rows.duplicated(key_columns, keep=False)
     innings_totals = (
         partnership_rows.groupby(["match_id", "innings_id"], as_index=False)["runs"]
@@ -483,7 +495,7 @@ def build_governed_club_partnerships(
         match_id = clean_text(row.get("match_id"))
         innings_id = clean_text(row.get("innings_id"))
         number = numeric_int(row.get("partnership_number"))
-        partnership_id = f"bbb:{match_id}:{innings_id}:{number or 'unknown'}"
+        partnership_id = f"bbb:{match_id}:{innings_id}:{row['_segment'] or 'unknown'}"
         match = match_lookup.get(match_id, {})
         innings_context = innings_lookup.get(innings_id, {})
         player_1 = governed_batter_identity(
@@ -525,7 +537,9 @@ def build_governed_club_partnerships(
         public_1 = public_batter_identity(player_1)
         public_2 = public_batter_identity(player_2)
         end_context = clean_text(row.get("dismissal_type"))
-        if end_context:
+        if row.get("segment_end_reason") == "pair change":
+            end_context = "Batting pair changed without a wicket"
+        elif end_context:
             end_context = f"Partnership ended: {end_context}"
         elif clean_text(row.get("wicket_ending_participant_id")):
             end_context = "Partnership ended with a wicket event"
@@ -938,6 +952,8 @@ def governed_partnership_rejection_reason(
     player_2: Mapping[str, object],
     privacy_status: str,
 ) -> str:
+    if row.get("pair_evidence_status") == "unresolved":
+        return "Incomplete or invalid two-batter delivery sequence."
     if bool(row.get("_duplicate_key")):
         return "Duplicate match/innings/partnership key."
     raw_ids = [clean_text(player_1.get("raw_id")), clean_text(player_2.get("raw_id"))]
