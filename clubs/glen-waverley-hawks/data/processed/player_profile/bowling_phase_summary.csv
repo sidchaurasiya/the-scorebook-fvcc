@@ -4,14 +4,14 @@ canonical_player_id,canonical_player_name,display_player_name,phase_model,phase,
 ,********,********,One Day,Opening,1,4,0,1,3,0,1,0.4,,1.5,,75.0,0.0
 ,********,********,One Day,Opening,1,6,0,3,4,0,1,1.0,,3.0,,66.66666666666667,0.0
 ,********,********,One Day,Opening,1,6,0,7,3,1,1,1.0,,7.0,,50.0,16.666666666666668
-,********,********,One Day,Opening,1,4,0,1,3,0,1,0.4,,1.5,,75.0,0.0
+,Private player,Private player,One Day,Opening,1,4,0,1,3,0,1,0.4,,1.5,,75.0,0.0
 ,Private player,Private player,One Day,Middle,2,51,2,35,31,3,8,8.3,17.5,4.117647058823529,25.5,60.78431372549019,5.882352941176471
 ,Private player,Private player,One Day,Middle,2,10,0,4,6,0,1,1.4,,2.4,,60.0,0.0
 ,Private player,Private player,One Day,Middle,2,5,0,0,5,0,1,0.5,,0.0,,100.0,0.0
 ,********,********,One Day,Middle,2,4,0,7,2,1,1,0.4,,10.5,,50.0,25.0
 ,********,********,One Day,Middle,2,11,0,13,5,1,1,1.5,,7.090909090909091,,45.45454545454545,9.090909090909092
 ,********,********,One Day,Middle,2,6,0,0,6,0,1,1.0,,0.0,,100.0,0.0
-,********,********,One Day,Middle,2,10,0,15,4,3,1,1.4,,9.0,,40.0,30.0
+,Private player,Private player,One Day,Middle,2,10,0,15,4,3,1,1.4,,9.0,,40.0,30.0
 ,********,********,T20,Opening,1,6,0,14,3,3,1,1.0,,14.0,,50.0,50.0
 ,Private player,Private player,T20,Middle,2,12,0,17,4,2,1,2.0,,8.5,,33.333333333333336,16.666666666666668
 ,********,********,T20,Middle,2,6,0,3,4,0,1,1.0,,3.0,,66.66666666666667,0.0
@@ -325,7 +325,7 @@ raw_f55a8fca_29ad_413a_98b2_c8df1b4d3ebf,Cameron Hocart,Cameron Hocart,One Day,O
 raw_f55a8fca_29ad_413a_98b2_c8df1b4d3ebf,Cameron Hocart,Cameron Hocart,One Day,Middle,2,552,8,344,340,29,19,92.0,43.0,3.739130434782609,69.0,61.594202898550726,5.253623188405797
 raw_f55a8fca_29ad_413a_98b2_c8df1b4d3ebf,Cameron Hocart,Cameron Hocart,One Day,Death,3,119,4,133,37,11,8,19.5,33.25,6.705882352941177,29.75,31.092436974789916,9.243697478991596
 raw_f55a8fca_29ad_413a_98b2_c8df1b4d3ebf,Cameron Hocart,Cameron Hocart,T20,Opening,1,30,1,32,11,3,3,5.0,32.0,6.4,30.0,36.666666666666664,10.0
-raw_f55a8fca_29ad_413a_98b2_c8df1b4d3ebf,Cameron Hocart,Cameron Hocart,T20,Middle,2,56,3,74,19,10,6,9.2,24.666666666666668,7.928571428571429,18.666666666666668,33.92857142857143,17.857142857142858
+raw_f55a8fca_29ad_413a_98b2_c8df1b4d3ebf,Cameron Hocart,Cameron Hocart,T20,Middle,2,62,3,86,21,12,7,10.2,28.666666666666668,8.32258064516129,20.666666666666668,33.87096774193548,19.35483870967742
 raw_f55a8fca_29ad_413a_98b2_c8df1b4d3ebf,Cameron Hocart,Cameron Hocart,T20,Death,3,12,1,9,7,1,2,2.0,9.0,4.5,12.0,58.333333333333336,8.333333333333334
 raw_f55a8fca_29ad_413a_98b2_c8df1b4d3ebf,Cameron Hocart,Cameron Hocart,Two Day,New Ball,1,218,1,102,176,13,11,36.2,102.0,2.8073394495412844,218.0,80.73394495412845,5.963302752293578
 raw_f55a8fca_29ad_413a_98b2_c8df1b4d3ebf,Cameron Hocart,Cameron Hocart,Two Day,Older Ball,2,747,14,358,558,36,17,124.3,25.571428571428573,2.8755020080321283,53.357142857142854,74.6987951807229,4.819277108433735
@@ -457,8 +457,8 @@ raw_97733e24_3386_4019_bb66_6e07e8262e10,Dulina Millawabandara,Dulina Millawaban
 raw_42015b9f_d48c_4fdf_8c1c_9365b825bb52,Dulith Gunaratne,Dulith Gunaratne,One Day,Opening,1,228,7,114,160,10,9,38.0,16.285714285714285,3.0,32.57142857142857,70.17543859649123,4.385964912280702
 raw_42015b9f_d48c_4fdf_8c1c_9365b825bb52,Dulith Gunaratne,Dulith Gunaratne,One Day,Middle,2,60,3,29,41,2,4,10.0,9.666666666666666,2.9,20.0,68.33333333333333,3.3333333333333335
 raw_42015b9f_d48c_4fdf_8c1c_9365b825bb52,Dulith Gunaratne,Dulith Gunaratne,One Day,Death,3,134,11,136,60,11,8,22.2,12.363636363636363,6.08955223880597,12.181818181818182,44.776119402985074,8.208955223880597
-raw_42015b9f_d48c_4fdf_8c1c_9365b825bb52,Dulith Gunaratne,Dulith Gunaratne,T20,Opening,1,48,2,35,28,3,3,8.0,17.5,4.375,24.0,58.333333333333336,6.25
-raw_42015b9f_d48c_4fdf_8c1c_9365b825bb52,Dulith Gunaratne,Dulith Gunaratne,T20,Middle,2,48,0,72,14,9,2,8.0,,9.0,,29.166666666666668,18.75
+raw_42015b9f_d48c_4fdf_8c1c_9365b825bb52,Dulith Gunaratne,Dulith Gunaratne,T20,Opening,1,54,2,44,28,4,4,9.0,22.0,4.888888888888889,27.0,51.851851851851855,7.407407407407407
+raw_42015b9f_d48c_4fdf_8c1c_9365b825bb52,Dulith Gunaratne,Dulith Gunaratne,T20,Middle,2,66,1,92,23,12,3,11.0,92.0,8.363636363636363,66.0,34.84848484848485,18.181818181818183
 raw_42015b9f_d48c_4fdf_8c1c_9365b825bb52,Dulith Gunaratne,Dulith Gunaratne,T20,Death,3,20,1,30,5,4,3,3.2,30.0,9.0,20.0,25.0,20.0
 raw_42015b9f_d48c_4fdf_8c1c_9365b825bb52,Dulith Gunaratne,Dulith Gunaratne,Two Day,New Ball,1,60,1,24,47,1,2,10.0,24.0,2.4,60.0,78.33333333333333,1.6666666666666667
 raw_42015b9f_d48c_4fdf_8c1c_9365b825bb52,Dulith Gunaratne,Dulith Gunaratne,Two Day,Older Ball,2,576,10,296,418,31,9,96.0,29.6,3.0833333333333335,57.6,72.56944444444444,5.381944444444445
@@ -1051,8 +1051,8 @@ reece_anderson,Reece Anderson,Reece Anderson,One Day,Opening,1,446,15,242,335,35
 reece_anderson,Reece Anderson,Reece Anderson,One Day,Middle,2,594,22,482,329,51,38,99.0,21.90909090909091,4.8686868686868685,27.0,55.387205387205384,8.585858585858587
 reece_anderson,Reece Anderson,Reece Anderson,One Day,Death,3,143,3,126,63,12,12,23.5,42.0,5.286713286713287,47.666666666666664,44.05594405594405,8.391608391608392
 reece_anderson,Reece Anderson,Reece Anderson,T20,Opening,1,102,3,130,39,19,9,17.0,43.333333333333336,7.647058823529412,34.0,38.23529411764706,18.627450980392158
-reece_anderson,Reece Anderson,Reece Anderson,T20,Middle,2,138,6,168,44,18,13,23.0,28.0,7.304347826086956,23.0,31.884057971014492,13.043478260869565
-reece_anderson,Reece Anderson,Reece Anderson,T20,Death,3,23,3,23,10,2,4,3.5,7.666666666666667,6.0,7.666666666666667,43.47826086956522,8.695652173913043
+reece_anderson,Reece Anderson,Reece Anderson,T20,Middle,2,156,7,197,50,22,14,26.0,28.142857142857142,7.576923076923077,22.285714285714285,32.05128205128205,14.102564102564102
+reece_anderson,Reece Anderson,Reece Anderson,T20,Death,3,29,4,29,13,3,5,4.5,7.25,6.0,7.25,44.827586206896555,10.344827586206897
 reece_anderson,Reece Anderson,Reece Anderson,Two Day,New Ball,1,721,6,303,567,31,25,120.1,50.5,2.521497919556172,120.16666666666667,78.64077669902913,4.2995839112343965
 reece_anderson,Reece Anderson,Reece Anderson,Two Day,Older Ball,2,896,38,448,665,52,28,149.2,11.789473684210526,3.0,23.57894736842105,74.21875,5.803571428571429
 raw_184510d4_e736_4675_88c6_ad2e26bc3b4c,Reya Pandya,Reya Pandya,One Day,Opening,1,21,0,8,14,0,4,3.3,,2.2857142857142856,,66.66666666666667,0.0
@@ -1559,6 +1559,7 @@ raw_b22db388_f6f5_406a_89c1_97b195939bed,Atharva Borse,Atharva Borse,Two Day,Old
 raw_ba1f087e_b302_4a3f_b60e_18cda19d6660,Aydin Dias,Aydin Dias,One Day,Opening,1,18,2,8,11,0,3,3.0,4.0,2.6666666666666665,9.0,61.111111111111114,0.0
 raw_ba1f087e_b302_4a3f_b60e_18cda19d6660,Aydin Dias,Aydin Dias,One Day,Middle,2,20,1,11,10,0,3,3.2,11.0,3.3,20.0,50.0,0.0
 biyon_mulleriyawa,Biyon Mulleriyawa,Biyon Mulleriyawa,T20,Opening,1,18,1,18,9,3,2,3.0,18.0,6.0,18.0,50.0,16.666666666666668
+biyon_mulleriyawa,Biyon Mulleriyawa,Biyon Mulleriyawa,T20,Middle,2,23,1,19,9,1,1,3.5,19.0,4.956521739130435,23.0,39.130434782608695,4.3478260869565215
 biyon_mulleriyawa,Biyon Mulleriyawa,Biyon Mulleriyawa,T20,Death,3,6,0,8,2,1,1,1.0,,8.0,,33.333333333333336,16.666666666666668
 raw_c4eece01_a2be_4ef6_a369_4084b07a0fb3,Caia Bungey,Caia Bungey,Two Day,New Ball,1,22,0,15,13,2,2,3.4,,4.090909090909091,,59.09090909090909,9.090909090909092
 raw_c4eece01_a2be_4ef6_a369_4084b07a0fb3,Caia Bungey,Caia Bungey,Two Day,Older Ball,2,6,0,1,5,0,1,1.0,,1.0,,83.33333333333333,0.0
@@ -1567,8 +1568,8 @@ raw_963a872e_37f3_4dda_adc6_81965a68fef5,Cameron Rogers,Cameron Rogers,One Day,M
 raw_924e6387_5272_4b8c_8f33_2706f1d25472,Cameron Stow,Cameron Stow,One Day,Opening,1,90,0,43,66,5,3,15.0,,2.8666666666666667,,73.33333333333333,5.555555555555555
 raw_924e6387_5272_4b8c_8f33_2706f1d25472,Cameron Stow,Cameron Stow,One Day,Middle,2,6,0,7,2,1,1,1.0,,7.0,,33.333333333333336,16.666666666666668
 raw_924e6387_5272_4b8c_8f33_2706f1d25472,Cameron Stow,Cameron Stow,One Day,Death,3,48,5,48,25,7,3,8.0,9.6,6.0,9.6,52.083333333333336,14.583333333333334
-raw_924e6387_5272_4b8c_8f33_2706f1d25472,Cameron Stow,Cameron Stow,T20,Opening,1,54,3,49,31,6,3,9.0,16.333333333333332,5.444444444444445,18.0,57.407407407407405,11.11111111111111
-raw_924e6387_5272_4b8c_8f33_2706f1d25472,Cameron Stow,Cameron Stow,T20,Middle,2,6,0,7,3,1,1,1.0,,7.0,,50.0,16.666666666666668
+raw_924e6387_5272_4b8c_8f33_2706f1d25472,Cameron Stow,Cameron Stow,T20,Opening,1,72,3,68,42,9,4,12.0,22.666666666666668,5.666666666666667,24.0,58.333333333333336,12.5
+raw_924e6387_5272_4b8c_8f33_2706f1d25472,Cameron Stow,Cameron Stow,T20,Middle,2,12,1,13,6,2,2,2.0,13.0,6.5,12.0,50.0,16.666666666666668
 raw_924e6387_5272_4b8c_8f33_2706f1d25472,Cameron Stow,Cameron Stow,T20,Death,3,2,0,3,0,0,1,0.2,,9.0,,0.0,0.0
 raw_924e6387_5272_4b8c_8f33_2706f1d25472,Cameron Stow,Cameron Stow,Two Day,New Ball,1,48,0,21,38,3,1,8.0,,2.625,,79.16666666666667,6.25
 raw_924e6387_5272_4b8c_8f33_2706f1d25472,Cameron Stow,Cameron Stow,Two Day,Older Ball,2,124,4,54,96,4,1,20.4,13.5,2.6129032258064515,31.0,77.41935483870968,3.225806451612903
@@ -1600,7 +1601,7 @@ raw_78ae54b9_b1b4_4f37_b21b_e1fbc5febad3,Finn Burrell,Finn Burrell,One Day,Openi
 raw_78ae54b9_b1b4_4f37_b21b_e1fbc5febad3,Finn Burrell,Finn Burrell,One Day,Middle,2,44,1,20,30,1,6,7.2,20.0,2.727272727272727,44.0,68.18181818181819,2.272727272727273
 raw_e4688675_50bb_48a1_929e_01103ddaf1ea,Grace Udumalagala,Grace Udumalagala,One Day,Opening,1,34,0,20,15,0,4,5.4,,3.5294117647058822,,44.11764705882353,0.0
 raw_e4688675_50bb_48a1_929e_01103ddaf1ea,Grace Udumalagala,Grace Udumalagala,One Day,Middle,2,34,0,18,18,0,4,5.4,,3.176470588235294,,52.94117647058823,0.0
-raw_fab3956b_fc67_4b6c_a055_d0a9ef3b93d3,Harshill Jain,Harshill Jain,T20,Middle,2,12,0,31,1,5,1,2.0,,15.5,,8.333333333333334,41.666666666666664
+raw_fab3956b_fc67_4b6c_a055_d0a9ef3b93d3,Harshill Jain,Harshill Jain,T20,Middle,2,18,0,41,2,6,2,3.0,,13.666666666666666,,11.11111111111111,33.333333333333336
 raw_64f280b9_6bcf_4a94_9a00_3b5a2e258e1c,Harvin Dhillon,Harvin Dhillon,One Day,Middle,2,8,0,7,5,1,1,1.2,,5.25,,62.5,12.5
 raw_64f280b9_6bcf_4a94_9a00_3b5a2e258e1c,Harvin Dhillon,Harvin Dhillon,Two Day,New Ball,1,19,0,7,15,0,2,3.1,,2.210526315789474,,78.94736842105263,0.0
 raw_64f280b9_6bcf_4a94_9a00_3b5a2e258e1c,Harvin Dhillon,Harvin Dhillon,Two Day,Older Ball,2,19,2,8,13,0,3,3.1,4.0,2.526315789473684,9.5,68.42105263157895,0.0
@@ -1613,6 +1614,8 @@ raw_afc55d58_7242_4299_a0f5_b4c467c7d914,Jacob Filer,Jacob Filer,One Day,Opening
 raw_afc55d58_7242_4299_a0f5_b4c467c7d914,Jacob Filer,Jacob Filer,One Day,Middle,2,21,2,6,15,0,4,3.3,3.0,1.7142857142857142,10.5,71.42857142857143,0.0
 raw_132aa2c0_b3a3_4044_9412_363cb423628b,Jagadeesh Babu Mandala,Jagadeesh Babu Mandala,T20,Opening,1,6,0,21,0,4,1,1.0,,21.0,,0.0,66.66666666666667
 raw_b8d2d93c_0fc0_4e1f_9671_f1fc051e10d5,Jarrod Greaves,Jarrod Greaves,Two Day,Older Ball,2,30,0,26,19,5,1,5.0,,5.2,,63.333333333333336,16.666666666666668
+raw_b07f0140_6fd6_4bbe_b527_656d64307716,Jude Mann,Jude Mann,T20,Opening,1,12,0,15,7,3,1,2.0,,7.5,,58.333333333333336,25.0
+raw_b07f0140_6fd6_4bbe_b527_656d64307716,Jude Mann,Jude Mann,T20,Death,3,2,0,6,0,1,1,0.2,,18.0,,0.0,50.0
 raw_388a84a8_9f2f_4f78_94a8_5c40abdbe930,Kavish Bhat Srivastava,Kavish Bhat Srivastava,One Day,Middle,2,6,0,2,4,0,1,1.0,,2.0,,66.66666666666667,0.0
 raw_388a84a8_9f2f_4f78_94a8_5c40abdbe930,Kavish Bhat Srivastava,Kavish Bhat Srivastava,Two Day,New Ball,1,19,0,12,10,1,2,3.1,,3.789473684210526,,52.63157894736842,5.2631578947368425
 raw_388a84a8_9f2f_4f78_94a8_5c40abdbe930,Kavish Bhat Srivastava,Kavish Bhat Srivastava,Two Day,Older Ball,2,24,0,20,12,2,2,4.0,,5.0,,50.0,8.333333333333334
@@ -1643,8 +1646,8 @@ raw_3be0a0d6_220c_4140_a056_1e4cd2a92fc9,Mohammad Zuhair Toor,Mohammad Zuhair To
 raw_3be0a0d6_220c_4140_a056_1e4cd2a92fc9,Mohammad Zuhair Toor,Mohammad Zuhair Toor,Two Day,New Ball,1,6,1,0,6,0,1,1.0,0.0,0.0,6.0,100.0,0.0
 raw_3be0a0d6_220c_4140_a056_1e4cd2a92fc9,Mohammad Zuhair Toor,Mohammad Zuhair Toor,Two Day,Older Ball,2,43,1,23,31,1,3,7.1,23.0,3.2093023255813953,43.0,72.09302325581395,2.3255813953488373
 raw_84c67d3b_bd0f_4a19_a446_ff1943b60a70,Morgan Arundell,Morgan Arundell,One Day,Death,3,30,0,32,15,4,3,5.0,,6.4,,50.0,13.333333333333334
-raw_84c67d3b_bd0f_4a19_a446_ff1943b60a70,Morgan Arundell,Morgan Arundell,T20,Middle,2,12,0,9,7,1,1,2.0,,4.5,,58.333333333333336,8.333333333333334
-raw_84c67d3b_bd0f_4a19_a446_ff1943b60a70,Morgan Arundell,Morgan Arundell,T20,Death,3,12,0,19,1,1,1,2.0,,9.5,,8.333333333333334,8.333333333333334
+raw_84c67d3b_bd0f_4a19_a446_ff1943b60a70,Morgan Arundell,Morgan Arundell,T20,Middle,2,24,1,16,15,2,2,4.0,16.0,4.0,24.0,62.5,8.333333333333334
+raw_84c67d3b_bd0f_4a19_a446_ff1943b60a70,Morgan Arundell,Morgan Arundell,T20,Death,3,24,2,25,8,1,2,4.0,12.5,6.25,12.0,33.333333333333336,4.166666666666667
 raw_51e92aa1_d121_43db_8b02_edf634a12236,Neo Das,Neo Das,One Day,Opening,1,23,1,3,20,0,7,3.5,3.0,0.782608695652174,23.0,86.95652173913044,0.0
 raw_51e92aa1_d121_43db_8b02_edf634a12236,Neo Das,Neo Das,One Day,Middle,2,21,0,3,18,0,6,3.3,,0.8571428571428571,,85.71428571428571,0.0
 raw_85ccaa17_6fa6_42c7_a52c_a951e0924222,Nithyasree Dadi,Nithyasree Dadi,One Day,Opening,1,16,2,15,7,2,3,2.4,7.5,5.625,8.0,43.75,12.5
@@ -1655,11 +1658,12 @@ raw_d944a1f8_4950_465d_8016_ccab0dc5a5cb,Niwayne Yatawara,Niwayne Yatawara,One D
 raw_d944a1f8_4950_465d_8016_ccab0dc5a5cb,Niwayne Yatawara,Niwayne Yatawara,One Day,Middle,2,13,1,15,7,2,6,2.1,15.0,6.923076923076923,13.0,53.84615384615385,15.384615384615385
 raw_85f972b8_76d1_4feb_886c_91d51a4f787e,Ojas Utturkar,Ojas Utturkar,One Day,Opening,1,34,3,10,24,0,4,5.4,3.3333333333333335,1.7647058823529411,11.333333333333334,70.58823529411765,0.0
 raw_85f972b8_76d1_4feb_886c_91d51a4f787e,Ojas Utturkar,Ojas Utturkar,One Day,Middle,2,23,0,14,12,0,3,3.5,,3.652173913043478,,52.17391304347826,0.0
-raw_577c54ec_5298_41c7_bd0a_b56d36240a6d,Panav Negi,Panav Negi,T20,Middle,2,6,1,5,2,0,1,1.0,5.0,5.0,6.0,33.333333333333336,0.0
+raw_577c54ec_5298_41c7_bd0a_b56d36240a6d,Panav Negi,Panav Negi,T20,Middle,2,18,1,23,6,2,2,3.0,23.0,7.666666666666667,18.0,33.333333333333336,11.11111111111111
 raw_a85a1de9_5d5a_4bdc_b4c5_5b1c6b77297c,Rahel Kosgodage,Rahel Kosgodage,One Day,Opening,1,37,1,8,30,0,6,6.1,8.0,1.2972972972972974,37.0,81.08108108108108,0.0
 raw_a85a1de9_5d5a_4bdc_b4c5_5b1c6b77297c,Rahel Kosgodage,Rahel Kosgodage,One Day,Middle,2,77,1,48,47,5,8,12.5,48.0,3.74025974025974,77.0,61.03896103896104,6.4935064935064934
 raw_a85a1de9_5d5a_4bdc_b4c5_5b1c6b77297c,Rahel Kosgodage,Rahel Kosgodage,Two Day,New Ball,1,10,2,4,8,0,1,1.4,2.0,2.4,5.0,80.0,0.0
 raw_a85a1de9_5d5a_4bdc_b4c5_5b1c6b77297c,Rahel Kosgodage,Rahel Kosgodage,Two Day,Older Ball,2,39,2,39,20,6,2,6.3,19.5,6.0,19.5,51.282051282051285,15.384615384615385
+raw_a8729644_24c9_4fec_a2c7_1beb3394f147,Ramu Naik Ramavath,Ramu Naik Ramavath,T20,Middle,2,12,0,14,7,3,1,2.0,,7.0,,58.333333333333336,25.0
 randika_dias,Randika Dias,Randika Dias,One Day,Middle,2,24,0,18,12,1,1,4.0,,4.5,,50.0,4.166666666666667
 raw_d6557373_569a_4982_b8f2_56d5e05b6708,Riyanshu Dharmavaram,Riyanshu Dharmavaram,One Day,Opening,1,22,2,2,20,0,3,3.4,1.0,0.5454545454545454,11.0,90.9090909090909,0.0
 raw_d6557373_569a_4982_b8f2_56d5e05b6708,Riyanshu Dharmavaram,Riyanshu Dharmavaram,One Day,Middle,2,26,2,6,20,0,4,4.2,3.0,1.3846153846153846,13.0,76.92307692307692,0.0
@@ -1714,6 +1718,7 @@ raw_c7670fb4_5de1_458a_8b7c_cea851ebb599,Ved Iyer,Ved Iyer,Two Day,Older Ball,2,
 raw_cff0fdd3_c4db_4293_99a8_a054007d78ef,Viaan Bodla,Viaan Bodla,Two Day,Older Ball,2,18,0,24,7,4,1,3.0,,8.0,,38.888888888888886,22.22222222222222
 raw_7f04b5ce_8a32_449f_bff9_07b645163710,Vihaan Patel,Vihaan Patel,Two Day,New Ball,1,9,0,3,6,0,1,1.3,,2.0,,66.66666666666667,0.0
 raw_7f04b5ce_8a32_449f_bff9_07b645163710,Vihaan Patel,Vihaan Patel,Two Day,Older Ball,2,25,0,20,15,3,2,4.1,,4.8,,60.0,12.0
+raw_deb0e410_8e60_4b48_ba6a_8e032c412b70,Vikrant Tomer,Vikrant Tomer,T20,Opening,1,18,0,12,13,2,1,3.0,,4.0,,72.22222222222223,11.11111111111111
 raw_deb0e410_8e60_4b48_ba6a_8e032c412b70,Vikrant Tomer,Vikrant Tomer,Two Day,Older Ball,2,30,0,29,17,4,1,5.0,,5.8,,56.666666666666664,13.333333333333334
 raw_11e0b331_a0a9_4fa6_9d1e_40e956c19c3c,Vimal Ahuja,Vimal Ahuja,One Day,Opening,1,24,0,8,17,0,6,4.0,,2.0,,70.83333333333333,0.0
 raw_11e0b331_a0a9_4fa6_9d1e_40e956c19c3c,Vimal Ahuja,Vimal Ahuja,One Day,Middle,2,40,3,30,22,4,7,6.4,10.0,4.5,13.333333333333334,55.0,10.0
@@ -1731,7 +1736,8 @@ raw_cd70a036_88da_4f2e_8029_38491f71a6a9,William Greaves,William Greaves,Two Day
 raw_ebd252f9_62e1_4556_b035_bf6ad05d4e64,Yash Singh,Yash Singh,One Day,Opening,1,9,1,1,8,0,1,1.3,1.0,0.6666666666666666,9.0,88.88888888888889,0.0
 raw_ebd252f9_62e1_4556_b035_bf6ad05d4e64,Yash Singh,Yash Singh,One Day,Middle,2,6,0,3,4,0,1,1.0,,3.0,,66.66666666666667,0.0
 raw_ebd252f9_62e1_4556_b035_bf6ad05d4e64,Yash Singh,Yash Singh,Two Day,Older Ball,2,46,1,21,34,2,2,7.4,21.0,2.739130434782609,46.0,73.91304347826087,4.3478260869565215
-raw_361fb9d4_4d92_4260_9744_53d07fe2c185,Yochith Mandala,Yochith Mandala,T20,Middle,2,21,0,27,6,2,2,3.3,,7.714285714285714,,28.571428571428573,9.523809523809524
+raw_361fb9d4_4d92_4260_9744_53d07fe2c185,Yochith Mandala,Yochith Mandala,T20,Opening,1,18,2,14,11,1,1,3.0,7.0,4.666666666666667,9.0,61.111111111111114,5.555555555555555
+raw_361fb9d4_4d92_4260_9744_53d07fe2c185,Yochith Mandala,Yochith Mandala,T20,Middle,2,27,0,31,10,2,3,4.3,,6.888888888888889,,37.03703703703704,7.407407407407407
 raw_55619c6b_cfb9_452c_8047_abd366d5a71a,Yogesh Sharma,Yogesh Sharma,One Day,Middle,2,66,3,41,44,5,2,11.0,13.666666666666666,3.727272727272727,22.0,66.66666666666667,7.575757575757576
 raw_55619c6b_cfb9_452c_8047_abd366d5a71a,Yogesh Sharma,Yogesh Sharma,T20,Opening,1,6,1,12,3,3,1,1.0,12.0,12.0,6.0,50.0,50.0
 raw_55619c6b_cfb9_452c_8047_abd366d5a71a,Yogesh Sharma,Yogesh Sharma,T20,Middle,2,6,0,8,2,1,1,1.0,,8.0,,33.333333333333336,16.666666666666668

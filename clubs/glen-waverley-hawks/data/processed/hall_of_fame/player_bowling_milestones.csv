@@ -2,7 +2,7 @@ player_key,canonical_player_id,canonical_player_name,display_player_name,three_w
 ,,Private player,Private player,0,0,0,0/11,0,11
 ,,Private player,Private player,1,0,0,3/11,3,11
 ,,Private player,Private player,0,0,0,0/1,0,1
-,,********,********,0,0,0,0/21,0,21
+,,Private player,Private player,0,0,0,0/21,0,21
 ,,********,********,0,0,0,0/20,0,20
 ,,********,********,0,0,0,0/1,0,1
 ,,********,********,0,0,0,0/9,0,9
@@ -682,7 +682,7 @@ raw_786bb728_b974_4ac9_a3cf_45ebc5edef7e,raw_786bb728_b974_4ac9_a3cf_45ebc5edef7
 raw_7d8b447b_8a5b_499b_9ae1_25078ba1b297,raw_7d8b447b_8a5b_499b_9ae1_25078ba1b297,Mohamed Rizwan,Mohamed Rizwan,0,0,0,2/5,2,5
 mohd_shuraque_jahan,mohd_shuraque_jahan,Mohd Shuraque Jahan,Mohd Shuraque Jahan,1,0,0,3/21,3,21
 raw_e179f93d_560b_4b98_9abc_6739b861e0e4,raw_e179f93d_560b_4b98_9abc_6739b861e0e4,Mohit Kadam,Mohit Kadam,0,0,0,2/40,2,40
-raw_84c67d3b_bd0f_4a19_a446_ff1943b60a70,raw_84c67d3b_bd0f_4a19_a446_ff1943b60a70,Morgan Arundell,Morgan Arundell,0,0,0,1/4,1,4
+raw_84c67d3b_bd0f_4a19_a446_ff1943b60a70,raw_84c67d3b_bd0f_4a19_a446_ff1943b60a70,Morgan Arundell,Morgan Arundell,1,0,0,3/16,3,16
 raw_fcdc08f8_f0eb_4509_881a_c6ffc1020891,raw_fcdc08f8_f0eb_4509_881a_c6ffc1020891,Morris Yu,Morris Yu,0,0,0,2/8,2,8
 raw_561b5dda_3abc_467a_b91f_147590e6ed10,raw_561b5dda_3abc_467a_b91f_147590e6ed10,Mujib Timori,Mujib Timori,0,1,0,5/34,5,34
 raw_88aed7e7_8118_479a_a6b1_ba21d53531ef,raw_88aed7e7_8118_479a_a6b1_ba21d53531ef,Mukund Gadgil,Mukund Gadgil,1,0,0,4/13,4,13
@@ -1134,6 +1134,7 @@ raw_8e77d61e_cd93_4f71_8054_61afa4ccfb50,raw_8e77d61e_cd93_4f71_8054_61afa4ccfb5
 raw_91670ad8_aede_48c1_ade7_f250dac8d744,raw_91670ad8_aede_48c1_ade7_f250dac8d744,Ivy Hammerton,Ivy Hammerton,1,0,0,3/17,3,17
 raw_afc55d58_7242_4299_a0f5_b4c467c7d914,raw_afc55d58_7242_4299_a0f5_b4c467c7d914,Jacob Filer,Jacob Filer,1,0,0,3/15,3,15
 raw_132aa2c0_b3a3_4044_9412_363cb423628b,raw_132aa2c0_b3a3_4044_9412_363cb423628b,Jagadeesh Babu Mandala,Jagadeesh Babu Mandala,0,0,0,0/14,0,14
+raw_b07f0140_6fd6_4bbe_b527_656d64307716,raw_b07f0140_6fd6_4bbe_b527_656d64307716,Jude Mann,Jude Mann,0,0,0,0/21,0,21
 raw_388a84a8_9f2f_4f78_94a8_5c40abdbe930,raw_388a84a8_9f2f_4f78_94a8_5c40abdbe930,Kavish Bhat Srivastava,Kavish Bhat Srivastava,0,0,0,0/2,0,2
 raw_78223301_4293_40c4_95d2_1e0bbadd9943,raw_78223301_4293_40c4_95d2_1e0bbadd9943,Kiyon Perera,Kiyon Perera,0,0,0,1/5,1,5
 raw_15cbf49d_1d7f_4737_a0a9_ac5e4c2ea4a2,raw_15cbf49d_1d7f_4737_a0a9_ac5e4c2ea4a2,Krish Ashwanth,Krish Ashwanth,0,0,0,1/12,1,12
@@ -1149,6 +1150,7 @@ raw_85ccaa17_6fa6_42c7_a52c_a951e0924222,raw_85ccaa17_6fa6_42c7_a52c_a951e092422
 raw_d944a1f8_4950_465d_8016_ccab0dc5a5cb,raw_d944a1f8_4950_465d_8016_ccab0dc5a5cb,Niwayne Yatawara,Niwayne Yatawara,0,0,0,1/7,1,7
 raw_85f972b8_76d1_4feb_886c_91d51a4f787e,raw_85f972b8_76d1_4feb_886c_91d51a4f787e,Ojas Utturkar,Ojas Utturkar,0,0,0,2/13,2,13
 raw_a85a1de9_5d5a_4bdc_b4c5_5b1c6b77297c,raw_a85a1de9_5d5a_4bdc_b4c5_5b1c6b77297c,Rahel Kosgodage,Rahel Kosgodage,0,0,0,2/23,2,23
+raw_a8729644_24c9_4fec_a2c7_1beb3394f147,raw_a8729644_24c9_4fec_a2c7_1beb3394f147,Ramu Naik Ramavath,Ramu Naik Ramavath,0,0,0,0/15,0,15
 raw_d6557373_569a_4982_b8f2_56d5e05b6708,raw_d6557373_569a_4982_b8f2_56d5e05b6708,Riyanshu Dharmavaram,Riyanshu Dharmavaram,1,0,0,3/2,3,2
 raw_79b58e26_17af_440c_b8f8_c7e700286997,raw_79b58e26_17af_440c_b8f8_c7e700286997,Rudra Negandhi,Rudra Negandhi,0,0,0,0/27,0,27
 raw_502a6a46_4894_462f_afbe_fe2663854747,raw_502a6a46_4894_462f_afbe_fe2663854747,Saidhev Yogaboopathi,Saidhev Yogaboopathi,0,0,0,2/21,2,21
@@ -1166,7 +1168,7 @@ raw_7643c536_1696_4d89_95a2_1671f8817180,raw_7643c536_1696_4d89_95a2_1671f881718
 raw_c7670fb4_5de1_458a_8b7c_cea851ebb599,raw_c7670fb4_5de1_458a_8b7c_cea851ebb599,Ved Iyer,Ved Iyer,0,0,0,1/10,1,10
 raw_cff0fdd3_c4db_4293_99a8_a054007d78ef,raw_cff0fdd3_c4db_4293_99a8_a054007d78ef,Viaan Bodla,Viaan Bodla,0,0,0,0/31,0,31
 raw_7f04b5ce_8a32_449f_bff9_07b645163710,raw_7f04b5ce_8a32_449f_bff9_07b645163710,Vihaan Patel,Vihaan Patel,0,0,0,0/6,0,6
-raw_deb0e410_8e60_4b48_ba6a_8e032c412b70,raw_deb0e410_8e60_4b48_ba6a_8e032c412b70,Vikrant Tomer,Vikrant Tomer,0,0,0,0/30,0,30
+raw_deb0e410_8e60_4b48_ba6a_8e032c412b70,raw_deb0e410_8e60_4b48_ba6a_8e032c412b70,Vikrant Tomer,Vikrant Tomer,0,0,0,0/14,0,14
 raw_11e0b331_a0a9_4fa6_9d1e_40e956c19c3c,raw_11e0b331_a0a9_4fa6_9d1e_40e956c19c3c,Vimal Ahuja,Vimal Ahuja,0,0,0,1/6,1,6
 raw_581abbf3_d832_4ded_8ebd_48efdcba373e,raw_581abbf3_d832_4ded_8ebd_48efdcba373e,Vishruth Mantrala,Vishruth Mantrala,0,0,0,2/2,2,2
 raw_ae9c0aee_2339_4af0_ac66_dcb9a0bd9b65,raw_ae9c0aee_2339_4af0_ac66_dcb9a0bd9b65,Vivaan Das,Vivaan Das,0,0,0,1/5,1,5
