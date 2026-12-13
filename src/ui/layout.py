@@ -228,7 +228,8 @@ SHOW_EXPERIMENTAL_MATCH_CENTRE_PAGES = False
 SHOW_SEASON_OVERVIEW_V2 = os.getenv("FVCC_SHOW_EXPERIMENTAL") == "1"
 SHOW_HALL_OF_FAME_V2 = os.getenv("FVCC_SHOW_EXPERIMENTAL") == "1"
 SHOW_PLAYER_PROFILE_V2 = os.getenv("FVCC_SHOW_EXPERIMENTAL") == "1"
-HOF_HIGHLIGHT_LIMIT = 5
+HOF_HIGHLIGHT_LIMIT = 10
+HOF_VISIBLE_ROWS = 5
 PREMIERSHIP_PLAYER_DEFAULT_LIMIT = 6
 HALL_OF_FAME_DATA_VERSION = "hof-historical-match-proxy-v6"
 PLAYER_PROFILE_INDEX_VERSION = "2026-11-grdcc-approved-group-v1"
@@ -5627,6 +5628,7 @@ def render_hall_of_fame_page() -> None:
 
 
 def _hof_header():
+    st.html(Path(__file__).with_name("hof_highlight_scroll.html"), unsafe_allow_javascript=True)
     if active_club_is_grdcc():
         st.html(Path(__file__).with_name("hof_scope_feedback.html"), unsafe_allow_javascript=True)
     st.markdown(
@@ -8682,10 +8684,26 @@ def render_hof_leader_card(
             f'<div class="progress-track"><div style="width:{width:.0f}%"></div></div>'
             "</div>"
         )
-    rows_html = "".join(rows)
-    st.markdown(
-        f'<div class="hof-card hof-static-highlights"><div class="card-title">{html.escape(title)}</div>{rows_html}</div>',
-        unsafe_allow_html=True,
+    st.markdown(hof_highlight_card_html(title, rows), unsafe_allow_html=True)
+
+
+def hof_highlight_card_html(
+    title: str, rows: list[str], *, classes: str = "", title_class: str = "card-title",
+) -> str:
+    """Keep the heading outside a native scroll region for longer lists."""
+    label = html.escape(title, quote=True)
+    overflow = len(rows) > HOF_VISIBLE_ROWS
+    region_attrs = (
+        f' data-hof-visible-rows="{HOF_VISIBLE_ROWS}" tabindex="0" role="region" aria-label="{label}"'
+        if overflow else ""
+    )
+    hint = '<span class="hof-scroll-hint" aria-hidden="true">Scroll for more</span>' if overflow else ""
+    return (
+        f'<div class="hof-card hof-highlight-card {classes}">'
+        f'<div class="{title_class} hof-highlight-heading">{label}{hint}</div>'
+        f'<div class="hof-highlight-viewport"{region_attrs}>'
+        f'<div class="hof-highlight-rows">{"".join(rows)}</div>'
+        "</div></div>"
     )
 
 
@@ -8813,13 +8831,13 @@ def render_premiership_records(team_group_slug: str | None = None) -> None:
 
 
 def premiership_wins_card_html(wins: pd.DataFrame) -> str:
-    club_short_name = html.escape(get_club_short_name())
+    club_short_name = get_club_short_name()
     heading_name = "GWHCC" if get_active_club_id() == "glen-waverley-hawks" else club_short_name
     if wins.empty:
         return (
             '<div class="hof-card premiership-wall-card premiership-empty">'
-            f'<div class="premiership-card-title">{heading_name} Premiership Wins</div>'
-            f"<p>No verified {club_short_name} premiership wins available yet.</p>"
+            f'<div class="premiership-card-title">{html.escape(heading_name)} Premiership Wins</div>'
+            f"<p>No verified {html.escape(club_short_name)} premiership wins available yet.</p>"
             "</div>"
         )
     rows = wins.copy()
@@ -8827,12 +8845,11 @@ def premiership_wins_card_html(wins: pd.DataFrame) -> str:
         lambda value: safe_record_int(value) or season_sort_key(value)
     )
     rows = rows.sort_values("_season_sort", ascending=False, na_position="last", kind="mergesort")
-    rows_html = "".join(premiership_win_row_html(row) for _, row in rows.head(HOF_HIGHLIGHT_LIMIT).iterrows())
-    return (
-        '<div class="hof-card premiership-wall-card premiership-wins-card hof-static-highlights">'
-        f'<div class="premiership-card-title">{heading_name} Premiership Wins</div>'
-        f'{rows_html}'
-        "</div>"
+    return hof_highlight_card_html(
+        f"{heading_name} Premiership Wins",
+        [premiership_win_row_html(row) for _, row in rows.head(HOF_HIGHLIGHT_LIMIT).iterrows()],
+        classes="premiership-wall-card premiership-wins-card",
+        title_class="premiership-card-title",
     )
 
 
@@ -8866,15 +8883,18 @@ def premiership_win_row_html(row: pd.Series) -> str:
     scorecard_html = f'<div class="premiership-link">{scorecard}</div>' if scorecard else ""
     return (
         '<div class="premiership-win-row">'
-        f'<div class="premiership-grade">{html.escape(grade_line)}</div>'
         '<div class="premiership-row-body">'
         '<div class="premiership-row-copy">'
-        f'<div class="premiership-season">{season_overview_link_html(season)}</div>'
+        '<div class="premiership-meta">'
+        f'<span class="premiership-season">{season_overview_link_html(season)}</span>'
+        f'<span class="premiership-grade"> - {html.escape(grade_line)}</span>'
+        '</div>'
         f'<div class="premiership-title">{title_line}</div>'
         f"{captain_html}"
         "</div>"
         '<div class="premiership-sideblock">'
-        f'<div class="premiership-result">{html.escape(result)}<span class="premiership-cup">🏆</span></div>'
+        f'<div class="premiership-result"><span>{html.escape(result)}</span>'
+        '<span class="premiership-cup" aria-hidden="true">🏆</span></div>'
         f"{scorecard_html}"
         "</div>"
         "</div>"
@@ -8893,16 +8913,11 @@ def player_premiership_leaders_card_html(
             "</div>"
         )
     rows = players.head(HOF_HIGHLIGHT_LIMIT)
-    row_html = "".join(
-        player_premiership_row_html(rank, row)
-        for rank, (_, row) in enumerate(rows.iterrows(), start=1)
-    )
-    compact_years_class = " compact-year-premiership-player-card"
-    return (
-        f'<div class="hof-card premiership-wall-card performance-card premiership-player-card hof-static-highlights{compact_years_class}">'
-        '<div class="premiership-card-title">Most Premierships</div>'
-        f"{row_html}"
-        "</div>"
+    return hof_highlight_card_html(
+        "Most Premierships",
+        [player_premiership_row_html(rank, row) for rank, (_, row) in enumerate(rows.iterrows(), start=1)],
+        classes="premiership-wall-card performance-card premiership-player-card compact-year-premiership-player-card",
+        title_class="premiership-card-title",
     )
 
 
@@ -9805,12 +9820,13 @@ def render_ranked_record_card(
         [value_col, "final_runs", "match_date_sort"],
         ascending=[True, False, False],
     ).head(HOF_HIGHLIGHT_LIMIT)
-    row_html = "".join(
-        milestone_record_row_html(rank, row, value_col, value_suffix)
-        for rank, (_, row) in enumerate(rows.iterrows(), start=1)
-    )
     st.markdown(
-        f'<div class="hof-card performance-card fastest-innings-card hof-static-highlights"><div class="card-title">{html.escape(title)}</div>{row_html}</div>',
+        hof_highlight_card_html(
+            title,
+            [milestone_record_row_html(rank, row, value_col, value_suffix)
+             for rank, (_, row) in enumerate(rows.iterrows(), start=1)],
+            classes="performance-card fastest-innings-card",
+        ),
         unsafe_allow_html=True,
     )
 
@@ -10037,9 +10053,8 @@ def render_performance_card(title: str, df: pd.DataFrame, mode: str) -> None:
             f'<div class="performance-value">{html.escape(str(value))}</div>'
             "</div>"
         )
-    rows_html = "".join(rows)
     st.markdown(
-        f'<div class="hof-card performance-card hof-static-highlights hof-iconic-card"><div class="card-title">{html.escape(title)}</div>{rows_html}</div>',
+        hof_highlight_card_html(title, rows, classes="performance-card hof-iconic-card"),
         unsafe_allow_html=True,
     )
 
