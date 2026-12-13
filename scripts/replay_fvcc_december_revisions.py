@@ -73,11 +73,9 @@ def derive(src):
  matches['club_captain_name']=matches.match_id.map(captains)
  bow=filter_public_player_rows(prof.prepare_bowling(frames,club_id='fvcc'),club_id='fvcc')
  fdata=frames['fielding'].copy()
- # Parser's run_outs is the inclusive official total. prepare_fielding expects
- # exclusive unassisted and assisted components. Validate before adapting.
+ # Keep the inclusive official total and validate its assisted subset.
  total=pd.to_numeric(fdata.run_outs).fillna(0);assisted=pd.to_numeric(fdata.assisted_run_outs).fillna(0)
  assert (total>=assisted).all()
- fdata['run_outs']=total-assisted
  fld=filter_public_player_rows(prof.prepare_fielding({**frames,'fielding':fdata},club_id='fvcc'),club_id='fvcc')
  bat=filter_public_player_rows(prof.prepare_batting(frames,club_id='fvcc'),club_id='fvcc')
  tables={}

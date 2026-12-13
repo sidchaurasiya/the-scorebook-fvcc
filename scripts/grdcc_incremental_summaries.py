@@ -3,7 +3,10 @@ from __future__ import annotations
 
 import pandas as pd
 
+from src.data.profile_source_integrity import SCORECARD_BATTING_COVERAGE, scorecard_profile_strike_rate
+
 ADDITIVE = {
+    *SCORECARD_BATTING_COVERAGE,
     'innings', 'runs', 'outs', 'thirties', 'fifties', 'hundreds', 'ducks', 'fours', 'sixes',
     'bbb_runs', 'bbb_balls_faced', 'bbb_dismissals', 'bbb_batting_innings', 'bbb_matches',
     'matches', 'balls_bowled', 'runs_against', 'wickets', 'three_wicket_innings',
@@ -13,7 +16,7 @@ ADDITIVE = {
 }
 RATIOS = {
     'bat_avg': ('runs', 'outs', 1), 'average': ('runs', 'outs', 1),
-    'strike_rate': ('bbb_runs', 'bbb_balls_faced', 100), 'bat_sr': ('bbb_runs', 'bbb_balls_faced', 100),
+    'bat_sr': ('bbb_runs', 'bbb_balls_faced', 100),
     'bowl_avg': ('runs_against', 'wickets', 1), 'bowl_sr': ('balls_bowled', 'wickets', 1),
     'eco': ('runs_against', 'balls_bowled', 6), 'win_pct': ('wins', 'matches_with_result', 100),
     'avg': ('runs_conceded', 'wickets', 1), 'sr': ('legal_balls', 'wickets', 1),
@@ -44,6 +47,9 @@ def merge_summary(history, increment, keys, history_ids, increment_ids):
     if old.index.duplicated().any() or new.index.duplicated().any():
         raise ValueError('Non-unique summary key; cannot safely aggregate')
     columns = list(history.columns)
+    if "strike_rate" in new:
+        columns.extend(c for c in SCORECARD_BATTING_COVERAGE if c in new and c not in columns)
+        old = old.reindex(columns=columns)
     rows = [row.copy() for key, row in old.iterrows() if key not in new.index]
     for key, delta in new.iterrows():
         if key not in old.index:
@@ -69,6 +75,8 @@ def merge_summary(history, increment, keys, history_ids, increment_ids):
         for column, (numerator, denominator, factor) in RATIOS.items():
             if column in columns and numerator in row and denominator in row:
                 row[column] = row[numerator] * factor / row[denominator] if pd.notna(row[denominator]) and row[denominator] > 0 else pd.NA
+        if 'strike_rate' in columns and row.get("discipline") == "Batting":
+            row['strike_rate'] = scorecard_profile_strike_rate(row.to_frame().T).iloc[0]
         if 'eco' in columns and 'legal_balls' in row:
             row['eco'] = row.runs_conceded * 6 / row.legal_balls if row.legal_balls > 0 else pd.NA
         if 'overs' in columns:

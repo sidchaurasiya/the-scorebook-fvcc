@@ -359,13 +359,14 @@ def merge_same_season_aggregate(
 
 
 def scored_participation(payloads, team_ids, cutoff):
+    from src.data.scorecard_authority import is_final_scorecard, scorecard_records_play
+
     rows = []
     for payload in payloads:
         date = pd.Timestamp(payload['matchSchedule'][0]['startDateTime'])
-        if payload.get('status') not in {'COMPLETED', 'ABANDONED'} or date > pd.Timestamp(cutoff):
+        if not is_final_scorecard(payload.get('status')) or date > pd.Timestamp(cutoff):
             raise ValueError('Non-finalized or after-cutoff scorecard')
-        innings = payload.get('innings', [])
-        if not any(i.get('batting') or i.get('bowling') for i in innings):
+        if not scorecard_records_play(payload):
             raise ValueError('Final result has no verified scored participation')
         for team in payload.get('teams', []):
             if team['id'] not in team_ids:
@@ -454,6 +455,13 @@ def build(bundle: Path, candidate: Path, baseline_root: Path = ROOT):
                                    'bowling':'all_scorecard_bowling', 'fielding':'all_scorecard_fielding',
                                    'balls':'all_ball_by_ball', 'partnerships':'all_partnerships', 'overs':'all_overs'}.items()}
     validate_delivery_quarantine(frames, state.get('quarantined_delivery_innings_ids', []))
+    if state.get('delivery_analytics_required'):
+        from src.data.scorecard_authority import validate_delivery_analytics_projection
+
+        authority = bundle/'delivery-analytics.json'
+        if not authority.is_file():
+            raise ValueError('Missing delivery analytics projection')
+        validate_delivery_analytics_projection(frames, json.loads(authority.read_text()))
     frames['matches'] = add_first_innings_result_context(frames['matches'], payloads)
     history_ids = set(pd.read_csv(baseline_root/'clubs/fvcc/data/processed/season_overview/season_by_round_scorecards.csv')['match_id'])
     increment_ids = set(frames['matches']['match_id'])

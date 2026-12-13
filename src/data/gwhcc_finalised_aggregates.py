@@ -105,7 +105,8 @@ def missing_provider_rows(provider: pd.DataFrame, appearances: pd.DataFrame,
 
 def finalised_aggregate(provider: pd.DataFrame, completed: pd.DataFrame,
                         excluded: pd.DataFrame, kind: str,
-                        corrections: pd.DataFrame | None = None) -> tuple[pd.DataFrame, pd.DataFrame]:
+                        corrections: pd.DataFrame | None = None, *,
+                        scorecard_authoritative: bool = False) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Reconcile raw-ID/team aggregates before removing excluded fixture contributions.
 
     Batting/bowling inputs use the existing scorecard preparation rules. Fielding
@@ -147,7 +148,11 @@ def finalised_aggregate(provider: pd.DataFrame, completed: pd.DataFrame,
             certified = (len(certificate)==1 and certificate.iloc[0].evidence_status=='independently_reconciled_scorecard_and_delivery'
                          and math.isclose(float(certificate.iloc[0].provider_value),actual,abs_tol=1e-9)
                          and math.isclose(float(certificate.iloc[0].finalised_scorecard_value),final,abs_tol=1e-9))
-            if not math.isfinite(actual) or not (known_partition or certified):
+            # A provider grade value remains useful for diagnosis even when its
+            # inclusion scope differs. The verified scorecard partition governs
+            # supported batting/bowling counters in current intake.
+            scorecard_supported = scorecard_authoritative and kind in {'batting', 'bowling'} and not done.empty
+            if not math.isfinite(actual) or not (known_partition or certified or scorecard_supported):
                 raise ValueError(f'Unreconciled provider scope: {kind}:{key}:{target}')
             if not math.isclose(actual, final, abs_tol=1e-9):
                 if kind == 'fielding':
@@ -156,7 +161,8 @@ def finalised_aggregate(provider: pd.DataFrame, completed: pd.DataFrame,
                 changed = True
                 changes.append({'team_id':key[0], 'source_player_id':key[1], 'metric':target,
                                 'provider_value':actual, 'finalised_value':final,
-                                'excluded_value':omitted})
+                                'excluded_value':omitted,
+                                'disposition': 'scorecard_governs_disagreement' if not (known_partition or certified) else 'reconciled_scope'})
         if not changed:
             continue
         def ratio(numerator, denominator, scale=1):
@@ -170,7 +176,9 @@ def finalised_aggregate(provider: pd.DataFrame, completed: pd.DataFrame,
             output.at[index,'battingHighScore'] = best.runs_numeric if best is not None else float('nan')
             output.at[index,'isBattingHSNotOut'] = bool(best.not_out) if best is not None else False
             if pd.notna(row.get('battingMinutes')) and float(row['battingMinutes']) != 0:
-                raise ValueError('Contaminated batting minutes lack a matching scorecard scope')
+                if not scorecard_authoritative:
+                    raise ValueError('Contaminated batting minutes lack a matching scorecard scope')
+                output.at[index,'battingMinutes'] = pd.NA
         elif kind == 'bowling':
             wickets = float(output.at[index,'bowlingWickets'])
             runs = float(output.at[index,'bowlingRuns'])

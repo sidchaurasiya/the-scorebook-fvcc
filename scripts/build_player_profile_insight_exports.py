@@ -32,6 +32,7 @@ from src.data.dismissal_status import (  # noqa: E402
     not_out_mask,
 )
 from src.data.scorecard_validation import filter_plausible_bowling_figures  # noqa: E402
+from src.data.profile_source_integrity import (profile_dimension_labels, scorecard_profile_strike_rate, verify_profile_dimension_conservation)  # noqa: E402
 from src.ui import layout  # noqa: E402
 
 
@@ -220,7 +221,10 @@ def cached_scorecard_captain_lookup(club_id: str | None = None) -> pd.DataFrame:
                 )
     if not rows:
         return pd.DataFrame(columns=["match_id", "team_id", "captain_name_from_scorecard"])
-    return pd.DataFrame(rows).drop_duplicates(["match_id", "team_id"], keep="last")
+    lookup = pd.DataFrame(rows).drop_duplicates()
+    # Conflicting cached versions do not establish a captain. Preserve a
+    # separately approved match label where available.
+    return lookup.loc[~lookup.duplicated(["match_id", "team_id"], keep=False)]
 
 
 def scorecard_match_id_from_path(path: Path) -> str:
@@ -258,7 +262,7 @@ def prepare_batting(frames: dict[str, pd.DataFrame], club_id: str | None = None)
     if rows.empty:
         return rows
     rows["runs_numeric"] = pd.to_numeric(rows.get("runs_scored"), errors="coerce").fillna(0)
-    rows["balls_numeric"] = pd.to_numeric(rows.get("balls_faced"), errors="coerce").fillna(0)
+    rows["balls_numeric"] = pd.to_numeric(rows.get("balls_faced"), errors="coerce")
     rows["fours_numeric"] = pd.to_numeric(rows.get("fours_scored"), errors="coerce").fillna(0)
     rows["sixes_numeric"] = pd.to_numeric(rows.get("sixes_scored"), errors="coerce").fillna(0)
     rows["not_out"] = not_out_mask(rows)
@@ -287,8 +291,9 @@ def prepare_bowling(frames: dict[str, pd.DataFrame], club_id: str | None = None)
     rows["wides_numeric"] = pd.to_numeric(rows.get("wides"), errors="coerce").fillna(0)
     rows["no_balls_numeric"] = pd.to_numeric(rows.get("no_balls"), errors="coerce").fillna(0)
     rows = filter_plausible_bowling_figures(rows, wickets_column="wickets_numeric", runs_column="runs_against_numeric")
-    rows["balls_numeric"] = rows.get("overs_bowled", pd.Series(index=rows.index, dtype="object")).map(layout.cricket_overs_to_balls).fillna(0)
-    rows = rows[rows["balls_numeric"].gt(0)].copy()
+    rows["balls_numeric"] = rows.get("overs_bowled", pd.Series(index=rows.index, dtype="object")).map(layout.cricket_overs_to_balls)
+    recorded = rows[["wickets_numeric", "runs_against_numeric", "wides_numeric", "no_balls_numeric"]].gt(0).any(axis=1)
+    rows = rows.loc[rows["balls_numeric"].gt(0) | recorded].copy()
     rows["is_3wi"] = rows["wickets_numeric"].isin([3, 4])
     rows["is_5wi"] = rows["wickets_numeric"].ge(5)
     rows["bbi_display"] = rows.apply(lambda row: f"{int(row['wickets_numeric'])}/{int(row['runs_against_numeric'])}", axis=1)
@@ -306,7 +311,8 @@ def prepare_fielding(frames: dict[str, pd.DataFrame], club_id: str | None = None
         if column not in rows:
             rows[column] = 0
         rows[column] = pd.to_numeric(rows[column], errors="coerce").fillna(0)
-    rows["run_outs_total"] = rows["run_outs"] + rows["assisted_run_outs"]
+    # PlayCricket records assisted credits inside the run-outs total.
+    rows["run_outs_total"] = rows["run_outs"]
     rows["dismissals_total"] = rows["catches"] + rows["stumpings"] + rows["run_outs_total"]
     return rows
 
@@ -350,10 +356,12 @@ def match_dimension_context(matches: pd.DataFrame, club_id: str | None = None) -
             raw[column] = ""
     club_team_ids = set(season_exports.team_context(club_id=club_id)["team_id"].astype(str))
     club_is_home = raw["home_team_id"].astype(str).isin(club_team_ids)
-    raw["opponent_label"] = raw["away_team_name"].where(club_is_home, raw["home_team_name"]).map(normalize_opponent_name)
+    club_is_away = raw["away_team_id"].astype(str).isin(club_team_ids)
+    known_side = club_is_home ^ club_is_away
+    raw["opponent_label"] = raw["away_team_name"].where(club_is_home, raw["home_team_name"]).where(known_side).map(normalize_opponent_name)
     raw["ground_label"] = raw["venue_name"].map(normalize_ground_name)
-    raw["home_away_label"] = club_is_home.map(lambda value: "Home" if value else "Away")
-    raw["captain_label"] = raw.apply(lambda row: match_captain_label(row, club_is_home.loc[row.name]), axis=1)
+    raw["home_away_label"] = club_is_home.map({True: "Home", False: "Away"}).where(known_side)
+    raw["captain_label"] = raw.apply(lambda row: match_captain_label(row, club_is_home.loc[row.name]), axis=1).where(known_side)
     return raw[["match_id", "opponent_label", "ground_label", "home_away_label", "captain_label", "match_type"]].drop_duplicates("match_id")
 
 
@@ -416,7 +424,9 @@ def build_performance_breakdown(
         frames.append(build_bowling_breakdown(bowling, dimension, column))
         frames.append(build_fielding_breakdown(fielding, dimension, column))
     frames = [frame for frame in frames if not frame.empty]
-    return pd.concat(frames, ignore_index=True, sort=False) if frames else pd.DataFrame()
+    output = pd.concat(frames, ignore_index=True, sort=False) if frames else pd.DataFrame()
+    verify_profile_dimension_conservation(output)
+    return output
 
 
 def build_batting_breakdown(
@@ -427,14 +437,17 @@ def build_batting_breakdown(
     *,
     include_source_as_recorded: bool = False,
 ) -> pd.DataFrame:
-    if batting.empty or column not in batting:
+    if batting.empty:
         return pd.DataFrame()
-    rows = batting[batting[column].astype(str).str.strip() != ""].copy()
+    labels = batting.get(column, pd.Series(pd.NA, index=batting.index))
+    rows = batting.assign(**{column: profile_dimension_labels(labels, dimension)})
     if rows.empty:
         return pd.DataFrame()
     grouped = rows.groupby(player_dimension_columns(column), dropna=False, as_index=False).agg(
         innings=("innings_id", "count"),
         runs=("runs_numeric", "sum"),
+        scorecard_balls_faced=("balls_numeric", lambda values: values.sum(min_count=1)),
+        scorecard_ball_innings=("balls_numeric", "count"),
         outs=("out", "sum"),
         high_score=("score_display", best_high_score_from_labels),
         high_score_sort=("high_score_sort", "max"),
@@ -452,7 +465,7 @@ def build_batting_breakdown(
         include_source_as_recorded=include_source_as_recorded,
     )
     grouped = grouped.merge(bbb, on=player_dimension_columns(column), how="left")
-    grouped["strike_rate"] = grouped.apply(lambda row: divide_or_none(row.get("bbb_runs", 0) * 100, row.get("bbb_balls_faced", 0)), axis=1)
+    grouped["strike_rate"] = scorecard_profile_strike_rate(grouped)
     return common_dimension_output(grouped, dimension, column, "Batting")
 
 
@@ -548,15 +561,20 @@ def build_dimension_bbb_batting(
     )
 
 
+def sum_known_bowling_balls(values: pd.Series) -> float:
+    return values.sum(min_count=len(values))
+
+
 def build_bowling_breakdown(bowling: pd.DataFrame, dimension: str, column: str) -> pd.DataFrame:
-    if bowling.empty or column not in bowling:
+    if bowling.empty:
         return pd.DataFrame()
-    rows = bowling[bowling[column].astype(str).str.strip() != ""].copy()
+    labels = bowling.get(column, pd.Series(pd.NA, index=bowling.index))
+    rows = bowling.assign(**{column: profile_dimension_labels(labels, dimension)})
     if rows.empty:
         return pd.DataFrame()
     grouped = rows.groupby(player_dimension_columns(column), dropna=False, as_index=False).agg(
         matches=("match_id", "nunique"),
-        balls_bowled=("balls_numeric", "sum"),
+        balls_bowled=("balls_numeric", sum_known_bowling_balls),
         runs_against=("runs_against_numeric", "sum"),
         wickets=("wickets_numeric", "sum"),
         bbi=("bbi_display", best_bbi_from_labels),
@@ -576,9 +594,10 @@ def build_bowling_breakdown(bowling: pd.DataFrame, dimension: str, column: str) 
 
 
 def build_fielding_breakdown(fielding: pd.DataFrame, dimension: str, column: str) -> pd.DataFrame:
-    if fielding.empty or column not in fielding:
+    if fielding.empty:
         return pd.DataFrame()
-    rows = fielding[fielding[column].astype(str).str.strip() != ""].copy()
+    labels = fielding.get(column, pd.Series(pd.NA, index=fielding.index))
+    rows = fielding.assign(**{column: profile_dimension_labels(labels, dimension)})
     if rows.empty:
         return pd.DataFrame()
     grouped = rows.groupby(player_dimension_columns(column), dropna=False, as_index=False).agg(
