@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from src.data.match_centre_fetcher import PoliteMatchCentreFetcher, RequestRecord  # noqa: E402
+from src.data.match_centre_fetcher import PoliteMatchCentreFetcher, RequestRecord, is_completed_match, is_played_final_scorecard, is_scorecard_candidate  # noqa: E402
 from src.data.match_centre_milestones import build_batting_milestones  # noqa: E402
 from src.data.match_centre_ownership import ensure_club_ownership_columns  # noqa: E402
 from src.data.match_centre_parser import MatchCentrePayloads, parse_payloads  # noqa: E402
@@ -58,7 +58,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--sleep-seconds", type=float, default=1.0, help="Delay between uncached public requests.")
     parser.add_argument("--max-seasons", type=int, default=None, help="Optional safety cap on seasons.")
     parser.add_argument("--max-teams", type=int, default=None, help="Optional safety cap on season/team combinations.")
-    parser.add_argument("--max-matches", type=int, default=None, help="Optional safety cap on unique completed matches.")
+    parser.add_argument("--max-matches", type=int, default=None, help="Optional safety cap on terminal scorecards.")
     parser.add_argument("--season-id", action="append", dest="season_ids", default=None, help="Optional season ID filter. Repeatable.")
     parser.add_argument("--team-id", action="append", dest="team_ids", default=None, help="Optional team ID filter. Repeatable.")
     parser.add_argument("--force-refresh", action="store_true", help="Refetch files even when cached raw files already exist.")
@@ -101,7 +101,7 @@ def main() -> int:
     processed_dir.mkdir(parents=True, exist_ok=True)
     fetcher = PoliteMatchCentreFetcher(sleep_seconds=args.sleep_seconds)
     team_match_rows, request_records = fetch_team_match_lists(fetcher, combos, args.force_refresh, raw_dir=raw_dir)
-    unique_matches, source_team_map = unique_completed_matches(team_match_rows)
+    unique_matches, source_team_map = unique_scorecard_candidates(team_match_rows)
     if args.max_matches is not None:
         unique_matches = unique_matches[: args.max_matches]
 
@@ -233,12 +233,12 @@ def fetch_team_match_lists(fetcher: PoliteMatchCentreFetcher, combos: pd.DataFra
     return rows, records
 
 
-def unique_completed_matches(team_match_rows: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], dict[str, list[str]]]:
+def unique_scorecard_candidates(team_match_rows: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], dict[str, list[str]]]:
     matches: dict[str, dict[str, Any]] = {}
     source_team_map: dict[str, list[str]] = {}
     for row in team_match_rows:
         match_id = row.get("id")
-        if not match_id or not is_completed_match(row):
+        if not match_id or not is_scorecard_candidate(row):
             continue
         match_id = str(match_id)
         matches.setdefault(match_id, row)
@@ -303,6 +303,8 @@ def load_match_payloads(scorecard_paths: list[Path], *, raw_dir: Path = RAW_DIR)
     for scorecard_path in sorted(set(scorecard_paths)):
         match_id = scorecard_path.name.removeprefix("match=").removesuffix("__scorecard.json")
         scorecard = read_json(scorecard_path)
+        if not is_played_final_scorecard(scorecard.get("payload", {})):
+            continue
         officials_path = raw_dir / f"match={match_id}__officials.json"
         balls_path = raw_dir / f"match={match_id}__balls.json"
         payloads.append(
@@ -366,7 +368,8 @@ def build_backfill_summary(
                 "total_season_team_combinations": len(combos),
                 "total_team_match_rows": len(team_match_rows),
                 "unique_matches_found": len({str(row.get("id")) for row in team_match_rows if row.get("id")}),
-                "completed_matches": len(unique_matches),
+                "completed_matches": sum(is_completed_match(match) for match in unique_matches),
+                "scorecard_candidates": len(unique_matches),
                 "scorecards_fetched": len(frames["all_matches"]),
                 "matches_with_ball_by_ball": int(matches["is_ball_by_ball"].map(bool).sum()) if not matches.empty else 0,
                 "matches_without_ball_by_ball": int((~matches["is_ball_by_ball"].map(bool)).sum()) if not matches.empty else 0,
@@ -438,7 +441,8 @@ def write_manifest(path: Path, combos: pd.DataFrame, team_match_rows: list[dict[
                 "season_team_combinations": combos[["season_id", "season", "team_id", "team_name", "grade_name"]].to_dict("records"),
                 "total_team_match_rows": len(team_match_rows),
                 "unique_matches_found": len({str(row.get("id")) for row in team_match_rows if row.get("id")}),
-                "completed_matches": len(unique_matches),
+                "completed_matches": sum(is_completed_match(match) for match in unique_matches),
+                "scorecard_candidates": len(unique_matches),
                 "requests": [record.as_dict() for record in request_records],
             },
             indent=2,
@@ -461,9 +465,6 @@ def build_team_metadata(combos: pd.DataFrame) -> dict[str, dict[str, str]]:
 def read_json(path: Path) -> dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8"))
 
-
-def is_completed_match(match: dict[str, Any]) -> bool:
-    return str(match.get("status", "")).upper() == "COMPLETED" or match.get("statusId") == 3
 
 
 def count_identity(frame: pd.DataFrame, status: str) -> int:

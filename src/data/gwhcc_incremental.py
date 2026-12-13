@@ -6,6 +6,8 @@ import re
 
 import pandas as pd
 
+from src.data.scorecard_authority import FINAL_SCORECARD_STATUSES
+
 
 def append_disjoint(base: pd.DataFrame, added: pd.DataFrame, keys: list[str]) -> pd.DataFrame:
     if added.empty:
@@ -61,7 +63,7 @@ def merge_summary(
     return pd.DataFrame(list(lookup.values()), columns=columns)
 
 
-def eligible_match_ids(matches: pd.DataFrame, innings: pd.DataFrame, cutoff: str) -> set[str]:
+def eligible_match_ids(matches: pd.DataFrame, innings: pd.DataFrame, cutoff: str, *, played_scorecards: set[str] | None = None) -> set[str]:
     if matches['match_id'].duplicated().any():
         raise ValueError('Duplicate match IDs')
     dates = pd.to_datetime(matches['first_match_day'], utc=True, errors='coerce').dt.tz_convert('Australia/Melbourne')
@@ -71,9 +73,11 @@ def eligible_match_ids(matches: pd.DataFrame, innings: pd.DataFrame, cutoff: str
         through_cutoff = dates.le(boundary)
     else:
         through_cutoff = dates.dt.date.le(boundary.date())
-    activity = innings.groupby('match_id')[['runs_scored', 'wickets_fallen', 'overs_bowled']].sum().gt(0).any(axis=1)
-    statuses = matches['status'].isin(['COMPLETED', 'ABANDONED'])
-    return set(matches.loc[through_cutoff & statuses & matches['match_id'].map(activity).fillna(False), 'match_id'])
+    if played_scorecards is None:
+        activity = innings.groupby('match_id')[['runs_scored', 'wickets_fallen', 'overs_bowled']].sum().gt(0).any(axis=1)
+        played_scorecards = set(activity.index[activity])
+    statuses = matches['status'].isin(FINAL_SCORECARD_STATUSES)
+    return set(matches.loc[through_cutoff & statuses & matches['match_id'].isin(played_scorecards), 'match_id'])
 
 
 def reconciled_delivery_innings(innings: pd.DataFrame, balls: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:

@@ -51,6 +51,7 @@ class PilotFetchResult:
     raw_dir: Path
     team_matches: list[dict[str, Any]] = field(default_factory=list)
     completed_matches: list[dict[str, Any]] = field(default_factory=list)
+    scorecard_candidates: list[dict[str, Any]] = field(default_factory=list)
     scorecard_paths: list[Path] = field(default_factory=list)
     officials_paths: list[Path] = field(default_factory=list)
     balls_paths: list[Path] = field(default_factory=list)
@@ -88,8 +89,9 @@ class PoliteMatchCentreFetcher:
         matches = team_payload.get("matches", []) if isinstance(team_payload, dict) else []
         result.team_matches = matches
         result.completed_matches = [match for match in matches if is_completed_match(match)]
+        result.scorecard_candidates = [match for match in matches if is_scorecard_candidate(match)]
 
-        for match in result.completed_matches:
+        for match in result.scorecard_candidates:
             match_id = str(match.get("id"))
             if not match_id:
                 continue
@@ -205,6 +207,7 @@ def write_manifest(result: PilotFetchResult, manifest_path: Path) -> None:
         "generated_at": now_iso(),
         "total_matches_found": len(result.team_matches),
         "completed_matches": len(result.completed_matches),
+        "scorecard_candidates": len(result.scorecard_candidates),
         "scorecards_fetched": len(result.scorecard_paths),
         "balls_files": len(result.balls_paths),
         "officials_files": len(result.officials_paths),
@@ -213,8 +216,45 @@ def write_manifest(result: PilotFetchResult, manifest_path: Path) -> None:
     manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
 
 
+def match_status(match: dict[str, Any]) -> str:
+    status = str(match.get("status") or "").strip().upper().replace(" ", "_")
+    # PlayCricket's numeric status is only a fallback for older listings
+    # without an explicit status. A live match must never become final by ID.
+    return status or {"3": "COMPLETED", "4": "ABANDONED"}.get(str(match.get("statusId")), "")
+
+
 def is_completed_match(match: dict[str, Any]) -> bool:
-    return str(match.get("status", "")).upper() == "COMPLETED" or match.get("statusId") == 3
+    return match_status(match) == "COMPLETED"
+
+
+def is_scorecard_candidate(match: dict[str, Any]) -> bool:
+    """Fetch terminal scorecards that may contain official performances."""
+    return match_status(match) in {"COMPLETED", "ABANDONED", "NO_RESULT", "WASHED_OUT"}
+
+
+def _positive(value: Any) -> bool:
+    try:
+        return float(value) > 0
+    except (TypeError, ValueError):
+        return False
+
+
+def is_played_final_scorecard(scorecard: dict[str, Any]) -> bool:
+    """Require official evidence of play, independent of delivery availability."""
+    if not is_scorecard_candidate(scorecard):
+        return False
+    event_counters = {
+        "batting": ("ballsFaced", "runsScored"),
+        "bowling": ("oversBowled", "runsConceded", "wicketsTaken", "wideBalls", "noBalls"),
+        "fielding": ("catches", "totalCatches", "stumpings", "runOuts", "assistedRunOuts", "unassistedRunOuts"),
+    }
+    for innings in scorecard.get("innings") or []:
+        if any(_positive(innings.get(key)) for key in ("oversBowled", "runsScored", "numberOfWicketsFallen", "totalExtras")):
+            return True
+        for discipline, keys in event_counters.items():
+            if any(_positive(row.get(key)) for row in innings.get(discipline) or [] for key in keys):
+                return True
+    return False
 
 
 def count_rows(payload: Any, name: str) -> int | None:

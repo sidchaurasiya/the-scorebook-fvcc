@@ -329,7 +329,22 @@ def build(bundle: Path, candidate: Path, cutoff: str, baseline_root: Path = ROOT
                                     'balls':'all_ball_by_ball', 'overs':'all_overs', 'partnerships':'all_partnerships'}.items()}
     if not frames['matches']['season_id'].eq(season['id']).all() or not frames['matches']['season'].eq(season['name']).all():
         raise ValueError('Parsed matches and declared source season disagree')
-    included = eligible_match_ids(frames['matches'], frames['innings'], cutoff)
+    from src.data.scorecard_authority import scorecard_records_play, validate_delivery_analytics_projection
+
+    authority = bundle/'delivery-analytics.json'
+    played_scorecards = None
+    if state.get('delivery_analytics_required'):
+        if not authority.is_file():
+            raise ValueError('Missing delivery analytics projection')
+        validate_delivery_analytics_projection(frames, json.loads(authority.read_text()))
+        played_scorecards = set()
+        for mid in frames['matches']['match_id']:
+            card = json.loads((cache/f'match={mid}__scorecard.json').read_text())['payload']
+            if card['id'] != mid:
+                raise ValueError('Frozen scorecard identity mismatch')
+            if scorecard_records_play(card):
+                played_scorecards.add(mid)
+    included = eligible_match_ids(frames['matches'], frames['innings'], cutoff, played_scorecards=played_scorecards)
     historical = pd.read_csv(processed / 'all_seasons_matches.csv')
     if included & set(historical['match_id']):
         raise ValueError('Match overlap with historical application data')
@@ -442,11 +457,13 @@ def build(bundle: Path, candidate: Path, cutoff: str, baseline_root: Path = ROOT
         new = pd.read_csv(bundle / f'current_aggregate_{kind}.csv')
         if not new['team_id'].isin(team_ids).all() or not new['season_id'].eq(season['id']).all():
             raise ValueError('Aggregate rows fall outside the discovered current GWHCC scope')
-        new, partition_changes = finalised_aggregate(new, prepared[kind], omitted[kind], kind, corrections)
+        new, partition_changes = finalised_aggregate(new, prepared[kind], omitted[kind], kind, corrections,
+            scorecard_authoritative=bool(state.get('delivery_analytics_required')))
         partition_changes.to_csv(bundle / f'finalised_{kind}_aggregate_changes.csv',index=False)
         new, participation_rows = missing_provider_rows(new, canonical_appearances, frames, baseline_ids, kind, corrections)
         participation_rows.to_csv(bundle / f'participation_only_{kind}_rows.csv',index=False)
-        new, _ = finalised_aggregate(new, prepared[kind], omitted[kind], kind, corrections)
+        new, _ = finalised_aggregate(new, prepared[kind], omitted[kind], kind, corrections,
+            scorecard_authoritative=bool(state.get('delivery_analytics_required')))
         new['raw_playhq_matches'] = new['matches']
         new['matches'] = [weights.get((row.team_id, row.player_id), 0) for row in new.itertuples()]
         new = new[new['matches'].gt(0)].copy()

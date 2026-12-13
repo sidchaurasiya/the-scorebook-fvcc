@@ -41,7 +41,10 @@ def test_verified_bbb_increment_survives_unavailable_old_coverage():
     row = merge_summary(old, delta, ['id'], ['old'], ['new']).iloc[0]
     assert row.bbb_runs == 12 and row.bbb_balls_faced == 10
     assert row.bbb_dismissals == 0 and row.bbb_matches == 1
-    assert row.bbb_batting_innings == 1 and row.strike_rate == 120
+    assert row.bbb_batting_innings == 1
+    # Delivery coverage survives independently. A scorecard rate cannot be
+    # claimed when that numerator/denominator scope has no recorded inputs.
+    assert pd.isna(row.strike_rate)
     assert pd.isna(row.runs) and pd.isna(row.outs)
 
 
