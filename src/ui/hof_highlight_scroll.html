@@ -1,0 +1,64 @@
+<script>
+(() => {
+  const selector = '.hof-highlight-viewport[data-hof-visible-rows]';
+  if (window.scorebookHighlightScroll) {
+    window.scorebookHighlightScroll();
+    return;
+  }
+
+  const cards = new Map();
+  let frame = null;
+
+  function measure() {
+    frame = null;
+    const measurements = [];
+    for (const [viewport, rows] of cards) {
+      const top = rows[0].parentElement.getBoundingClientRect().top;
+      const bottom = rows[rows.length - 1].getBoundingClientRect().bottom;
+      if (bottom > top) measurements.push([viewport, Math.ceil(bottom - top) + 'px']);
+    }
+    for (const [viewport, height] of measurements) {
+      if (viewport.style.getPropertyValue('--hof-visible-height') !== height) {
+        viewport.style.setProperty('--hof-visible-height', height);
+      }
+    }
+  }
+
+  function schedule() {
+    if (frame === null) frame = requestAnimationFrame(measure);
+  }
+
+  const resize = new ResizeObserver(schedule);
+
+  function scan() {
+    for (const [viewport, rows] of cards) {
+      const content = viewport.firstElementChild;
+      if (viewport.isConnected && rows.every((row, index) => content?.children[index] === row)) continue;
+      for (const row of rows) resize.unobserve(row);
+      cards.delete(viewport);
+    }
+
+    for (const viewport of document.querySelectorAll(selector)) {
+      if (cards.has(viewport)) continue;
+      const content = viewport.firstElementChild;
+      const visible = Number(viewport.dataset.hofVisibleRows);
+      if (!content || visible < 1 || content.children.length <= visible) continue;
+      const rows = Array.from(content.children).slice(0, visible);
+      cards.set(viewport, rows);
+      for (const row of rows) resize.observe(row);
+    }
+    schedule();
+  }
+
+  function includesViewport(node) {
+    return node.nodeType === Node.ELEMENT_NODE && (node.matches(selector) || node.querySelector(selector));
+  }
+
+  window.scorebookHighlightScroll = scan;
+  new MutationObserver(changes => {
+    if (changes.some(change => change.target.closest?.(selector)
+      || [...change.addedNodes, ...change.removedNodes].some(includesViewport))) scan();
+  }).observe(document.body, {childList: true, subtree: true});
+  scan();
+})();
+</script>

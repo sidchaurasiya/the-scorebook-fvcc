@@ -2654,14 +2654,6 @@ def inject_theme() -> None:
             margin: 9px 0;
         }
 
-        .block-container:has(.hall-of-fame-page) .hof-leader-scroll {
-            max-height: calc(var(--hof-visible-rows, 6) * 58px);
-            overflow-y: auto;
-            padding-right: 7px;
-            scrollbar-color: var(--club-border) transparent;
-            scrollbar-width: thin;
-        }
-
         .block-container:has(.hall-of-fame-page) .progress-row {
             gap: 12px;
         }
@@ -2698,13 +2690,40 @@ def inject_theme() -> None:
             padding: 20px 22px;
         }
 
-        .block-container:has(.hall-of-fame-page) .hof-static-highlights {
-            height: auto !important;
-            max-height: none !important;
-            overflow: visible !important;
+        .hof-highlight-heading {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 4px 12px;
         }
 
-        .hof-card.hof-static-highlights :is(.progress-name, .performance-player, .performance-player > span, .premiership-row-copy) {
+        .hof-scroll-hint {
+            color: var(--club-muted-text, #66758d);
+            font-size: 0.7rem;
+            font-weight: 650;
+        }
+
+        .hof-highlight-rows {
+            display: flow-root;
+        }
+
+        .hof-highlight-viewport[data-hof-visible-rows] {
+            max-block-size: var(--hof-visible-height, none);
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-gutter: stable;
+            scrollbar-color: var(--club-border, #cfd5e1) transparent;
+            padding-inline-end: 5px;
+        }
+
+        .hof-highlight-viewport:focus-visible {
+            outline: 2px solid var(--club-link, #4b37d8);
+            outline-offset: 3px;
+            border-radius: 4px;
+        }
+
+        .hof-card.hof-highlight-card :is(.progress-name, .performance-player, .performance-player > span, .premiership-row-copy) {
             min-width: 0;
             overflow: visible;
             overflow-wrap: anywhere;
@@ -2718,19 +2737,6 @@ def inject_theme() -> None:
             font-weight: 950;
             letter-spacing: 0;
             margin: 0 0 14px;
-        }
-
-        .premiership-card-scroll {
-            flex: 1;
-            max-height: 691px;
-            overflow-y: auto;
-            padding-right: 7px;
-            scrollbar-color: var(--club-border) transparent;
-            scrollbar-width: thin;
-        }
-
-        .premiership-wins-scroll {
-            max-height: calc(6 * 111px);
         }
 
         .premiership-win-row {
@@ -2747,19 +2753,23 @@ def inject_theme() -> None:
             padding-top: 0;
         }
 
+        .premiership-meta {
+            line-height: 1.24;
+            margin-bottom: 4px;
+            overflow-wrap: anywhere;
+        }
+
         .premiership-grade {
             color: #7b829c;
-            font-size: 0.72rem;
+            font-size: 0.78rem;
             font-weight: 850;
-            line-height: 1.24;
-            margin-bottom: 5px;
         }
 
         .premiership-row-body {
             align-items: start;
             display: grid;
-            gap: 12px;
-            grid-template-columns: minmax(0, 1fr) auto;
+            gap: 8px;
+            grid-template-columns: minmax(0, 1fr) fit-content(42%);
         }
 
         .premiership-row-copy {
@@ -2767,17 +2777,16 @@ def inject_theme() -> None:
         }
 
         .premiership-sideblock {
-            align-items: flex-start;
+            align-items: flex-end;
             display: flex;
             flex-direction: column;
             justify-self: end;
-            min-width: max-content;
+            min-width: 0;
+            text-align: right;
         }
 
         .premiership-season {
-            align-items: center;
             color: var(--club-value, var(--club-primary, #4b37d8));
-            display: inline-flex;
             font-size: 1.05rem;
             font-weight: 950;
             line-height: 1.12;
@@ -2792,6 +2801,7 @@ def inject_theme() -> None:
             box-shadow: 0 5px 13px rgba(196, 138, 33, 0.14);
             display: inline-flex;
             font-size: 0.8rem;
+            flex: 0 0 23px;
             height: 23px;
             justify-content: center;
             margin-left: 7px;
@@ -2826,15 +2836,14 @@ def inject_theme() -> None:
             font-size: 0.88rem;
             font-weight: 950;
             line-height: 1.16;
-            white-space: nowrap;
+            justify-content: flex-end;
         }
 
         .premiership-link {
-            align-self: flex-start;
             font-size: 0.74rem;
             font-weight: 900;
-            margin-top: 5px;
-            white-space: nowrap;
+            margin-top: 3px;
+            text-align: right;
         }
 
         .premiership-player-card {
@@ -2894,26 +2903,6 @@ def inject_theme() -> None:
             font-weight: 750;
         }
 
-        .hof-five-row-scroll {
-            max-height: 360px;
-            overflow-y: auto;
-            padding-right: 7px;
-            scrollbar-color: var(--club-border) transparent;
-            scrollbar-width: thin;
-        }
-
-        .hof-responsive-record-scroll {
-            max-height: 505px;
-            overflow-y: auto;
-            padding-right: 7px;
-            scrollbar-color: var(--club-border) transparent;
-            scrollbar-width: thin;
-        }
-
-        .hof-responsive-record-scroll.iconic-performance-scroll {
-            max-height: 474px;
-        }
-
         .hof-iconic-card .performance-player > span,
         .hof-iconic-card .performance-player > span a,
         .hof-iconic-card .performance-player > span a:visited {
@@ -2942,36 +2931,6 @@ def inject_theme() -> None:
             padding: 2px 6px;
             text-transform: uppercase;
             vertical-align: middle;
-        }
-
-        @media (max-width: 760px) {
-            .block-container:has(.hall-of-fame-page) .hof-leader-scroll {
-                max-height: calc(5 * 58px);
-            }
-
-            .block-container:has(.hall-of-fame-page) .hof-five-row-scroll {
-                max-height: 360px;
-            }
-
-            .block-container:has(.hall-of-fame-page) .hof-responsive-record-scroll {
-                max-height: 505px;
-                overflow-y: auto;
-                padding-right: 7px;
-                scrollbar-color: var(--club-border) transparent;
-                scrollbar-width: thin;
-            }
-
-            .block-container:has(.hall-of-fame-page) .hof-responsive-record-scroll.iconic-performance-scroll {
-                max-height: 395px;
-            }
-
-            .premiership-wins-scroll {
-                max-height: 826px;
-            }
-
-            .premiership-player-scroll {
-                max-height: calc(5 * 58px);
-            }
         }
 
         .premiership-empty p {
@@ -3426,21 +3385,7 @@ def inject_theme() -> None:
             }
 
             .premiership-sideblock {
-                align-items: flex-start;
-                justify-self: start;
-                margin-top: 6px;
-                min-width: 0;
-                width: 100%;
-            }
-
-            .premiership-result {
-                justify-content: flex-start;
-                text-align: left;
-            }
-
-            .premiership-link {
-                align-self: flex-start;
-                text-align: left;
+                margin-top: 5px;
             }
 
             .dna-performance-card {
@@ -7396,18 +7341,6 @@ def inject_theme() -> None:
 
             .premiership-season {
                 font-size: 0.98rem;
-            }
-
-            .premiership-card-scroll {
-                max-height: 820px;
-            }
-
-            .premiership-wins-scroll {
-                max-height: 826px;
-            }
-
-            .premiership-player-scroll {
-                max-height: calc(5 * 58px);
             }
 
             .premiership-title {
