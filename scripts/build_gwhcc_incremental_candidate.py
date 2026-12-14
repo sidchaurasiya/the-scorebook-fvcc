@@ -21,6 +21,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 CLUB = 'glen-waverley-hawks'
 
+from src.data.profile_source_integrity import BOWLING_RATE_COUNTERS, BOWLING_RATE_SPECS, STRIKE_RATE_COUNTERS  # noqa: E402
+
 
 def resolve_fixture_captain(match_id: str, club_teams: list[dict], decisions: dict) -> str:
     """Resolve the club-side captain while retaining ambiguity by default."""
@@ -543,12 +545,11 @@ def build(bundle: Path, candidate: Path, cutoff: str, baseline_root: Path = ROOT
     )
     bowling_evidence.to_csv(bundle/'current_bowling_delivery_evidence.csv', index=False)
     batting, bowling, fielding = [filter_public_player_rows(frame) for frame in [batting,bowling,fielding]]
-    sums = ['innings','runs','outs','thirties','fifties','hundreds','ducks','fours','sixes',
+    sums = [*STRIKE_RATE_COUNTERS, *BOWLING_RATE_COUNTERS, 'innings','runs','outs','thirties','fifties','hundreds','ducks','fours','sixes',
             'bbb_runs','bbb_balls_faced','bbb_dismissals','bbb_batting_innings','bbb_matches',
             'matches','balls_bowled','runs_against','wickets','three_wicket_innings','five_wicket_innings','wides','no_balls',
             'catches','stumpings','run_outs','dismissals']
-    rates = {'bat_avg':('runs','outs',1),'strike_rate':('bbb_runs','bbb_balls_faced',100),
-             'bowl_avg':('runs_against','wickets',1),'bowl_sr':('balls_bowled','wickets',1),'eco':('runs_against','balls_bowled',6)}
+    rates = {'bat_avg': ('runs', 'outs', 1), 'strike_rate': ('sr_runs', 'sr_balls', 100), **BOWLING_RATE_SPECS}
     merged_paths = []
     def summary(relative, new, keys, count_columns, rate_columns=None, best=None):
         path = processed / relative
@@ -576,8 +577,6 @@ def build(bundle: Path, candidate: Path, cutoff: str, baseline_root: Path = ROOT
             text = str(row['high_score'])
             perf.loc[index,'high_score_sort'] = layout.parse_high_score_value(text)[0]
             perf.loc[index,'high_score_not_out_sort'] = int('*' in text)
-        if row['discipline'] == 'Bowling':
-            perf.loc[index,'extras_pct'] = layout.calculate_extras_pct(row['no_balls'], row['wides'], row['balls_bowled'])
     perf.to_csv(processed / 'player_profile/performance_breakdown_by_dimension.csv',index=False)
     summary('player_profile/batting_position_summary.csv', profile.build_batting_position_summary(batting),
             ['canonical_player_id','position_group'], ['innings','runs','outs'], {'average':('runs','outs',1)})

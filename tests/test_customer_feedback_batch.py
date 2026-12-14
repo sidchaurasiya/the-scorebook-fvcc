@@ -153,10 +153,10 @@ def test_detailed_table_match_ties_do_not_reverse():
 
 
 @pytest.mark.parametrize(("label", "value", "formatted"), [
-    ("Bat SR", 67.164179, "67.16%"),
-    ("Bat SR (ball-by-ball)", 47, "47.00%"),
-    ("Strike Rate", 113.114754, "113.11%"),
-    ("Strike Rate (ball-by-ball)", 0, "0.00%"),
+    ("Bat SR", 67.164179, "67.16"),
+    ("Bat SR (ball-by-ball)", 47, "47.00"),
+    ("Strike Rate", 113.114754, "113.11"),
+    ("Strike Rate (ball-by-ball)", 0, "0.00"),
 ])
 def test_batting_rate_display_and_sort_precision(label, value, formatted):
     assert layout.hof_detail_display_value(label, value) == formatted

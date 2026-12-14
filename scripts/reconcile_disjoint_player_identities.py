@@ -27,6 +27,9 @@ from src.config.club_config import get_mapping_path  # noqa: E402
 APPROVAL = "customer_approved_exact_disjoint_seasons"
 
 
+from src.data.profile_source_integrity import BOWLING_RATE_COUNTERS, BOWLING_RATE_SPECS, STRIKE_RATE_COUNTERS
+
+
 def exact_name_key(value: object) -> str:
     return " ".join(str(value or "").split()).casefold()
 
@@ -192,7 +195,7 @@ def reconcile(club: str, audit: Path, baseline_sha: str, apply: bool = False) ->
         "batting_position_summary.csv": (["canonical_player_id", "position_group"], ["innings", "runs", "outs"], {"average": ("runs", "outs", 1)}, []),
         "bowling_phase_summary.csv": (["canonical_player_id", "phase_model", "phase"], ["legal_balls", "wickets", "runs_conceded", "dot_balls", "boundary_balls", "match_count"], {"avg": ("runs_conceded", "wickets", 1), "eco": ("runs_conceded", "legal_balls", 6), "sr": ("legal_balls", "wickets", 1), "dot_ball_pct": ("dot_balls", "legal_balls", 100), "boundary_rate": ("boundary_balls", "legal_balls", 100)}, []),
         "dismissal_fingerprint_summary.csv": (["canonical_player_id", "scope", "dismissal_bucket"], ["count"], {}, []),
-        "performance_breakdown_by_dimension.csv": (["canonical_player_id", "dimension", "discipline", "breakdown_label"], ["innings", "runs", "outs", "thirties", "fifties", "hundreds", "ducks", "fours", "sixes", "bbb_runs", "bbb_balls_faced", "bbb_dismissals", "bbb_batting_innings", "bbb_matches", "matches", "balls_bowled", "runs_against", "wickets", "three_wicket_innings", "five_wicket_innings", "wides", "no_balls", "catches", "stumpings", "run_outs", "dismissals"], {"bat_avg": ("runs", "outs", 1), "strike_rate": ("bbb_runs", "bbb_balls_faced", 100), "bowl_avg": ("runs_against", "wickets", 1), "bowl_sr": ("balls_bowled", "wickets", 1), "eco": ("runs_against", "balls_bowled", 6)}, ["high_score", "bbi"]),
+        "performance_breakdown_by_dimension.csv": (["canonical_player_id", "dimension", "discipline", "breakdown_label"], [*STRIKE_RATE_COUNTERS, *BOWLING_RATE_COUNTERS, "innings", "runs", "outs", "thirties", "fifties", "hundreds", "ducks", "fours", "sixes", "bbb_runs", "bbb_balls_faced", "bbb_dismissals", "bbb_batting_innings", "bbb_matches", "matches", "balls_bowled", "runs_against", "wickets", "three_wicket_innings", "five_wicket_innings", "wides", "no_balls", "catches", "stumpings", "run_outs", "dismissals"], {"bat_avg": ("runs", "outs", 1), "strike_rate": ("sr_runs", "sr_balls", 100), **BOWLING_RATE_SPECS}, ["high_score", "bbi"]),
     }
     changed = []
     for path in sorted(processed.rglob("*.csv")):

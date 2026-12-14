@@ -76,10 +76,11 @@ def test_exact_discovery_cutoff_does_not_include_later_same_day_fixture():
     assert eligible_match_ids(matches, innings, "2026-10-17") == {"before", "boundary", "after"}
 
 
-def test_profile_adapter_does_not_double_count_assisted_run_outs():
+def test_profile_adapter_preserves_inclusive_assisted_run_outs():
     source = pd.DataFrame({"run_outs": [1, 2, 1], "assisted_run_outs": [1, 1, 0]})
     adapted = profile_fielding_input(source)
-    assert (adapted.run_outs + adapted.assisted_run_outs).tolist() == [1, 2, 1]
+    assert adapted.run_outs.tolist() == [1, 2, 1]
+    assert adapted.assisted_run_outs.tolist() == [1, 1, 0]
     assert source.run_outs.tolist() == [1, 2, 1]
 
 

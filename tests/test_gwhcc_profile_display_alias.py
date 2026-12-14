@@ -108,18 +108,18 @@ def test_other_club_batting_header_is_unchanged(monkeypatch):
     assert layout.hof_detail_header_label("Bat SR") == "Bat SR"
 
 
-def test_gwhcc_ball_by_ball_strike_rate_uses_percent_display(monkeypatch):
+def test_gwhcc_ball_by_ball_strike_rate_uses_run_per_100_balls_display(monkeypatch):
     monkeypatch.setattr(layout, "get_active_club_id", lambda: "glen-waverley-hawks")
 
-    assert format_bat_sr_display(68.94) == "68.94%"
-    assert hof_detail_display_value("Bat SR", 68.94) == "68.94%"
-    assert format_peer_metric_value(93.24, "batting_rate") == "93.24%"
+    assert format_bat_sr_display(68.94) == "68.94"
+    assert hof_detail_display_value("Bat SR", 68.94) == "68.94"
+    assert format_peer_metric_value(93.24, "batting_rate") == "93.24"
     assert peer_metric_note("Strike Rate (ball-by-ball)") == "Verified ball-by-ball only"
 
 
 def test_non_hawks_strike_rate_formatting_uses_runs_per_100_balls(monkeypatch):
     monkeypatch.setattr(layout, "get_active_club_id", lambda: "fvcc")
 
-    assert format_bat_sr_display(68.94) == "68.94%"
-    assert hof_detail_display_value("Bat SR", 68.94) == "68.94%"
-    assert format_peer_metric_value(93.24, "batting_rate") == "93.24%"
+    assert format_bat_sr_display(68.94) == "68.94"
+    assert hof_detail_display_value("Bat SR", 68.94) == "68.94"
+    assert format_peer_metric_value(93.24, "batting_rate") == "93.24"

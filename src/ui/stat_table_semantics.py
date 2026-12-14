@@ -10,7 +10,7 @@ MATCH_COLUMNS = ("Matches", "Mat", "M", "MP", "match_count_for_sort")
 COUNTS = {
     "runs", "30s", "50s", "100s", "4s", "6s", "0s", "wickets", "w", "catches", "ct",
     "stumpings", "st", "run outs", "ro", "dismissals", "total dismissals", "dis", "overs",
-    "maidens", "innings", "inn", "not outs", "bf", "balls", "balls faced", "balls bowled",
+    "maidens", "innings", "inn", "sr innings", "not outs", "bf", "balls", "balls faced", "balls bowled",
     "3wi", "5wi", "10wm", "wides", "nb", "no balls", "runs conceded",
 }
 
@@ -25,7 +25,7 @@ def is_batting_rate(column):
 
 def batting_rate(value):
     number = pd.to_numeric(value, errors="coerce")
-    return "" if pd.isna(number) else f"{float(number):.2f}%"
+    return "" if pd.isna(number) else f"{float(number):.2f}"
 
 
 def column_key(column):

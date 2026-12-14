@@ -95,5 +95,5 @@ def test_hawks_batting_table_label_keeps_numerical_display(monkeypatch):
     monkeypatch.setattr(layout, "get_active_club_id", lambda: "glen-waverley-hawks")
     assert layout.hof_detail_header_label("Bat SR") == "Bat SR"
     assert "Bat SR" in layout.profile_batting_table_columns("Season")
-    assert layout.hof_detail_display_value("Bat SR", 109.223) == "109.22%"
+    assert layout.hof_detail_display_value("Bat SR", 109.223) == "109.22"
     assert layout.profile_performance_sort_value("Bat SR", 109.223, "Season") == ("109.223", False)

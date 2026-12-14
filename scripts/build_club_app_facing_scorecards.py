@@ -12,6 +12,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from src.data.gwhcc_masked_privacy import HAWKS_CLUB_ID, mask_hawks_participant_rows
+from src.data.profile_source_integrity import batting_rate_records, scorecard_profile_strike_rate
 from src.data.fvcc_scorecard_privacy import FVCC_CLUB_ID, sanitize_fvcc_scorecard_rows
 
 MATCH_COLUMNS = [
@@ -165,7 +166,7 @@ def build_batting_rows(
             "balls": rows["balls_faced"],
             "fours": rows["fours_scored"],
             "sixes": rows["sixes_scored"],
-            "strike_rate": rows["strike_rate"],
+            "strike_rate": scorecard_profile_strike_rate(batting_rate_records(rows)),
             "dismissal": rows["dismissal_text"],
         }
     )

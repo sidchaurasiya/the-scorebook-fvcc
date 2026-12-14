@@ -3,10 +3,14 @@ from __future__ import annotations
 
 import pandas as pd
 
-from src.data.profile_source_integrity import SCORECARD_BATTING_COVERAGE, scorecard_profile_strike_rate
+from src.data.profile_source_integrity import (
+    BOWLING_RATE_COUNTERS, BOWLING_RATE_SPECS, SCORECARD_BATTING_COVERAGE,
+    STRIKE_RATE_COUNTERS, scorecard_profile_strike_rate,
+)
 
 ADDITIVE = {
     *SCORECARD_BATTING_COVERAGE,
+    *BOWLING_RATE_COUNTERS,
     'innings', 'runs', 'outs', 'thirties', 'fifties', 'hundreds', 'ducks', 'fours', 'sixes',
     'bbb_runs', 'bbb_balls_faced', 'bbb_dismissals', 'bbb_batting_innings', 'bbb_matches',
     'matches', 'balls_bowled', 'runs_against', 'wickets', 'three_wicket_innings',
@@ -24,6 +28,8 @@ RATIOS = {
 }
 VERIFIED_COVERAGE = {
     'bbb_runs', 'bbb_balls_faced', 'bbb_dismissals', 'bbb_batting_innings', 'bbb_matches',
+    *STRIKE_RATE_COUNTERS,
+    *BOWLING_RATE_COUNTERS,
 }
 
 
@@ -47,8 +53,11 @@ def merge_summary(history, increment, keys, history_ids, increment_ids):
     if old.index.duplicated().any() or new.index.duplicated().any():
         raise ValueError('Non-unique summary key; cannot safely aggregate')
     columns = list(history.columns)
-    if "strike_rate" in new:
+    if set(STRIKE_RATE_COUNTERS) <= set(new):
         columns.extend(c for c in SCORECARD_BATTING_COVERAGE if c in new and c not in columns)
+        old = old.reindex(columns=columns)
+    if set(BOWLING_RATE_COUNTERS) <= set(new):
+        columns.extend(c for c in BOWLING_RATE_COUNTERS if c not in columns)
         old = old.reindex(columns=columns)
     rows = [row.copy() for key, row in old.iterrows() if key not in new.index]
     for key, delta in new.iterrows():
@@ -72,10 +81,13 @@ def merge_summary(history, increment, keys, history_ids, increment_ids):
                 row[column] = best_high_score_from_labels(pd.Series([previous[column], delta.get(column)]))
         if 'bbi' in columns:
             row['bbi'] = best_bbi_from_labels(pd.Series([previous.bbi, delta.get('bbi')]))
-        for column, (numerator, denominator, factor) in RATIOS.items():
+        pairs = RATIOS
+        if row.get("discipline") == "Bowling" and set(BOWLING_RATE_COUNTERS) <= set(new):
+            pairs = {**RATIOS, **BOWLING_RATE_SPECS}
+        for column, (numerator, denominator, factor) in pairs.items():
             if column in columns and numerator in row and denominator in row:
                 row[column] = row[numerator] * factor / row[denominator] if pd.notna(row[denominator]) and row[denominator] > 0 else pd.NA
-        if 'strike_rate' in columns and row.get("discipline") == "Batting":
+        if 'strike_rate' in columns and (set(STRIKE_RATE_COUNTERS) <= set(new) or row.get("discipline") == "Batting"):
             row['strike_rate'] = scorecard_profile_strike_rate(row.to_frame().T).iloc[0]
         if 'eco' in columns and 'legal_balls' in row:
             row['eco'] = row.runs_conceded * 6 / row.legal_balls if row.legal_balls > 0 else pd.NA

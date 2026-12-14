@@ -5,6 +5,11 @@ from typing import Any
 
 import pandas as pd
 
+from src.data.profile_source_integrity import (
+    STRIKE_RATE_COUNTERS, batting_rate_records, bowling_rate_records,
+    scorecard_bowling_rates, scorecard_profile_strike_rate, strike_rate_totals,
+)
+
 from src.data.dismissal_status import batting_innings_mask, dismissed_mask
 from src.data.match_centre_ownership import add_club_match_ownership, ensure_club_ownership_columns, is_selected_club_team_name
 from src.data.name_normalization import normalize_ground_name, normalize_opponent_club_name
@@ -428,10 +433,12 @@ def calculate_summary(aggregate: dict[str, pd.DataFrame], match_centre: dict[str
     innings = numeric_sum(aggregate_batting, "battingInnings") or len(batting)
     not_outs = numeric_sum(aggregate_batting, "battingNotOuts")
     outs = max(float(innings) - float(not_outs), 0)
-    balls = numeric_sum(aggregate_batting, "battingBallsFaced") or numeric_sum(batting, "balls_faced")
+    rate_counts = strike_rate_totals(batting_rate_records(batting))
+    strike_rate = scorecard_profile_strike_rate(pd.DataFrame([rate_counts])).iloc[0]
     wickets = numeric_sum(aggregate_bowling, "bowlingWickets") or numeric_sum(bowling, "wickets_taken")
-    bowling_runs = numeric_sum(aggregate_bowling, "bowlingRuns") or numeric_sum(bowling, "runs_conceded")
-    bowling_balls = numeric_sum(aggregate_bowling, "bowlingBalls") or overs_to_balls_sum(bowling.get("overs_bowled", pd.Series(dtype="object")))
+    bowling_balls = bowling.get("overs_bowled", pd.Series(index=bowling.index, dtype="object")).map(overs_to_balls)
+    bowling_counts = bowling_rate_records(bowling.assign(balls_numeric=bowling_balls))
+    rate = scorecard_bowling_rates(bowling_counts.sum(min_count=1).to_frame().T).iloc[0]
     catches = numeric_sum(aggregate_fielding, "fieldingTotalCatches") or numeric_sum(fielding, "catches")
     stumpings = numeric_sum(aggregate_fielding, "fieldingStumpings") or numeric_sum(fielding, "stumpings")
 
@@ -439,12 +446,13 @@ def calculate_summary(aggregate: dict[str, pd.DataFrame], match_centre: dict[str
         "runs": runs,
         "batting_innings": innings,
         "batting_average": safe_div(runs, outs),
-        "strike_rate": safe_div(runs * 100, balls),
+        "strike_rate": float(strike_rate) if pd.notna(strike_rate) else None,
+        "strike_rate_innings": rate_counts.get("sr_positive_ball_innings", 0),
         "highest_score": numeric_max(aggregate_batting, "battingHighScore") or numeric_max(batting, "runs_scored"),
         "wickets": wickets,
-        "bowling_average": safe_div(bowling_runs, wickets),
-        "bowling_economy": safe_div(bowling_runs, bowling_balls / 6) if bowling_balls else None,
-        "bowling_strike_rate": safe_div(bowling_balls, wickets),
+        "bowling_average": rate["bowl_avg"] if pd.notna(rate["bowl_avg"]) else None,
+        "bowling_economy": rate["eco"] if pd.notna(rate["eco"]) else None,
+        "bowling_strike_rate": rate["bowl_sr"] if pd.notna(rate["bowl_sr"]) else None,
         "catches": catches,
         "stumpings": stumpings,
         "team_run_contribution": weighted_pct(batting, "runs_scored", "team_total"),
@@ -468,17 +476,19 @@ def calculate_batting_position_splits(batting: pd.DataFrame) -> pd.DataFrame:
     rows["runs_scored"] = to_number(rows.get("runs_scored"))
     rows["balls_faced"] = to_number(rows.get("balls_faced"))
     rows["outs"] = dismissal_flags(rows).astype(int)
+    rows = rows.join(batting_rate_records(rows))
     grouped = rows.groupby("bat_order", as_index=False).agg(
         innings=("match_id", "count"),
         runs=("runs_scored", "sum"),
         outs=("outs", "sum"),
         balls=("balls_faced", "sum"),
+        **{name: (name, "sum") for name in STRIKE_RATE_COUNTERS},
         highest_score=("runs_scored", "max"),
         avg_contribution_pct=("contribution_pct", "mean"),
         team_total=("team_total", "sum"),
     )
     grouped["average"] = grouped.apply(lambda row: safe_div(row["runs"], row["outs"]), axis=1)
-    grouped["strike_rate"] = grouped.apply(lambda row: safe_div(row["runs"] * 100, row["balls"]), axis=1)
+    grouped["strike_rate"] = scorecard_profile_strike_rate(grouped)
     grouped["total_contribution_pct"] = grouped.apply(lambda row: safe_div(row["runs"] * 100, row["team_total"]) or 0, axis=1)
     grouped["impact_score"] = grouped.apply(
         lambda row: numeric_value(row.get("avg_contribution_pct")) * 1.2

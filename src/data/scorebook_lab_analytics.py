@@ -5,6 +5,10 @@ from typing import Any
 
 import pandas as pd
 
+from src.data.profile_source_integrity import (
+    STRIKE_RATE_COUNTERS, batting_rate_records, scorecard_profile_strike_rate,
+)
+
 from src.data.dismissal_status import dismissed_mask
 from src.data import player_dna_analytics as dna
 from src.data.match_centre_ownership import ensure_club_ownership_columns
@@ -459,15 +463,17 @@ def position_player_options(batting: pd.DataFrame) -> pd.DataFrame:
 
 
 def position_summary(rows: pd.DataFrame) -> pd.DataFrame:
+    rows = rows.join(batting_rate_records(rows))
     grouped = rows.groupby("bat_order", as_index=False).agg(
         innings=("match_id", "count"),
         runs=("runs_scored", "sum"),
         outs=("outs", "sum"),
         balls=("balls_faced", "sum"),
+        **{name: (name, "sum") for name in STRIKE_RATE_COUNTERS},
         contribution_pct=("contribution_pct", "mean"),
     )
     grouped["average"] = grouped.apply(lambda row: safe_div(row["runs"], row["outs"]), axis=1)
-    grouped["strike_rate"] = grouped.apply(lambda row: safe_div(row["runs"] * 100, row["balls"]), axis=1)
+    grouped["strike_rate"] = scorecard_profile_strike_rate(grouped)
     grouped["impact"] = grouped["runs"] * 0.25 + grouped["contribution_pct"].fillna(0) + grouped["innings"] * 2
     return grouped.sort_values("impact", ascending=False)
 

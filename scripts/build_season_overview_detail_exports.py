@@ -22,6 +22,10 @@ if str(ROOT) not in sys.path:
 from scripts.club_refresh_utils import add_club_args, print_club_header, print_outputs, print_paths, resolve_club_id  # noqa: E402
 from src.config.club_config import get_processed_match_centre_dir, get_processed_path, get_season_overview_dir  # noqa: E402
 from src.data.match_centre_ownership import ensure_club_ownership_columns  # noqa: E402
+from src.data.profile_source_integrity import (
+    BOWLING_RATE_COUNTERS, STRIKE_RATE_COUNTERS, batting_rate_records, bowling_rate_records,
+    certify_batting_delivery_inputs, scorecard_profile_strike_rate,
+)
 from src.data.scorecard_validation import filter_plausible_bowling_figures  # noqa: E402
 from src.data.dismissal_status import dismissed_mask  # noqa: E402
 from src.ui import layout  # noqa: E402
@@ -256,6 +260,10 @@ def build_scorecard_batting(frames: dict[str, pd.DataFrame], club_id: str | None
     rows = prepare_scorecard_rows(frames["batting"], frames["matches"], club_id=club_id)
     if rows.empty:
         return pd.DataFrame()
+    rows = certify_batting_delivery_inputs(
+        rows, frames.get("innings", pd.DataFrame()), frames.get("balls", pd.DataFrame()),
+    )
+    rows = rows.join(batting_rate_records(rows))
     rows = layout.scorecard_dedupe(rows, ["match_id", "innings_id", "participant_id", "bat_instance"])
     rows["runs_numeric"] = pd.to_numeric(rows.get("runs_scored"), errors="coerce")
     rows["is_30"] = rows["runs_numeric"].between(30, 49, inclusive="both")
@@ -263,9 +271,13 @@ def build_scorecard_batting(frames: dict[str, pd.DataFrame], club_id: str | None
         display_player_name=("canonical_player_name", "first"),
         innings=("innings_id", "count"),
         thirties=("is_30", "sum"),
+        **{name: (name, "sum") for name in STRIKE_RATE_COUNTERS},
         latest_match_date=("first_match_day", "max"),
         match_count=("match_id", "nunique"),
-    ).assign(thirties=lambda df: df["thirties"].astype(int))
+    ).assign(
+        thirties=lambda df: df["thirties"].astype(int),
+        strike_rate=scorecard_profile_strike_rate,
+    )
 
 
 def build_scorecard_bowling(frames: dict[str, pd.DataFrame], club_id: str | None = None) -> pd.DataFrame:
@@ -273,6 +285,7 @@ def build_scorecard_bowling(frames: dict[str, pd.DataFrame], club_id: str | None
     if rows.empty:
         return pd.DataFrame()
     rows = layout.scorecard_dedupe(rows, ["match_id", "innings_id", "participant_id"])
+    rows = rows.join(bowling_rate_records(rows))
     rows["wickets_taken"] = pd.to_numeric(rows.get("wickets_taken"), errors="coerce").fillna(0)
     rows["runs_conceded"] = pd.to_numeric(rows.get("runs_conceded"), errors="coerce").fillna(0)
     rows = filter_plausible_bowling_figures(rows, wickets_column="wickets_taken", runs_column="runs_conceded")
@@ -282,6 +295,7 @@ def build_scorecard_bowling(frames: dict[str, pd.DataFrame], club_id: str | None
         display_player_name=("canonical_player_name", "first"),
         three_wicket_innings=("is_3wi", "sum"),
         five_wicket_innings=("is_5wi", "sum"),
+        **{name: (name, "sum") for name in BOWLING_RATE_COUNTERS},
         latest_match_date=("first_match_day", "max"),
         match_count=("match_id", "nunique"),
     ).assign(
