@@ -20,7 +20,19 @@ from src.ui import stat_table_semantics as table_semantics
 
 import streamlit.components.v1 as components
 from streamlit.delta_generator import DeltaGenerator
-from src.data.profile_source_integrity import SCORECARD_BATTING_COVERAGE, profile_dimension_labels, provider_appearance_delta, scorecard_profile_strike_rate
+from src.data.profile_source_integrity import (
+    BOWLING_RATE_COUNTERS,
+    SCORECARD_BATTING_COVERAGE,
+    STRIKE_RATE_COUNTERS,
+    batting_rate_records,
+    bowling_rate_records,
+    profile_dimension_labels,
+    provider_appearance_delta,
+    scorecard_bowling_rates,
+    scorecard_profile_strike_rate,
+    strike_rate_coverage,
+    strike_rate_totals,
+)
 from src.data.grdcc_career_quarantine import (
     apply_career_quarantine, eligible_career_rows, quarantine_mask,
     quarantine_signature, career_under_review, REVIEW_FLAG, REVIEW_NOTE,
@@ -2316,6 +2328,7 @@ def add_season_overview_detail_metrics(
             batting,
             scoped_scorecard_batting_counts(sources.get("scorecard_batting", pd.DataFrame()), season_id, season_name, team_ids),
         )
+        batting["seasonDetailBatSR"] = scorecard_profile_strike_rate(batting)
         output["batting"] = batting
 
     bowling = output.get("bowling", pd.DataFrame()).copy()
@@ -2328,6 +2341,11 @@ def add_season_overview_detail_metrics(
             bowling,
             scoped_scorecard_bowling_counts(sources.get("scorecard_bowling", pd.DataFrame()), season_id, season_name, team_ids),
         )
+        matched = scorecard_bowling_rates(bowling)
+        for key, column in {"bowl_avg": "bowlingAverage", "bowl_sr": "bowlingStrikeRate",
+                            "eco": "bowlingEconomyRate"}.items():
+            if column in bowling:
+                bowling[column] = matched[key].combine_first(bowling[column])
         output["bowling"] = bowling
     return output
 
@@ -2348,7 +2366,7 @@ def scoped_source_rows(frame: pd.DataFrame, season_id: str, season_name: str, te
 def scoped_bbb_batting_rates(frame: pd.DataFrame, season_id: str, season_name: str, team_ids: set[str]) -> pd.DataFrame:
     rows = scoped_source_rows(frame, season_id, season_name, team_ids)
     if rows.empty:
-        return pd.DataFrame(columns=["player_key", "seasonDetailBatSR", "seasonDetailBatDotBallPct"])
+        return pd.DataFrame(columns=["player_key", "seasonDetailBatDotBallPct"])
     has_dot_ball_source = "bbb_dot_balls" in rows
     for column in ["bbb_runs", "bbb_balls_faced"]:
         if column not in rows:
@@ -2367,10 +2385,6 @@ def scoped_bbb_batting_rates(frame: pd.DataFrame, season_id: str, season_name: s
         seasonDetailBatDotBalls=("bbb_dot_balls", "sum"),
         seasonDetailBatDotBallBalls=(dot_denominator_column, "sum"),
     )
-    grouped["seasonDetailBatSR"] = grouped.apply(
-        lambda row: divide_or_none(float(row["seasonDetailBatRuns"]) * 100, float(row["seasonDetailBatBalls"])),
-        axis=1,
-    )
     if has_dot_ball_source:
         grouped["seasonDetailBatDotBallPct"] = grouped.apply(
             lambda row: divide_or_none(float(row["seasonDetailBatDotBalls"]) * 100, float(row["seasonDetailBatDotBallBalls"])),
@@ -2378,17 +2392,19 @@ def scoped_bbb_batting_rates(frame: pd.DataFrame, season_id: str, season_name: s
         )
     else:
         grouped["seasonDetailBatDotBallPct"] = pd.NA
-    return grouped[["player_key", "seasonDetailBatSR", "seasonDetailBatDotBallPct"]]
+    return grouped[["player_key", "seasonDetailBatDotBallPct"]]
 
 
 def scoped_scorecard_batting_counts(frame: pd.DataFrame, season_id: str, season_name: str, team_ids: set[str]) -> pd.DataFrame:
     rows = scoped_source_rows(frame, season_id, season_name, team_ids)
     if rows.empty:
-        return pd.DataFrame(columns=["player_key", "seasonDetail30s"])
+        return pd.DataFrame(columns=["player_key", "seasonDetail30s", *STRIKE_RATE_COUNTERS])
     rows["thirties"] = pd.to_numeric(rows.get("thirties"), errors="coerce").fillna(0)
-    grouped = rows.groupby("player_key", as_index=False).agg(seasonDetail30s=("thirties", "sum"))
-    grouped["seasonDetail30s"] = pd.to_numeric(grouped["seasonDetail30s"], errors="coerce").fillna(0).astype(int)
-    return grouped
+    columns = {"seasonDetail30s": ("thirties", "sum")}
+    for counter in STRIKE_RATE_COUNTERS:
+        if counter in rows:
+            columns[counter] = (counter, "sum")
+    return rows.groupby("player_key", as_index=False).agg(**columns)
 
 
 def scoped_bbb_bowling_dot_rates(frame: pd.DataFrame, season_id: str, season_name: str, team_ids: set[str]) -> pd.DataFrame:
@@ -2417,6 +2433,7 @@ def scoped_scorecard_bowling_counts(frame: pd.DataFrame, season_id: str, season_
     grouped = rows.groupby("player_key", as_index=False).agg(
         seasonDetail3WIs=("three_wicket_innings", "sum"),
         seasonDetail5WIs=("five_wicket_innings", "sum"),
+        **{name: (name, "sum") for name in BOWLING_RATE_COUNTERS if name in rows},
     )
     for column in ["seasonDetail3WIs", "seasonDetail5WIs"]:
         grouped[column] = pd.to_numeric(grouped[column], errors="coerce").fillna(0).astype(int)
@@ -5044,6 +5061,7 @@ def render_scorecard_batting_table(rows: pd.DataFrame, empty_message: str) -> No
         st.info(empty_message)
         return
     display = rows.sort_values(["innings_order", "bat_order"]).copy()
+    display["strike_rate"] = scorecard_profile_strike_rate(batting_rate_records(display))
     columns = ["player_name", "runs_scored", "balls_faced", "fours_scored", "sixes_scored", "strike_rate", "dismissal_text"]
     rename_map = {
         "player_name": "Player",
@@ -5072,6 +5090,7 @@ def render_scorecard_bowling_table(rows: pd.DataFrame, empty_message: str) -> No
         st.info(empty_message)
         return
     display = rows.sort_values(["innings_order", "bowl_order"]).copy()
+    display["economy"] = scorecard_bowling_rates(bowling_rate_records(display))["eco"]
     columns = ["player_name", "overs_bowled", "maidens_bowled", "runs_conceded", "wickets_taken", "economy", "wides", "no_balls"]
     rename_map = {
         "player_name": "Player",
@@ -6393,7 +6412,7 @@ def render_hall_of_fame_v2_detailed_records(detailed_tables: dict[str, pd.DataFr
     st.markdown(
         (
             '<div class="hof-v2-card hof-v2-trust-note">'
-            '<strong>Trust note:</strong> Bat SR uses verified ball-by-ball only. '
+            '<strong>Trust note:</strong> Bat SR uses innings with matching runs and recorded balls. '
             '30s use scorecard innings from 30 to 49 inclusive. 3WI means exactly 3 or 4 wickets. '
             '5WI means 5+. HS ignores the not-out star for sorting; BBI sorts wickets descending, then runs ascending.'
             "</div>"
@@ -7468,6 +7487,23 @@ def get_hall_of_fame_data(
         override_version,
         club_id=active_club_id,
     )
+    if "canonical_player_id" in all_time:
+        rates = build_scorecard_batting_strike_rates().rename(columns={"player_key": "canonical_player_id"})
+        all_time = all_time.drop(columns=list(STRIKE_RATE_COUNTERS), errors="ignore").merge(
+            rates, on="canonical_player_id", how="left", validate="many_to_one",
+        )
+        all_time["Bat SR"] = scorecard_profile_strike_rate(all_time)
+        all_time["SR innings"] = all_time["sr_positive_ball_innings"].where(all_time["Bat SR"].notna())
+        bowl_pairs = build_career_scorecard_rate_pairs("Bowling", BOWLING_RATE_COUNTERS).rename(
+            columns={"player_key": "canonical_player_id"},
+        )
+        all_time = all_time.drop(columns=list(BOWLING_RATE_COUNTERS), errors="ignore").merge(
+            bowl_pairs, on="canonical_player_id", how="left", validate="many_to_one",
+        )
+        calculated = scorecard_bowling_rates(all_time)
+        for metric, label in PROFILE_BOWLING_RATE_LABELS.items():
+            if label in all_time:
+                all_time[label] = calculated[metric].combine_first(all_time[label])
     all_time = add_club_not_outs_for_display(all_time, historical_data["batting"], active_club_id)
     all_time = apply_career_quarantine(all_time,active_club_id)
     log_hof_timing("copy all-time summary", started_at)
@@ -7680,9 +7716,8 @@ def build_all_time_player_table(
             errors="ignore",
         )
     base["matches"] = pd.to_numeric(base["matches"], errors="coerce").fillna(0)
-    base = base.merge(build_ball_by_ball_batting_strike_rates(), on="player_key", how="left")
-    # Hall of Fame batting strike rate uses verified ball-by-ball coverage only.
-    base["battingStrikeRate"] = base.get("ballByBallBatSR")
+    base = base.merge(build_scorecard_batting_strike_rates(), on="player_key", how="left")
+    base["battingStrikeRate"] = scorecard_profile_strike_rate(base)
     base = base.merge(build_scorecard_detail_milestone_counts(), on="player_key", how="left")
     for column in ["batting30s", "bowling3WIs"]:
         if column in base:
@@ -8424,6 +8459,24 @@ def parse_batting_score(score: object, dismissal_type: object = _MISSING_DISMISS
             and str(dismissal_type).strip() != ""
         )
     return int(match.group(1)), "*" in text or (has_dismissal_status and is_not_out_values(dismissal_type))
+
+
+def build_scorecard_batting_strike_rates() -> pd.DataFrame:
+    return build_career_scorecard_rate_pairs("Batting", STRIKE_RATE_COUNTERS)
+
+
+def build_career_scorecard_rate_pairs(discipline: str, counters: tuple[str, ...]) -> pd.DataFrame:
+    path = PLAYER_PROFILE_PERFORMANCE_BREAKDOWN_PATH
+    columns = ["canonical_player_id", "dimension", "discipline", *counters]
+    if not path.exists():
+        return pd.DataFrame(columns=["player_key", *counters])
+    rows = pd.read_csv(path, usecols=lambda name: name in columns, low_memory=False)
+    if not set(columns) <= set(rows):
+        return pd.DataFrame(columns=["player_key", *counters])
+    selected = rows.loc[rows["dimension"].eq("Season") & rows["discipline"].eq(discipline)]
+    return selected.groupby("canonical_player_id", as_index=False)[list(counters)].sum(min_count=1).rename(
+        columns={"canonical_player_id": "player_key"},
+    )
 
 
 def build_ball_by_ball_batting_strike_rates() -> pd.DataFrame:
@@ -10842,6 +10895,7 @@ def _format_all_time_batting_table_cached(
         "Runs",
         "Bat Avg",
         "Bat SR",
+        "SR innings",
         "HS",
         "30s",
         "50s",
@@ -13645,6 +13699,27 @@ def build_player_profile_view(
     with profile_phase("detail_alias_table"):
         raw_profiles = build_player_raw_profile_table(batting, bowling, fielding)
     performance_breakdown = player_profile_source_rows(detail_sources.get("performance_breakdown", pd.DataFrame()), profile)
+    rate_rows = normalize_player_profile_breakdown_groups(performance_breakdown)
+    rate_rows = rate_rows.loc[rate_rows["discipline"].eq("Batting")] if "discipline" in rate_rows else rate_rows.head(0)
+    season_table = apply_profile_scope_strike_rates(season_table, rate_rows, "Season")
+    grade_table = apply_profile_scope_strike_rates(grade_table, rate_rows, "Grade")
+    if not career.empty:
+        seasons = rate_rows.loc[rate_rows["dimension"].eq("Season")] if "dimension" in rate_rows else rate_rows
+        for counter, value in strike_rate_totals(seasons).items():
+            career[counter] = value
+        career["Bat SR"] = scorecard_profile_strike_rate(career)
+    bowling_rate_rows = normalize_player_profile_breakdown_groups(performance_breakdown)
+    if {"dimension", "discipline", *BOWLING_RATE_COUNTERS} <= set(bowling_rate_rows):
+        bowling_rate_rows = bowling_rate_rows.loc[bowling_rate_rows["discipline"].eq("Bowling")]
+        season_table = apply_profile_bowling_rates(season_table, bowling_rate_rows, "Season")
+        grade_table = apply_profile_bowling_rates(grade_table, bowling_rate_rows, "Grade")
+        if not career.empty:
+            seasonal = bowling_rate_rows.loc[bowling_rate_rows["dimension"].eq("Season")]
+            totals = seasonal[list(BOWLING_RATE_COUNTERS)].sum(min_count=1).to_frame().T
+            for metric, label in PROFILE_BOWLING_RATE_LABELS.items():
+                value = scorecard_bowling_rates(totals)[metric].iloc[0]
+                if pd.notna(value):
+                    career[label] = value
     batting_position = player_profile_source_rows(detail_sources.get("batting_position", pd.DataFrame()), profile)
     bowling_phase = player_profile_source_rows(detail_sources.get("bowling_phase", pd.DataFrame()), profile)
     dismissal_fingerprint = player_profile_source_rows(detail_sources.get("dismissal_fingerprint", pd.DataFrame()), profile)
@@ -13772,7 +13847,7 @@ def build_player_season_table(
         }
         row["Outs"] = max(0.0, row["Innings"] - row["NO"])
         row["Bat Avg"] = divide_or_none(row["Runs"], row["Outs"])
-        row["Bat SR"] = reliable_batting_strike_rate(bat)
+        row["Bat SR"] = pd.NA
         row["HS"] = best_high_score(bat)
         row["Bowl Avg"] = divide_or_none(row["Runs Against"], row["Wickets"])
         row["Econ"] = divide_or_none(row["Runs Against"] * 6, row["Balls Bowled"])
@@ -13835,7 +13910,7 @@ def build_player_grade_table(
         }
         row["Outs"] = max(0.0, row["Innings"] - row["NO"])
         row["Bat Avg"] = divide_or_none(row["Runs"], row["Outs"])
-        row["Bat SR"] = reliable_batting_strike_rate(bat)
+        row["Bat SR"] = pd.NA
         row["HS"] = best_high_score(bat)
         row["Bowl Avg"] = divide_or_none(row["Runs Against"], row["Wickets"])
         row["Econ"] = divide_or_none(row["Runs Against"] * 6, row["Balls Bowled"])
@@ -13899,7 +13974,7 @@ def build_player_career_totals(
         "BBI": best_bowling_value(bowling),
     }
     totals["Bat Avg"] = divide_or_none(totals["Runs"], totals["Outs"])
-    totals["Bat SR"] = reliable_batting_strike_rate(batting)
+    totals["Bat SR"] = pd.NA
     totals["Bowl Avg"] = divide_or_none(totals["Runs Against"], totals["Wickets"])
     totals["Econ"] = divide_or_none(totals["Runs Against"] * 6, totals["Balls Bowled"])
     totals["Bowl SR"] = divide_or_none(totals["Balls Bowled"], totals["Wickets"])
@@ -14206,7 +14281,7 @@ def enrich_player_profile_season_table(
     else:
         output["3WI"] = 0
 
-    output["Bat SR"] = pd.to_numeric(output.get("Bat SR"), errors="coerce")
+    output["Bat SR"] = pd.NA
     for column in ["30s", "3WI", "5WI", "BBB Runs", "BBB Balls", "BBB Innings", "BBB Matches"]:
         if column in output:
             output[column] = pd.to_numeric(output[column], errors="coerce").fillna(0)
@@ -14260,7 +14335,7 @@ def enrich_player_profile_grade_table(
     else:
         output["3WI"] = 0
 
-    output["Bat SR"] = pd.to_numeric(output.get("Bat SR"), errors="coerce")
+    output["Bat SR"] = pd.NA
     for column in ["30s", "3WI", "5WI", "BBB Runs", "BBB Balls", "BBB Innings", "BBB Matches"]:
         if column in output:
             output[column] = pd.to_numeric(output[column], errors="coerce").fillna(0)
@@ -14281,8 +14356,46 @@ def enrich_player_profile_career(
     output.loc[output.index[0], "BBB Balls"] = bbb["bbb_balls"]
     output.loc[output.index[0], "BBB Innings"] = bbb["bbb_innings"]
     output.loc[output.index[0], "BBB Matches"] = bbb["bbb_matches"]
-    output.loc[output.index[0], "Bat SR"] = bbb["bat_sr"] if bbb["bat_sr"] is not None else pd.NA
+    output.loc[output.index[0], "Bat SR"] = pd.NA
     return output
+
+
+def apply_profile_scope_strike_rates(
+    core: pd.DataFrame, rates: pd.DataFrame, scope: str,
+) -> pd.DataFrame:
+    """Keep provider core figures beside independently counted scorecard rates."""
+    if core.empty:
+        return core
+    core = core.drop(columns=["Bat SR", *STRIKE_RATE_COUNTERS], errors="ignore")
+    if not {"dimension", "breakdown_label", *STRIKE_RATE_COUNTERS} <= set(rates):
+        return core.assign(**{"Bat SR": pd.NA})
+    selected = rates.loc[rates["dimension"].eq(scope)]
+    scoped = combine_profile_breakdown_rows(selected, "Batting")
+    scoped = scoped[["breakdown_label", *STRIKE_RATE_COUNTERS]].rename(columns={"breakdown_label": scope})
+    result = core.merge(scoped, on=scope, how="left", validate="many_to_one")
+    result["Bat SR"] = scorecard_profile_strike_rate(result)
+    return result
+
+
+PROFILE_BOWLING_RATE_LABELS = {
+    "bowl_avg": "Bowl Avg", "bowl_sr": "Bowl SR", "eco": "Econ", "extras_pct": "Extras %",
+}
+
+
+def apply_profile_bowling_rates(
+    core: pd.DataFrame, rates: pd.DataFrame, scope: str,
+) -> pd.DataFrame:
+    if core.empty:
+        return core
+    selected = rates.loc[rates["dimension"].eq(scope), ["breakdown_label", *BOWLING_RATE_COUNTERS]]
+    selected = selected.groupby("breakdown_label")[list(BOWLING_RATE_COUNTERS)].sum(min_count=1)
+    matched = scorecard_bowling_rates(selected)
+    result = core.copy()
+    for metric, label in PROFILE_BOWLING_RATE_LABELS.items():
+        values = result[scope].map(matched[metric])
+        if label in core:
+            result[label] = values.combine_first(core[label])
+    return result
 
 
 def render_player_header_card(profile_view: dict[str, pd.DataFrame], *, show_identity: bool = True) -> None:
@@ -14386,8 +14499,8 @@ def player_role_badges(career: pd.Series, profile_view: dict[str, pd.DataFrame])
     runs_per_match = divide_or_none(runs, matches) or 0
     balls_per_dismissal = divide_or_none(balls_faced, outs) or 0
     leader_details = player_leader_details(profile_view)
-    bbb_balls = numeric_value(career, "BBB Balls")
-    bbb_runs = numeric_value(career, "BBB Runs")
+    bbb_balls = numeric_value(career, "sr_balls")
+    bbb_runs = numeric_value(career, "sr_runs")
     reliable_bat_sr = numeric_value(career, "Bat SR")
     season_table = profile_view.get("season_table", pd.DataFrame())
     standout_count = player_unique_standout_season_count(leader_details)
@@ -14639,16 +14752,6 @@ def profile_badge_sort_key(candidate: dict[str, object]) -> tuple[int, int]:
     if base in {"Premiership Winner", "Premiership Winning Player"}:
         return (1, int(candidate["priority"]))
     return (2, int(candidate["priority"]))
-
-
-def reliable_batting_components(batting: pd.DataFrame) -> dict[str, float]:
-    if batting.empty or "season" not in batting:
-        return {"runs": 0.0, "balls": 0.0}
-    reliable = batting[batting["season"].map(profile_season_sort_key) >= profile_season_sort_key("Summer 2024/25")].copy()
-    return {
-        "runs": sum_column(reliable, "battingAggregate"),
-        "balls": sum_column(reliable, "battingBallsFaced"),
-    }
 
 
 def player_has_consistent_seasons(season_table: pd.DataFrame) -> bool:
@@ -16221,13 +16324,7 @@ def render_player_performance_breakdown(
                 if selected == "captain" and get_active_club_id() in {GRDCC_CLUB_ID, "glen-waverley-hawks"}:
                     rows = verified_captain_profile_rows(rows, profile, profile_view)
                 # Bowling can need grade or season extras from the full view.
-                # The governed fallback also needs the full season or grade table.
-                needs_scorecard_scope = (
-                    discipline == "Batting" and selected in {"season", "grade"}
-                    and {"runs", "innings", "outs"} <= set(rows)
-                    and scorecard_profile_strike_rate(rows).isna().any()
-                )
-                if profile_view is None and (rows.empty or discipline == "Bowling" or needs_scorecard_scope):
+                if profile_view is None and (rows.empty or discipline == "Bowling"):
                     profile_view = build_player_profile_view(profile, player_profile_view_signature())
             with profile_phase("breakdown_prepare_and_emit"):
                 if rows.empty:
@@ -16390,7 +16487,7 @@ def combine_profile_breakdown_rows(rows: pd.DataFrame, discipline: str) -> pd.Da
         if "high_score" in output:
             aggregations["high_score"] = best_high_score_from_display_values
     elif discipline == "Bowling":
-        sums = ["matches", "balls_bowled", "runs_against", "wickets", "three_wicket_innings", "five_wicket_innings", "wides", "no_balls"]
+        sums = [*BOWLING_RATE_COUNTERS, "matches", "balls_bowled", "runs_against", "wickets", "three_wicket_innings", "five_wicket_innings", "wides", "no_balls"]
         aggregations = {column: "sum" for column in sums if column in output}
         if "bbi" in output:
             aggregations["bbi"] = best_bbi_from_display_values
@@ -16406,12 +16503,7 @@ def combine_profile_breakdown_rows(rows: pd.DataFrame, discipline: str) -> pd.Da
         grouped["bat_avg"] = grouped.apply(lambda row: divide_or_none(row.get("runs", 0), row.get("outs", 0)), axis=1)
         grouped["strike_rate"] = scorecard_profile_strike_rate(grouped)
     elif discipline == "Bowling":
-        grouped["bowl_avg"] = grouped.apply(lambda row: divide_or_none(row.get("runs_against", 0), row.get("wickets", 0)), axis=1)
-        grouped["bowl_sr"] = grouped.apply(lambda row: divide_or_none(row.get("balls_bowled", 0), row.get("wickets", 0)), axis=1)
-        grouped["eco"] = grouped.apply(lambda row: divide_or_none(row.get("runs_against", 0) * 6, row.get("balls_bowled", 0)), axis=1)
-        grouped["extras_pct"] = grouped.apply(
-            lambda row: calculate_extras_pct(row.get("no_balls"), row.get("wides"), row.get("balls_bowled")), axis=1
-        )
+        grouped = grouped.join(scorecard_bowling_rates(grouped))
     return grouped
 
 
@@ -16568,21 +16660,6 @@ def profile_performance_empty_copy(label_column: str, discipline: str) -> tuple[
     )
 
 
-def same_scope_grade_strike_rate(detail: pd.DataFrame, season: pd.DataFrame, label: str) -> pd.Series:
-    """Use a published grade denominator only when scope and batting counters match."""
-    keys = {label, "Runs", "Innings", "Outs", "Bat SR"}
-    if not keys <= set(season):
-        return pd.Series(float("nan"), index=detail.index)
-    authority = season.loc[~season[label].duplicated(keep=False)].set_index(label)
-    names = detail["breakdown_label"]
-    valid = pd.Series(True, index=detail.index)
-    for detail_key, official_key in (("runs", "Runs"), ("innings", "Innings"), ("outs", "Outs")):
-        valid &= pd.to_numeric(detail.get(detail_key), errors="coerce").eq(
-            pd.to_numeric(names.map(authority[official_key]), errors="coerce")
-        )
-    return pd.to_numeric(names.map(authority["Bat SR"]), errors="coerce").where(valid)
-
-
 def render_profile_performance_table(
     rows: pd.DataFrame,
     label_column: str,
@@ -16596,17 +16673,9 @@ def render_profile_performance_table(
         render_profile_empty_state(*profile_performance_empty_copy(label_column, discipline))
         return
     if discipline == "Batting":
-        # Older exports may store a rate for a subset of deliveries. The
-        # plain strike-rate column always uses the scorecard denominator.
         filtered["strike_rate"] = scorecard_profile_strike_rate(filtered)
-        if label_column in {"Season", "Grade"} and profile_view:
-            authority = profile_view.get(f"{label_column.lower()}_table", pd.DataFrame())
-            filtered["strike_rate"] = filtered["strike_rate"].combine_first(
-                same_scope_grade_strike_rate(filtered, authority, label_column)
-            )
-        deliver_runs = pd.to_numeric(filtered.get("bbb_runs", pd.Series(index=filtered.index,dtype=float)), errors="coerce")
-        deliver_balls = pd.to_numeric(filtered.get("bbb_balls_faced", pd.Series(index=filtered.index,dtype=float)), errors="coerce")
-        filtered["delivery_sr"] = deliver_runs.mul(100).div(deliver_balls.where(deliver_balls.gt(0))).where(filtered["strike_rate"].isna())
+        if "sr_positive_ball_innings" in filtered:
+            filtered["SR coverage"] = filtered["sr_positive_ball_innings"].map(strike_rate_coverage)
         strike_rate_label = "Bat SR" if get_active_club_id() == "glen-waverley-hawks" else "Strike Rate"
         table = filtered.rename(
             columns={
@@ -16616,7 +16685,6 @@ def render_profile_performance_table(
                 "runs": "Runs",
                 "bat_avg": "Avg",
                 "strike_rate": strike_rate_label,
-                "delivery_sr": "Delivery SR",
                 "high_score": "HS",
                 "thirties": "30s",
                 "fifties": "50s",
@@ -16627,8 +16695,8 @@ def render_profile_performance_table(
             }
         )
         columns = [label_column, "Inn", "Runs", "Avg", strike_rate_label, "HS", "30s", "50s", "100s", "0s", "4s", "6s"]
-        if table["Delivery SR"].notna().any():
-            columns.insert(columns.index(strike_rate_label)+1, "Delivery SR")
+        if "SR coverage" in table and table["SR coverage"].str.len().gt(0).any():
+            columns.append("SR coverage")
         if get_active_club_id() in {"fvcc", "glen-waverley-hawks"} and {"Inn", "Outs"}.issubset(table.columns):
             table["Not Outs"] = (
                 pd.to_numeric(table["Inn"], errors="coerce") - pd.to_numeric(table["Outs"], errors="coerce")
@@ -16636,6 +16704,10 @@ def render_profile_performance_table(
             columns.insert(2, "Not Outs")
         activity_columns = ["Inn", "Runs", "30s", "50s", "100s"]
     elif discipline == "Bowling":
+        if set(BOWLING_RATE_COUNTERS) <= set(filtered):
+            matched_rates = scorecard_bowling_rates(filtered)
+            for metric in matched_rates:
+                filtered.loc[:, metric] = matched_rates[metric].combine_first(filtered[metric])
         table = filtered.rename(
             columns={
                 "breakdown_label": label_column,
@@ -17352,7 +17424,6 @@ def build_profile_total_row(source_rows: pd.DataFrame, columns: list[str], label
     innings = sum_numeric_series(source_rows["Innings"]) if "Innings" in source_rows else 0
     not_outs = sum_numeric_series(source_rows["NO"]) if "NO" in source_rows else 0
     outs = sum_numeric_series(source_rows["Outs"]) if "Outs" in source_rows else max(innings - not_outs, 0)
-    balls_faced = sum_numeric_series(source_rows["BF"]) if "BF" in source_rows else 0
     runs_against = sum_numeric_series(source_rows["Runs Against"]) if "Runs Against" in source_rows else 0
     balls_bowled = sum_numeric_series(source_rows["Balls Bowled"]) if "Balls Bowled" in source_rows else 0
     wickets = sum_numeric_series(source_rows["Wickets"]) if "Wickets" in source_rows else 0
@@ -17360,9 +17431,8 @@ def build_profile_total_row(source_rows: pd.DataFrame, columns: list[str], label
     if "Bat Avg" in columns:
         row["Bat Avg"] = divide_or_none(runs, outs)
     if "Bat SR" in columns:
-        sr_runs = sum_numeric_series(source_rows["BBB Runs"]) if "BBB Runs" in source_rows else 0
-        sr_balls = sum_numeric_series(source_rows["BBB Balls"]) if "BBB Balls" in source_rows else 0
-        row["Bat SR"] = divide_or_none(sr_runs * 100, sr_balls)
+        counters = strike_rate_totals(source_rows)
+        row["Bat SR"] = scorecard_profile_strike_rate(pd.DataFrame([counters])).iloc[0]
     if "HS" in columns and "HS" in source_rows:
         row["HS"] = best_high_score_from_display_values(source_rows["HS"])
     if "Overs" in columns:
@@ -17444,7 +17514,7 @@ def player_profile_batting_career_metrics(career: pd.Series, matches_text: str) 
 
         if has_dated_career_scope(career, "batting"):
             matches_label = "Matches / career innings"
-    strike_rate_label = "Strike Rate (ball-by-ball)" if get_active_club_id() == "glen-waverley-hawks" else "Strike Rate"
+    strike_rate_label = "Strike Rate"
     metrics = [
         (matches_label, f"{matches_text} / {format_int(career.get('Innings'))}"),
         ("Runs", format_int(career.get("Runs"))),
@@ -17453,6 +17523,9 @@ def player_profile_batting_career_metrics(career: pd.Series, matches_text: str) 
         ("0s", format_int(career.get("0s"))),
         ("HS", format_high_score_text(career.get("HS")) or ""),
     ]
+    rate_coverage = strike_rate_coverage(career.get("sr_positive_ball_innings"))
+    if rate_coverage:
+        metrics.insert(4, ("Strike Rate Coverage", rate_coverage))
     if pd.notna(career.get("PlayCricket appearances")):
         metrics[0] = profile_appearance_display(career)
         metrics.insert(1, ("Club-counted matches / innings", f"{matches_text} / {format_int(career.get('Innings'))}"))
@@ -18112,18 +18185,6 @@ def profile_season_sort_key(value: object) -> int:
     return years[-1] * 10
 
 
-def reliable_batting_strike_rate(batting: pd.DataFrame) -> float | None:
-    # PlayCricket balls-faced data is only reliable enough for Bat SR from Summer 2024/25 onward.
-    if batting.empty or "season" not in batting:
-        return None
-    reliable = batting[batting["season"].map(profile_season_sort_key) >= profile_season_sort_key("Summer 2024/25")].copy()
-    if reliable.empty:
-        return None
-    runs = sum_column(reliable, "battingAggregate")
-    balls = sum_column(reliable, "battingBallsFaced")
-    return divide_or_none(runs * 100, balls)
-
-
 def season_sort_key(value: object) -> int:
     label = safe_record_text(value)
     years = [int(year) for year in re.findall(r"(20\d{2}|19\d{2})", label)]
@@ -18581,7 +18642,7 @@ def join_unique_row_values(row: pd.Series) -> str:
 def calculate_derived_audit_stats(df: pd.DataFrame) -> None:
     df["outs"] = (df["innings"] - df["not_outs"]).clip(lower=0)
     df["batting_average"] = safe_divide(df["runs"], df["outs"])
-    df["batting_strike_rate"] = safe_divide(df["runs"] * 100, df["balls_faced"])
+    df["batting_strike_rate"] = scorecard_profile_strike_rate(df)
     df["overs"] = df["balls_bowled"].map(format_balls_as_overs)
     df["bowling_average"] = safe_divide(df["runs_conceded"], df["wickets"])
     df["economy"] = safe_divide(df["runs_conceded"] * 6, df["balls_bowled"])
@@ -18633,7 +18694,7 @@ def build_canonical_totals(detail: pd.DataFrame) -> pd.DataFrame:
     )
     grouped["total_overs"] = grouped["total_balls_bowled"].map(format_balls_as_overs)
     grouped["recalculated_batting_average"] = safe_divide(grouped["total_runs"], grouped["total_outs"])
-    grouped["recalculated_batting_strike_rate"] = safe_divide(grouped["total_runs"] * 100, grouped["total_balls_faced"])
+    grouped["recalculated_batting_strike_rate"] = scorecard_profile_strike_rate(grouped)
     grouped["recalculated_bowling_average"] = safe_divide(grouped["total_runs_conceded"], grouped["total_wickets"])
     grouped["recalculated_economy"] = safe_divide(grouped["total_runs_conceded"] * 6, grouped["total_balls_bowled"])
     grouped["recalculated_bowling_strike_rate"] = safe_divide(grouped["total_balls_bowled"], grouped["total_wickets"])
@@ -20119,7 +20180,7 @@ def render_leader_cards(dashboard_data: dict[str, object]) -> None:
     bowling_df = dashboard_data["bowling"]
     fielding_df = dashboard_data["fielding"]
     show_team = bool(dashboard_data.get("is_all_teams"))
-    batting_sr_label = "SR (ball-by-ball)" if get_active_club_id() == "glen-waverley-hawks" else "SR"
+    batting_sr_label = "Bat SR"
 
     bat_col, bowl_col, field_col = st.columns(3)
     with bat_col:
@@ -20695,6 +20756,7 @@ def render_batting_table(
         "balls_faced_display",
         "battingAverage",
         "seasonDetailBatSR",
+        "sr_positive_ball_innings",
         "high_score",
     ]
     if show_team:
@@ -20712,6 +20774,7 @@ def render_batting_table(
                 "balls_faced_display": "BF",
                 "battingAverage": "Avg",
                 "seasonDetailBatSR": "SR",
+                "sr_positive_ball_innings": "SR innings",
                 "high_score": "HS",
             },
         ),
@@ -20723,7 +20786,7 @@ def render_batting_table(
             "Runs": st.column_config.NumberColumn(format="%d"),
             "BF": st.column_config.NumberColumn(format="%d"),
             "Avg": st.column_config.NumberColumn(format="%.2f"),
-            "SR": st.column_config.NumberColumn(format="%.2f%%", width="small"),
+            "SR": st.column_config.NumberColumn(format="%.2f", width="small"),
         },
     )
 

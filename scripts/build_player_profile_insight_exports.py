@@ -32,7 +32,17 @@ from src.data.dismissal_status import (  # noqa: E402
     not_out_mask,
 )
 from src.data.scorecard_validation import filter_plausible_bowling_figures  # noqa: E402
-from src.data.profile_source_integrity import (profile_dimension_labels, scorecard_profile_strike_rate, verify_profile_dimension_conservation)  # noqa: E402
+from src.data.profile_source_integrity import (  # noqa: E402
+    BOWLING_RATE_COUNTERS,
+    STRIKE_RATE_COUNTERS,
+    bowling_rate_records,
+    scorecard_bowling_rates,
+    batting_rate_records,
+    certify_batting_delivery_inputs,
+    profile_dimension_labels,
+    scorecard_profile_strike_rate,
+    verify_profile_dimension_conservation,
+)
 from src.ui import layout  # noqa: E402
 
 
@@ -255,6 +265,10 @@ def prepare_batting(frames: dict[str, pd.DataFrame], club_id: str | None = None)
     rows = season_exports.prepare_scorecard_rows(frames["batting"], frames["matches"], club_id=club_id)
     if rows.empty:
         return rows
+    rows = certify_batting_delivery_inputs(
+        rows, frames.get("innings", pd.DataFrame()), frames.get("balls", pd.DataFrame()),
+    )
+    rows = rows.join(batting_rate_records(rows))
     rows = layout.scorecard_dedupe(rows, ["match_id", "innings_id", "participant_id", "bat_instance"])
     rows = add_match_dimensions(rows, frames["matches"], club_id=club_id)
     rows = ensure_display_player_name(rows)
@@ -294,6 +308,7 @@ def prepare_bowling(frames: dict[str, pd.DataFrame], club_id: str | None = None)
     rows["balls_numeric"] = rows.get("overs_bowled", pd.Series(index=rows.index, dtype="object")).map(layout.cricket_overs_to_balls)
     recorded = rows[["wickets_numeric", "runs_against_numeric", "wides_numeric", "no_balls_numeric"]].gt(0).any(axis=1)
     rows = rows.loc[rows["balls_numeric"].gt(0) | recorded].copy()
+    rows = rows.join(bowling_rate_records(rows))
     rows["is_3wi"] = rows["wickets_numeric"].isin([3, 4])
     rows["is_5wi"] = rows["wickets_numeric"].ge(5)
     rows["bbi_display"] = rows.apply(lambda row: f"{int(row['wickets_numeric'])}/{int(row['runs_against_numeric'])}", axis=1)
@@ -441,6 +456,8 @@ def build_batting_breakdown(
         return pd.DataFrame()
     labels = batting.get(column, pd.Series(pd.NA, index=batting.index))
     rows = batting.assign(**{column: profile_dimension_labels(labels, dimension)})
+    if not set(STRIKE_RATE_COUNTERS) <= set(rows):
+        rows = rows.join(batting_rate_records(rows))
     if rows.empty:
         return pd.DataFrame()
     grouped = rows.groupby(player_dimension_columns(column), dropna=False, as_index=False).agg(
@@ -448,6 +465,7 @@ def build_batting_breakdown(
         runs=("runs_numeric", "sum"),
         scorecard_balls_faced=("balls_numeric", lambda values: values.sum(min_count=1)),
         scorecard_ball_innings=("balls_numeric", "count"),
+        **{name: (name, "sum") for name in STRIKE_RATE_COUNTERS},
         outs=("out", "sum"),
         high_score=("score_display", best_high_score_from_labels),
         high_score_sort=("high_score_sort", "max"),
@@ -572,8 +590,11 @@ def build_bowling_breakdown(bowling: pd.DataFrame, dimension: str, column: str) 
     rows = bowling.assign(**{column: profile_dimension_labels(labels, dimension)})
     if rows.empty:
         return pd.DataFrame()
+    if not set(BOWLING_RATE_COUNTERS) <= set(rows):
+        rows = rows.join(bowling_rate_records(rows))
     grouped = rows.groupby(player_dimension_columns(column), dropna=False, as_index=False).agg(
         matches=("match_id", "nunique"),
+        **{name: (name, "sum") for name in BOWLING_RATE_COUNTERS},
         balls_bowled=("balls_numeric", sum_known_bowling_balls),
         runs_against=("runs_against_numeric", "sum"),
         wickets=("wickets_numeric", "sum"),
@@ -583,13 +604,7 @@ def build_bowling_breakdown(bowling: pd.DataFrame, dimension: str, column: str) 
         wides=("wides_numeric", "sum"),
         no_balls=("no_balls_numeric", "sum"),
     )
-    grouped["bowl_avg"] = grouped.apply(lambda row: divide_or_none(row["runs_against"], row["wickets"]), axis=1)
-    grouped["bowl_sr"] = grouped.apply(lambda row: divide_or_none(row["balls_bowled"], row["wickets"]), axis=1)
-    grouped["eco"] = grouped.apply(lambda row: divide_or_none(row["runs_against"] * 6, row["balls_bowled"]), axis=1)
-    grouped["extras_pct"] = grouped.apply(
-        lambda row: layout.calculate_extras_pct(row["no_balls"], row["wides"], row["balls_bowled"]),
-        axis=1,
-    )
+    grouped = grouped.join(scorecard_bowling_rates(grouped))
     return common_dimension_output(grouped, dimension, column, "Bowling")
 
 

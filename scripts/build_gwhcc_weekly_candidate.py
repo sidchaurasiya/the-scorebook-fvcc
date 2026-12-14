@@ -22,13 +22,13 @@ CLUB = "glen-waverley-hawks"
 
 
 def summary_specs():
-    sums = ["innings", "runs", "outs", "thirties", "fifties", "hundreds", "ducks", "fours", "sixes",
+    from src.data.profile_source_integrity import BOWLING_RATE_COUNTERS, BOWLING_RATE_SPECS, STRIKE_RATE_COUNTERS
+
+    sums = [*STRIKE_RATE_COUNTERS, *BOWLING_RATE_COUNTERS, "innings", "runs", "outs", "thirties", "fifties", "hundreds", "ducks", "fours", "sixes",
             "bbb_runs", "bbb_balls_faced", "bbb_dismissals", "bbb_batting_innings", "bbb_matches", "matches",
             "balls_bowled", "runs_against", "wickets", "three_wicket_innings", "five_wicket_innings", "wides",
             "no_balls", "catches", "stumpings", "run_outs", "dismissals"]
-    rates = {"bat_avg": ("runs", "outs", 1), "strike_rate": ("bbb_runs", "bbb_balls_faced", 100),
-             "bowl_avg": ("runs_against", "wickets", 1), "bowl_sr": ("balls_bowled", "wickets", 1),
-             "eco": ("runs_against", "balls_bowled", 6)}
+    rates = {"bat_avg": ("runs", "outs", 1), "strike_rate": ("sr_runs", "sr_balls", 100), **BOWLING_RATE_SPECS}
     return {
         "hall_of_fame/player_bbb_batting_rates.csv": (["canonical_player_id"], ["bbb_runs", "bbb_balls_faced", "bbb_dismissals", "bbb_batting_innings", "bbb_matches"], {"bat_sr": ("bbb_runs", "bbb_balls_faced", 100)}, []),
         "hall_of_fame/player_scorecard_milestones.csv": (["canonical_player_id"], ["thirties", "fifties", "hundreds", "ducks"], {}, ["hs"]),

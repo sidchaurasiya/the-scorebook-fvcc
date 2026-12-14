@@ -15,6 +15,7 @@ if str(ROOT) not in sys.path:
 
 from scripts import build_season_overview_detail_exports as season_exports  # noqa: E402
 from src.analytics.playcricket_stats import _decimal_overs  # noqa: E402
+from src.data.profile_source_integrity import BOWLING_RATE_SPECS, scorecard_profile_strike_rate  # noqa: E402
 from src.data.dismissal_status import batting_innings_mask, dismissed_mask, not_out_mask  # noqa: E402
 from src.ui.layout import calculate_bowling_impact_score, calculate_extras_pct  # noqa: E402
 
@@ -77,10 +78,10 @@ def audit_club_formulas(club_id: str, results: list[dict[str, object]]) -> None:
         runs = number(batting, "battingAggregate")
         innings = number(batting, "battingInnings")
         not_outs = number(batting, "battingNotOuts").fillna(0)
-        balls = number(batting, "battingBallsFaced")
         outs = innings - not_outs
         add_formula_check(results, club_id, "batting_average", batting, "battingAverage", runs.div(outs), outs.gt(0))
-        add_formula_check(results, club_id, "batting_strike_rate", batting, "battingStrikeRate", runs.mul(100).div(balls), balls.gt(0))
+        results.append(result(club_id, "provider_batting_strike_rate", "REFERENCE", len(batting),
+                              "Provider aggregate rates lack exact matched innings lineage."))
 
     bowling = read_csv(root / "all_seasons_bowling.csv")
     if not bowling.empty:
@@ -110,11 +111,20 @@ def audit_club_formulas(club_id: str, results: list[dict[str, object]]) -> None:
     if not profile.empty:
         batting_rows = profile[profile.get("discipline", pd.Series(index=profile.index, dtype="object")).eq("Batting")].copy()
         outs = number(batting_rows, "outs")
-        bbb_balls = number(batting_rows, "bbb_balls_faced")
         add_formula_check(results, club_id, "profile_batting_average", batting_rows, "bat_avg", number(batting_rows, "runs").div(outs), outs.gt(0))
-        add_formula_check(results, club_id, "profile_batting_strike_rate", batting_rows, "strike_rate", number(batting_rows, "bbb_runs").mul(100).div(bbb_balls), bbb_balls.gt(0))
+        expected = scorecard_profile_strike_rate(batting_rows)
+        add_formula_check(results, club_id, "profile_batting_strike_rate", batting_rows, "strike_rate", expected, expected.notna())
+        if "sr_innings" in batting_rows:
+            unsupported = int((number(batting_rows, "strike_rate").notna() & expected.isna()).sum())
+            results.append(result(club_id, "profile_strike_rate_has_matching_inputs",
+                                  "FAIL" if unsupported else "PASS", unsupported, "Check rates without eligible innings."))
 
         bowling_rows = profile[profile.get("discipline", pd.Series(index=profile.index, dtype="object")).eq("Bowling")].copy()
+        for metric, (n_key, d_key, factor) in BOWLING_RATE_SPECS.items():
+            if n_key in bowling_rows:
+                n, d = number(bowling_rows, n_key), number(bowling_rows, d_key)
+                add_formula_check(results, club_id, f"profile_matched_{metric}", bowling_rows,
+                                  metric, n.mul(factor).div(d), n.notna() & d.gt(0))
         wickets = number(bowling_rows, "wickets")
         bowl_balls = number(bowling_rows, "balls_bowled")
         runs_against = number(bowling_rows, "runs_against")

@@ -277,15 +277,11 @@ def preserve_compact_dismissal_type(batting: pd.DataFrame) -> pd.DataFrame:
 
 
 def profile_fielding_input(fielding: pd.DataFrame) -> pd.DataFrame:
-    """Adapt PlayCricket totals to the profile export's unassisted-plus-assisted contract.
-
-    Keep retained source rows intact. The provider's runOuts already includes
-    assistedRunOuts, so adding both directly would duplicate the assisted credits.
-    """
+    """Validate and preserve PlayCricket's inclusive run-out credits."""
     result = fielding.copy()
     total = pd.to_numeric(result["run_outs"], errors="coerce")
     assisted = pd.to_numeric(result["assisted_run_outs"], errors="coerce")
     if (total.isna() | assisted.isna() | assisted.lt(0) | total.lt(assisted)).any():
         raise ValueError("Incomplete or inconsistent GWHCC run-out source totals")
-    result["run_outs"] = total - assisted
+    result["run_outs"] = total
     return result
